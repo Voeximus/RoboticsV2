@@ -1,0 +1,4298 @@
+{
+  "source": {
+    "id": "intro-autonomous-robots",
+    "title": "Introduction to Autonomous Robots",
+    "authors": [
+      "Nikolaus Correll",
+      "Bradley Hayes",
+      "Christoffer Heckman",
+      "Alessandro Roncone"
+    ],
+    "path": "Introduction-to-Autonomous-Robots",
+    "edition": "4th",
+    "chapters": 17
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "trigonometry",
+        "title": "Trigonometry",
+        "layer": 0,
+        "chapter": "Appendix A",
+        "pool": [
+          {
+            "id": "trig_001",
+            "type": "intuition",
+            "content": "Trigonometry relates angles and lengths of triangles. All planar triangles can be dissected into two right-angled triangles, making the right triangle the fundamental unit of analysis.",
+            "format": "text",
+            "file": "trigonometry.tex"
+          },
+          {
+            "id": "trig_002",
+            "type": "definition",
+            "content": "Hypotenuse: the side opposite the right angle. Adjacent: the side next to a given angle. Opposite: the side across from a given angle.",
+            "format": "text",
+            "file": "trigonometry.tex"
+          },
+          {
+            "id": "trig_003",
+            "type": "equation",
+            "content": "\\alpha + \\beta + \\gamma = 180°",
+            "format": "latex",
+            "file": "trigonometry.tex",
+            "location": "eq:triangle_sum"
+          },
+          {
+            "id": "trig_004",
+            "type": "equation",
+            "content": "a^2 + b^2 = c^2",
+            "format": "latex",
+            "file": "trigonometry.tex",
+            "location": "eq:pythagorean"
+          },
+          {
+            "id": "trig_005",
+            "type": "definition",
+            "content": "\\sin\\alpha = \\frac{\\text{opposite}}{\\text{hypotenuse}} = \\frac{a}{c}",
+            "format": "latex",
+            "file": "trigonometry.tex"
+          },
+          {
+            "id": "trig_006",
+            "type": "definition",
+            "content": "\\cos\\alpha = \\frac{\\text{adjacent}}{\\text{hypotenuse}} = \\frac{b}{c}",
+            "format": "latex",
+            "file": "trigonometry.tex"
+          },
+          {
+            "id": "trig_007",
+            "type": "definition",
+            "content": "\\tan\\alpha = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{\\sin\\alpha}{\\cos\\alpha} = \\frac{a}{b}",
+            "format": "latex",
+            "file": "trigonometry.tex"
+          },
+          {
+            "id": "trig_008",
+            "type": "equation",
+            "content": "a^2 = b^2 + c^2 - 2bc\\cos\\alpha",
+            "format": "latex",
+            "file": "trigonometry.tex",
+            "location": "eq:law_of_cosines"
+          },
+          {
+            "id": "trig_009",
+            "type": "intuition",
+            "content": "The Law of Cosines generalizes the Pythagorean theorem to non-right triangles. When α=90°, cos(α)=0 and it reduces to a²=b²+c².",
+            "format": "text",
+            "file": "trigonometry.tex"
+          },
+          {
+            "id": "trig_010",
+            "type": "definition",
+            "content": "Inverse trigonometric functions: sin⁻¹ and tan⁻¹ are defined on [-90°, +90°], cos⁻¹ is defined on [0°, 180°]. This limitation makes it impossible to calculate angles in certain quadrants.",
+            "format": "text",
+            "file": "trigonometry.tex"
+          },
+          {
+            "id": "trig_011",
+            "type": "definition",
+            "content": "atan2(y, x): A two-argument arctangent that evaluates the signs of both numerator and denominator to return angles in all four quadrants [-π, π].",
+            "format": "text",
+            "file": "trigonometry.tex"
+          },
+          {
+            "id": "trig_012",
+            "type": "equation",
+            "content": "\\sin\\theta = -\\sin(-\\theta) = -\\cos(\\theta + \\frac{\\pi}{2}) = \\cos(\\theta - \\frac{\\pi}{2})",
+            "format": "latex",
+            "file": "trigonometry.tex",
+            "location": "eq:sin_identity"
+          },
+          {
+            "id": "trig_013",
+            "type": "equation",
+            "content": "\\cos\\theta = \\cos(-\\theta) = \\sin(\\theta + \\frac{\\pi}{2}) = -\\sin(\\theta - \\frac{\\pi}{2})",
+            "format": "latex",
+            "file": "trigonometry.tex",
+            "location": "eq:cos_identity"
+          },
+          {
+            "id": "trig_014",
+            "type": "equation",
+            "content": "\\cos(\\theta_1 + \\theta_2) = \\cos\\theta_1\\cos\\theta_2 - \\sin\\theta_1\\sin\\theta_2",
+            "format": "latex",
+            "file": "trigonometry.tex",
+            "location": "eq:cos_sum"
+          },
+          {
+            "id": "trig_015",
+            "type": "equation",
+            "content": "\\sin(\\theta_1 + \\theta_2) = \\sin\\theta_1\\cos\\theta_2 + \\cos\\theta_1\\sin\\theta_2",
+            "format": "latex",
+            "file": "trigonometry.tex",
+            "location": "eq:sin_sum"
+          },
+          {
+            "id": "trig_016",
+            "type": "equation",
+            "content": "\\cos^2\\theta + \\sin^2\\theta = 1",
+            "format": "latex",
+            "file": "trigonometry.tex",
+            "location": "eq:pythagorean_identity"
+          },
+          {
+            "id": "trig_017",
+            "type": "intuition",
+            "content": "The unit circle interpretation: cos(θ) is the x-coordinate and sin(θ) is the y-coordinate of a point on the unit circle at angle θ from the positive x-axis.",
+            "format": "text",
+            "file": "trigonometry.tex"
+          }
+        ]
+      },
+      {
+        "id": "linear_algebra",
+        "title": "Linear Algebra Foundations",
+        "layer": 0,
+        "chapter": "Appendix B",
+        "pool": [
+          {
+            "id": "linalg_001",
+            "type": "intuition",
+            "content": "Linear algebra concerns vector spaces and linear mappings between them. It is central to robotics for describing positions, velocities, and transformations, as well as processing sensor data in matrix form.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_002",
+            "type": "definition",
+            "content": "Vector: An ordered list of numbers representing magnitude and direction. In robotics, vectors represent positions, velocities, forces, and other physical quantities.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_003",
+            "type": "definition",
+            "content": "Dot product (scalar product): \\hat{a} \\cdot \\hat{b} = \\sum_{i=1}^{n} a_i b_i",
+            "format": "latex",
+            "file": "linearalgebra.tex",
+            "location": "eq:dot_product"
+          },
+          {
+            "id": "linalg_004",
+            "type": "equation",
+            "content": "\\hat{a} \\cdot \\hat{b} = \\|\\hat{a}\\| \\|\\hat{b}\\| \\cos\\theta",
+            "format": "latex",
+            "file": "linearalgebra.tex",
+            "location": "eq:dot_geometric"
+          },
+          {
+            "id": "linalg_005",
+            "type": "intuition",
+            "content": "Geometric interpretation of dot product: If vectors are orthogonal, their dot product is zero. If parallel, it equals the product of their magnitudes. The dot product measures how much one vector goes in the direction of another.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_006",
+            "type": "definition",
+            "content": "Cross product: \\hat{a} \\times \\hat{b} produces a vector perpendicular to both inputs. Its magnitude equals the area of the parallelogram they span. Direction follows the right-hand rule.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_007",
+            "type": "equation",
+            "content": "\\hat{a} \\times \\hat{b} = \\begin{pmatrix} a_2 b_3 - a_3 b_2 \\\\ a_3 b_1 - a_1 b_3 \\\\ a_1 b_2 - a_2 b_1 \\end{pmatrix}",
+            "format": "latex",
+            "file": "linearalgebra.tex",
+            "location": "eq:cross_product"
+          },
+          {
+            "id": "linalg_008",
+            "type": "definition",
+            "content": "Matrix product: (\\mathbf{AB})_{ij} = \\sum_{k=1}^{m} A_{ik} B_{kj}. The (i,j) entry is the dot product of row i of A with column j of B.",
+            "format": "latex",
+            "file": "linearalgebra.tex",
+            "location": "eq:matrix_product"
+          },
+          {
+            "id": "linalg_009",
+            "type": "intuition",
+            "content": "Matrix multiplication is not commutative: AB ≠ BA in general. The right matrix must have as many rows as the left matrix has columns. This asymmetry reflects how transformations compose.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_010",
+            "type": "definition",
+            "content": "Identity matrix I: A square matrix with 1s on the diagonal and 0s elsewhere. AI = IA = A for any compatible matrix A.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_011",
+            "type": "definition",
+            "content": "Matrix inverse: B = A⁻¹ satisfies AB = BA = I. Not all matrices have inverses; those that do are called invertible or non-singular.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_012",
+            "type": "definition",
+            "content": "Orthonormal matrix: A matrix whose columns are mutually orthogonal unit vectors. For orthonormal matrices: A⁻¹ = Aᵀ",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_013",
+            "type": "intuition",
+            "content": "Rotation matrices are orthonormal. This is crucial because inverting a rotation is just transposing it—computationally trivial compared to general matrix inversion.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_014",
+            "type": "equation",
+            "content": "\\mathbf{A}^+ = \\mathbf{A}^T (\\mathbf{A} \\mathbf{A}^T)^{-1}",
+            "format": "latex",
+            "file": "linearalgebra.tex",
+            "location": "eq:pseudoinverse"
+          },
+          {
+            "id": "linalg_015",
+            "type": "definition",
+            "content": "Pseudo-inverse (Moore-Penrose): Generalizes matrix inversion to non-square matrices. Used extensively in inverse kinematics when the Jacobian is not square.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_016",
+            "type": "definition",
+            "content": "Eigenvalue/Eigenvector: For matrix A, if Av = λv for scalar λ and non-zero vector v, then λ is an eigenvalue and v is its corresponding eigenvector.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "linalg_017",
+            "type": "equation",
+            "content": "\\mathbf{A}\\mathbf{v} = \\lambda\\mathbf{v}",
+            "format": "latex",
+            "file": "linearalgebra.tex",
+            "location": "eq:eigenvalue"
+          },
+          {
+            "id": "linalg_018",
+            "type": "intuition",
+            "content": "Eigenvectors are directions that only get scaled (not rotated) by a transformation. Eigenvalues tell you the scaling factor. They reveal the 'natural axes' of a transformation.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          }
+        ]
+      },
+      {
+        "id": "pca",
+        "title": "Principal Component Analysis",
+        "layer": 5,
+        "chapter": "Appendix B",
+        "pool": [
+          {
+            "id": "pca_001",
+            "type": "definition",
+            "content": "PCA decomposes n-dimensional data into n orthogonal vectors (principal components) ordered by variance. The first component captures the direction of maximum variation.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "pca_002",
+            "type": "intuition",
+            "content": "Geometric interpretation: PCA finds the principal axes of an ellipsoid fitted to the data. Points along the long axis have higher variance than those along short axes.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "pca_003",
+            "type": "derivation",
+            "content": "Principal components are eigenvectors of the data's covariance matrix. Eigenvalues indicate the importance (variance explained) of each component.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          },
+          {
+            "id": "pca_004",
+            "type": "equation",
+            "content": "C_{jk} = \\frac{1}{N} \\sum_{i=1}^{N} (x_j^i - \\mu_j)(x_k^i - \\mu_k)",
+            "format": "latex",
+            "file": "linearalgebra.tex",
+            "location": "eq:covariance"
+          },
+          {
+            "id": "pca_005",
+            "type": "equation",
+            "content": "\\mathbf{C}\\mathbf{u} = \\lambda\\mathbf{u}",
+            "format": "latex",
+            "file": "linearalgebra.tex",
+            "location": "eq:pca_eigen"
+          },
+          {
+            "id": "pca_006",
+            "type": "intuition",
+            "content": "In robotics, PCA is used for dimensionality reduction of sensor data, finding grasp orientations on point clouds, and identifying dominant motion patterns.",
+            "format": "text",
+            "file": "linearalgebra.tex"
+          }
+        ]
+      },
+      {
+        "id": "probability_basics",
+        "title": "Probability Fundamentals",
+        "layer": 0,
+        "chapter": "Appendix C",
+        "pool": [
+          {
+            "id": "prob_001",
+            "type": "definition",
+            "content": "Random variable: A variable whose value is determined by a random process. Can be discrete (dice roll) or continuous (distance measurement).",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "prob_002",
+            "type": "definition",
+            "content": "Probability distribution: A function describing the likelihood of each possible value of a random variable. Sum (discrete) or integral (continuous) over all values equals 1.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "prob_003",
+            "type": "definition",
+            "content": "Uniform distribution: All outcomes equally likely. For discrete uniform over n values, each has probability 1/n.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "prob_004",
+            "type": "example",
+            "content": "Two dice sum distribution: P(7) = 6/36 (most likely), P(2) = P(12) = 1/36 (least likely). Shows how combining uniform distributions creates non-uniform results.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "prob_005",
+            "type": "definition",
+            "content": "Joint probability: P(A ∩ B) is the probability that both A and B occur.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "prob_006",
+            "type": "definition",
+            "content": "Conditional probability: P(B|A) is the probability of B given that A has occurred.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "prob_007",
+            "type": "equation",
+            "content": "P(A \\cap B) = P(A)P(B|A) = P(B)P(A|B)",
+            "format": "latex",
+            "file": "statistics.tex",
+            "location": "eq:conditional"
+          }
+        ]
+      },
+      {
+        "id": "gaussian_distribution",
+        "title": "Gaussian (Normal) Distribution",
+        "layer": 1,
+        "chapter": "Appendix C",
+        "pool": [
+          {
+            "id": "gauss_001",
+            "type": "definition",
+            "content": "The Gaussian (Normal) distribution is characterized by mean μ (center/peak) and variance σ² (spread/width). It is the most important distribution in robotics.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "gauss_002",
+            "type": "equation",
+            "content": "f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma^2}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}",
+            "format": "latex",
+            "file": "statistics.tex",
+            "location": "eq:gaussian"
+          },
+          {
+            "id": "gauss_003",
+            "type": "definition",
+            "content": "Mean: \\mu = \\int_{-\\infty}^{\\infty} x f(x) dx — the weighted average of all values.",
+            "format": "latex",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "gauss_004",
+            "type": "definition",
+            "content": "Variance: \\sigma^2 = \\int_{-\\infty}^{\\infty} (x-\\mu)^2 f(x) dx — the average squared deviation from mean.",
+            "format": "latex",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "gauss_005",
+            "type": "definition",
+            "content": "Standard deviation σ is the square root of variance. About 68% of values fall within ±1σ of the mean, 95% within ±2σ, 99.7% within ±3σ.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "gauss_006",
+            "type": "intuition",
+            "content": "Why Gaussian? The Central Limit Theorem: sums of many independent random variables tend toward Gaussian regardless of original distributions. Sensor noise is often Gaussian because it results from many small independent error sources.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "gauss_007",
+            "type": "definition",
+            "content": "Multivariate Gaussian: For k dimensions, μ becomes a k-vector of means, σ² becomes a k×k covariance matrix Σ with variances on diagonal and covariances off-diagonal.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "gauss_008",
+            "type": "equation",
+            "content": "f(\\mathbf{x}) = \\frac{1}{(2\\pi)^{k/2}|\\Sigma|^{1/2}} e^{-\\frac{1}{2}(\\mathbf{x}-\\boldsymbol{\\mu})^T \\Sigma^{-1} (\\mathbf{x}-\\boldsymbol{\\mu})}",
+            "format": "latex",
+            "file": "statistics.tex",
+            "location": "eq:multivariate_gaussian"
+          }
+        ]
+      },
+      {
+        "id": "bayes_rule",
+        "title": "Bayes' Rule",
+        "layer": 1,
+        "chapter": "Appendix C",
+        "pool": [
+          {
+            "id": "bayes_001",
+            "type": "definition",
+            "content": "Bayes' Rule relates a conditional probability to its inverse: given P(B|A), compute P(A|B).",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "bayes_002",
+            "type": "equation",
+            "content": "P(A|B) = \\frac{P(A) P(B|A)}{P(B)}",
+            "format": "latex",
+            "file": "statistics.tex",
+            "location": "eq:bayes"
+          },
+          {
+            "id": "bayes_003",
+            "type": "definition",
+            "content": "Prior P(A): Initial belief before seeing evidence. Likelihood P(B|A): Probability of evidence given hypothesis. Posterior P(A|B): Updated belief after seeing evidence. Normalizer P(B): Ensures probabilities sum to 1.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "bayes_004",
+            "type": "intuition",
+            "content": "Bayes' Rule is the foundation of probabilistic robotics. It tells us how to update our belief about robot state (position, map) given sensor observations. Prior belief + sensor evidence = posterior belief.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "bayes_005",
+            "type": "example",
+            "content": "Robot localization: Prior = where we think robot is. Likelihood = how probable the sensor reading is if robot were at each location. Posterior = updated position estimate.",
+            "format": "text",
+            "file": "statistics.tex"
+          }
+        ]
+      },
+      {
+        "id": "convolution",
+        "title": "Convolution of Distributions",
+        "layer": 1,
+        "chapter": "Appendix C",
+        "pool": [
+          {
+            "id": "conv_001",
+            "type": "definition",
+            "content": "Convolution computes the distribution of the sum of two independent random variables: if Z = X + Y, then P(Z) = P(X) ⋆ P(Y).",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "conv_002",
+            "type": "equation",
+            "content": "P(Z=z) = \\sum_{k=-\\infty}^{\\infty} P(X=k) P(Y=z-k)",
+            "format": "latex",
+            "file": "statistics.tex",
+            "location": "eq:convolution"
+          },
+          {
+            "id": "conv_003",
+            "type": "intuition",
+            "content": "The convolution of two Gaussians is another Gaussian. The means add: μ_Z = μ_X + μ_Y. The variances add: σ²_Z = σ²_X + σ²_Y. This is why uncertainty grows as we chain operations.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "conv_004",
+            "type": "equation",
+            "content": "\\mu_Y = \\sum_{i=1}^{n} a_i \\mu_i, \\quad \\sigma_Y^2 = \\sum_{i=1}^{n} a_i^2 \\sigma_i^2",
+            "format": "latex",
+            "file": "statistics.tex",
+            "location": "eq:linear_combination"
+          },
+          {
+            "id": "conv_005",
+            "type": "intuition",
+            "content": "In robotics: each motion step adds uncertainty. Starting variance σ₀², after n steps variance ≈ nσ². This is why odometry error grows without bound—convolution of motion uncertainties.",
+            "format": "text",
+            "file": "statistics.tex"
+          }
+        ]
+      },
+      {
+        "id": "statistical_testing",
+        "title": "Statistical Significance",
+        "layer": 5,
+        "chapter": "Appendix C",
+        "pool": [
+          {
+            "id": "stat_001",
+            "type": "definition",
+            "content": "Null Hypothesis (H₀): The claim being tested. Statistical tests either reject H₀ or fail to reject it—never 'prove' it.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "stat_002",
+            "type": "definition",
+            "content": "p-value: The probability of observing results at least as extreme as the data, assuming H₀ is true. Lower p-value = stronger evidence against H₀.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "stat_003",
+            "type": "definition",
+            "content": "Significance levels: Commonly 10%, 5%, or 1%. If p-value < significance level, reject H₀.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "stat_004",
+            "type": "equation",
+            "content": "\\chi^2 = \\sum_{i=1}^{n} \\frac{(O_i - E_i)^2}{E_i}",
+            "format": "latex",
+            "file": "statistics.tex",
+            "location": "eq:chi_squared"
+          },
+          {
+            "id": "stat_005",
+            "type": "definition",
+            "content": "Chi-squared test: Tests whether observed frequencies match expected frequencies from a hypothesized distribution.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "stat_006",
+            "type": "definition",
+            "content": "Student's t-test: Tests whether two sets of Gaussian-distributed data have the same mean. Requires normality assumption.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "stat_007",
+            "type": "definition",
+            "content": "Mann-Whitney (Wilcoxon) test: Non-parametric alternative to t-test. Tests whether two distributions have the same median. No normality assumption required.",
+            "format": "text",
+            "file": "statistics.tex"
+          },
+          {
+            "id": "stat_008",
+            "type": "intuition",
+            "content": "In robotics experiments: Use statistical tests to show algorithm A outperforms B. Without proper testing, apparent improvements might just be luck.",
+            "format": "text",
+            "file": "statistics.tex"
+          }
+        ]
+      },
+      {
+        "id": "coordinate_systems",
+        "title": "Coordinate Systems and Frames",
+        "layer": 1,
+        "chapter": "Chapter 3.1",
+        "pool": [
+          {
+            "id": "coord_001",
+            "type": "definition",
+            "content": "Pose: A robot's configuration in space, consisting of position (x, y, z) and orientation (roll, pitch, yaw) — 6 values total for a rigid body in 3D.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "coord_002",
+            "type": "definition",
+            "content": "Right-hand rule: Point thumb along positive z-axis; fingers curl from positive x toward positive y. Also determines positive rotation direction around any axis.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "coord_003",
+            "type": "definition",
+            "content": "Roll: Rotation around x-axis. Pitch: Rotation around y-axis. Yaw: Rotation around z-axis. Also called bank, attitude, and heading respectively.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "coord_004",
+            "type": "definition",
+            "content": "Frame of reference: A local coordinate system attached to a specific point or object. Complex robots define multiple frames (one per link, one for the world) to simplify motion analysis.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "coord_005",
+            "type": "intuition",
+            "content": "A mobile robot might use: world frame (fixed in room), robot frame (moves with robot), sensor frame (moves with sensor). Transformations convert between them.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "coord_006",
+            "type": "definition",
+            "content": "Position vector: ^AP denotes point P expressed in coordinate system {A}. The superscript indicates the reference frame.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "coord_007",
+            "type": "equation",
+            "content": "^A P = p_x \\hat{x}_A + p_y \\hat{y}_A + p_z \\hat{z}_A",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:position_vector"
+          }
+        ]
+      },
+      {
+        "id": "rotation_matrices",
+        "title": "Rotation Matrices",
+        "layer": 1,
+        "chapter": "Chapter 3.1",
+        "pool": [
+          {
+            "id": "rot_001",
+            "type": "definition",
+            "content": "Rotation matrix ^A_BR: Describes orientation of frame {B} relative to frame {A}. Its columns are the unit vectors of {B} expressed in {A}.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "rot_002",
+            "type": "equation",
+            "content": "^A_B R = [^A\\hat{X}_B \\quad ^A\\hat{Y}_B \\quad ^A\\hat{Z}_B]",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:rotation_matrix"
+          },
+          {
+            "id": "rot_003",
+            "type": "derivation",
+            "content": "Each column is computed by projecting the corresponding axis onto the reference frame's axes using dot products: ^A\\hat{X}_B = (\\hat{X}_B \\cdot \\hat{X}_A, \\hat{X}_B \\cdot \\hat{Y}_A, \\hat{X}_B \\cdot \\hat{Z}_A)^T",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "rot_004",
+            "type": "intuition",
+            "content": "Since all columns are unit vectors, the rotation matrix is orthonormal. This means R⁻¹ = Rᵀ — inverting a rotation is just transposing the matrix.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "rot_005",
+            "type": "equation",
+            "content": "R_z(\\theta) = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta & 0 \\\\ \\sin\\theta & \\cos\\theta & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:rot_z"
+          },
+          {
+            "id": "rot_006",
+            "type": "equation",
+            "content": "R_y(\\theta) = \\begin{pmatrix} \\cos\\theta & 0 & \\sin\\theta \\\\ 0 & 1 & 0 \\\\ -\\sin\\theta & 0 & \\cos\\theta \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:rot_y"
+          },
+          {
+            "id": "rot_007",
+            "type": "equation",
+            "content": "R_x(\\theta) = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & \\cos\\theta & -\\sin\\theta \\\\ 0 & \\sin\\theta & \\cos\\theta \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:rot_x"
+          },
+          {
+            "id": "rot_008",
+            "type": "definition",
+            "content": "To transform a point from {B} to {A}: ^AP = ^A_BR · ^BP. The rotation matrix acts as a coordinate transformation operator.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          }
+        ]
+      },
+      {
+        "id": "homogeneous_transforms",
+        "title": "Homogeneous Transformations",
+        "layer": 1,
+        "chapter": "Chapter 3.1",
+        "pool": [
+          {
+            "id": "homo_001",
+            "type": "intuition",
+            "content": "Problem: Rotation and translation are different operations (matrix multiply vs. vector add). Solution: Embed both in a single 4×4 matrix using homogeneous coordinates.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "homo_002",
+            "type": "definition",
+            "content": "Homogeneous transform ^A_BT combines rotation and translation into a 4×4 matrix that transforms points from {B} to {A}.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "homo_003",
+            "type": "equation",
+            "content": "^A_B T = \\begin{pmatrix} ^A_B R & ^A P_B \\\\ 0 \\; 0 \\; 0 & 1 \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:homogeneous"
+          },
+          {
+            "id": "homo_004",
+            "type": "equation",
+            "content": "\\begin{pmatrix} ^A Q \\\\ 1 \\end{pmatrix} = ^A_B T \\begin{pmatrix} ^B Q \\\\ 1 \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:homo_transform"
+          },
+          {
+            "id": "homo_005",
+            "type": "derivation",
+            "content": "Expanding: ^AQ = ^A_BR · ^BQ + ^AP_B. The 4×4 form encodes this rotation-then-translation in a single matrix multiplication.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "homo_006",
+            "type": "equation",
+            "content": "T^{-1} = \\begin{pmatrix} R^T & -R^T t \\\\ 0 \\; 0 \\; 0 & 1 \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:homo_inverse"
+          },
+          {
+            "id": "homo_007",
+            "type": "intuition",
+            "content": "Transforms chain: ^A_CT = ^A_BT · ^B_CT. To go from {C} to {A}, first go {C}→{B}, then {B}→{A}. Leading subscripts cancel with leading superscripts.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "homo_008",
+            "type": "definition",
+            "content": "Frame: A set of four vectors — three for orientation (rotation matrix) and one for position. Written as {B} = {^A_BR, ^AP_B}.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          }
+        ]
+      },
+      {
+        "id": "euler_angles",
+        "title": "Euler Angles",
+        "layer": 1,
+        "chapter": "Chapter 3.1",
+        "pool": [
+          {
+            "id": "euler_001",
+            "type": "intuition",
+            "content": "A rotation matrix has 9 numbers but only 3 degrees of freedom (orthonormality imposes 6 constraints). Euler angles represent orientation with exactly 3 numbers.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "euler_002",
+            "type": "definition",
+            "content": "X-Y-Z fixed angles: Rotate around fixed world axes in order X, then Y, then Z. Each rotation is about the original (fixed) reference frame.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "euler_003",
+            "type": "definition",
+            "content": "Z-Y-X Euler angles: Start with coincident frames, rotate around current Z, then current Y, then current X. Each rotation is about the moving frame's axis.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "euler_004",
+            "type": "equation",
+            "content": "R_{XYZ}(\\gamma,\\beta,\\alpha) = R_z(\\alpha) R_y(\\beta) R_x(\\gamma)",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:euler_xyz"
+          },
+          {
+            "id": "euler_005",
+            "type": "definition",
+            "content": "Valid Euler sequences: XYX, XZX, YXY, YZY, ZXZ, ZYZ, XYZ, XZY, YZX, YXZ, ZXY, ZYX. Consecutive rotations around the same axis are not allowed (redundant).",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "euler_006",
+            "type": "definition",
+            "content": "Gimbal lock: A singularity where two rotation axes align, losing one degree of freedom. Occurs at specific angles (e.g., β=90° for XYZ). The system can still reach all orientations, but some require infinite rotation rates.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "euler_007",
+            "type": "intuition",
+            "content": "Different industries use different conventions: aerospace uses ZYX (yaw-pitch-roll), some robotics uses XYZ. Always verify which convention is being used!",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          }
+        ]
+      },
+      {
+        "id": "quaternions",
+        "title": "Quaternions",
+        "layer": 1,
+        "chapter": "Chapter 3.1",
+        "pool": [
+          {
+            "id": "quat_001",
+            "type": "definition",
+            "content": "Quaternion: A 4-tuple q = a + bi + cj + dk extending complex numbers. The scalar part is a; the vector part is (b, c, d).",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "quat_002",
+            "type": "definition",
+            "content": "Unit quaternion for rotation: Given axis K̂ = [kx, ky, kz]ᵀ and angle θ, the quaternion is q = (cos(θ/2), kx·sin(θ/2), ky·sin(θ/2), kz·sin(θ/2)).",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "quat_003",
+            "type": "equation",
+            "content": "\\epsilon_1 = \\cos\\frac{\\theta}{2}, \\quad \\epsilon_2 = k_x \\sin\\frac{\\theta}{2}, \\quad \\epsilon_3 = k_y \\sin\\frac{\\theta}{2}, \\quad \\epsilon_4 = k_z \\sin\\frac{\\theta}{2}",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:quaternion"
+          },
+          {
+            "id": "quat_004",
+            "type": "equation",
+            "content": "\\epsilon_1^2 + \\epsilon_2^2 + \\epsilon_3^2 + \\epsilon_4^2 = 1",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:quat_constraint"
+          },
+          {
+            "id": "quat_005",
+            "type": "definition",
+            "content": "Quaternion conjugate: q* = a - bi - cj - dk. For unit quaternions, q* is also the inverse.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "quat_006",
+            "type": "equation",
+            "content": "\\mathbf{p'} = \\mathbf{q} \\mathbf{p} \\mathbf{q}^*",
+            "format": "latex",
+            "file": "kinematics-coordinatesystems.tex",
+            "location": "eq:quat_rotation"
+          },
+          {
+            "id": "quat_007",
+            "type": "intuition",
+            "content": "Quaternion multiplication: 16 multiplications + 12 additions. Rotation matrix multiplication: 27 multiplications + 18 additions. Quaternions are more efficient.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "quat_008",
+            "type": "intuition",
+            "content": "Key advantage: Quaternions have no gimbal lock. They can smoothly interpolate between any two orientations (SLERP). This makes them preferred for animation and real-time control.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "quat_009",
+            "type": "intuition",
+            "content": "Quaternion intuition: The unit quaternions form a 3-sphere in 4D space. Each point on this sphere represents an orientation. q and -q represent the same rotation (double cover of SO(3)).",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          }
+        ]
+      },
+      {
+        "id": "degrees_of_freedom",
+        "title": "Degrees of Freedom",
+        "layer": 1,
+        "chapter": "Chapter 2.1",
+        "pool": [
+          {
+            "id": "dof_001",
+            "type": "definition",
+            "content": "Degrees of Freedom (DoF): The number of independent parameters needed to uniquely specify a system's configuration. A rigid body in 3D space has 6 DoF: 3 translational + 3 rotational.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "dof_002",
+            "type": "intuition",
+            "content": "Each constraint removes one DoF. A door hinge constrains 5 DoF, leaving only 1 (rotation around hinge axis). A ball-and-socket joint constrains 3 DoF (translation), leaving 3 (rotation).",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "dof_003",
+            "type": "definition",
+            "content": "Joint space: The space of all possible joint configurations. For an n-joint robot, joint space is n-dimensional. Each point represents one robot configuration.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "dof_004",
+            "type": "definition",
+            "content": "Task space (operational space): The space of end-effector poses. For full 3D positioning and orienting, task space is 6-dimensional.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "dof_005",
+            "type": "definition",
+            "content": "Configuration space (C-space): The set of all achievable configurations. For a robot arm, it's the valid range of joint angles. For a mobile robot, it's all achievable (x, y, θ) poses.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "dof_006",
+            "type": "definition",
+            "content": "Workspace: The physical space (region in Cartesian coordinates) that the robot's end-effector can reach. Derived from C-space via forward kinematics.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "dof_007",
+            "type": "intuition",
+            "content": "A 2D floor robot has 3 DoF (x, y, θ) but only 2 controls (left wheel, right wheel). The mismatch means it can't move sideways directly—it's underactuated.",
+            "format": "text",
+            "file": "locomotion.tex"
+          }
+        ]
+      },
+      {
+        "id": "forward_kinematics",
+        "title": "Forward Kinematics",
+        "layer": 2,
+        "chapter": "Chapter 3.2",
+        "pool": [
+          {
+            "id": "fk_001",
+            "type": "definition",
+            "content": "Forward kinematics: Computing end-effector pose r from joint configuration q. Mathematically: r = f(q), where f: ℝⁿ → ℝᵐ maps n joint variables to m task-space coordinates.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "fk_002",
+            "type": "intuition",
+            "content": "Forward kinematics answers: 'Given my joint angles, where is my end-effector?' This is always solvable—just geometry. The inverse question (IK) is much harder.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "fk_003",
+            "type": "example",
+            "content": "2-link planar arm: Given link lengths l₁, l₂ and joint angles α, β, find end-effector position (x, y) and orientation θ.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "fk_004",
+            "type": "derivation",
+            "content": "First joint position: x₁ = l₁ cos(α), y₁ = l₁ sin(α). End-effector: x = l₁ cos(α) + l₂ cos(α+β), y = l₁ sin(α) + l₂ sin(α+β), θ = α + β.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "fk_005",
+            "type": "equation",
+            "content": "x = l_1 \\cos\\alpha + l_2 \\cos(\\alpha+\\beta)",
+            "format": "latex",
+            "file": "kinematics-forward.tex",
+            "location": "eq:fk_x"
+          },
+          {
+            "id": "fk_006",
+            "type": "equation",
+            "content": "y = l_1 \\sin\\alpha + l_2 \\sin(\\alpha+\\beta)",
+            "format": "latex",
+            "file": "kinematics-forward.tex",
+            "location": "eq:fk_y"
+          },
+          {
+            "id": "fk_007",
+            "type": "equation",
+            "content": "f(q) = \\begin{pmatrix} c_{\\alpha\\beta} & -s_{\\alpha\\beta} & 0 & c_{\\alpha\\beta}l_2 + c_\\alpha l_1 \\\\ s_{\\alpha\\beta} & c_{\\alpha\\beta} & 0 & s_{\\alpha\\beta}l_2 + s_\\alpha l_1 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-forward.tex",
+            "location": "eq:fk_matrix"
+          },
+          {
+            "id": "fk_008",
+            "type": "intuition",
+            "content": "The FK result is a homogeneous transform from base to end-effector. It encodes both position (last column) and orientation (upper-left 3×3) as functions of joint angles.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          }
+        ]
+      },
+      {
+        "id": "dh_parameters",
+        "title": "Denavit-Hartenberg Parameters",
+        "layer": 2,
+        "chapter": "Chapter 3.2",
+        "pool": [
+          {
+            "id": "dh_001",
+            "type": "intuition",
+            "content": "Problem: Deriving FK for complex arms is tedious and error-prone. Solution: DH convention—a systematic recipe that works for any serial chain manipulator.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "dh_002",
+            "type": "definition",
+            "content": "DH convention assigns a coordinate frame to each joint following specific rules: z-axis along joint axis, x-axis along common normal to adjacent z-axes.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "dh_003",
+            "type": "definition",
+            "content": "The four DH parameters: r (link length): distance along common normal. α (link twist): angle between z-axes about common normal. d (link offset): distance along previous z to common normal. θ (joint angle): angle from old x to new x about previous z.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "dh_004",
+            "type": "intuition",
+            "content": "For revolute joints: θ is the variable, others are fixed by geometry. For prismatic joints: d is the variable. Two parameters describe the link, two describe the joint connection.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "dh_005",
+            "type": "equation",
+            "content": "^{n-1}_n T = T_z(d_n) R_z(\\theta_n) T_x(r_n) R_x(\\alpha_n)",
+            "format": "latex",
+            "file": "kinematics-forward.tex",
+            "location": "eq:dh_composition"
+          },
+          {
+            "id": "dh_006",
+            "type": "equation",
+            "content": "^{n-1}_n T = \\begin{pmatrix} c\\theta & -s\\theta c\\alpha & s\\theta s\\alpha & r c\\theta \\\\ s\\theta & c\\theta c\\alpha & -c\\theta s\\alpha & r s\\theta \\\\ 0 & s\\alpha & c\\alpha & d \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-forward.tex",
+            "location": "eq:dh_matrix"
+          },
+          {
+            "id": "dh_007",
+            "type": "derivation",
+            "content": "Full FK: Multiply all individual transforms: ⁰ₙT = ⁰₁T · ¹₂T · ... · ⁿ⁻¹ₙT. Each transform uses that joint's DH parameters.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          },
+          {
+            "id": "dh_008",
+            "type": "intuition",
+            "content": "DH tables: List parameters for each joint in a table. Given the table, FK computation is mechanical—just multiply the matrices. Every textbook and software uses this.",
+            "format": "text",
+            "file": "kinematics-forward.tex"
+          }
+        ]
+      },
+      {
+        "id": "differential_kinematics",
+        "title": "Differential Kinematics",
+        "layer": 2,
+        "chapter": "Chapter 3.3",
+        "pool": [
+          {
+            "id": "diff_001",
+            "type": "intuition",
+            "content": "Forward kinematics maps positions. Differential kinematics maps velocities. It answers: 'How fast does my end-effector move given joint velocities?'",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "diff_002",
+            "type": "definition",
+            "content": "Velocity twist ν: A 6×1 vector combining linear velocity v = [ẋ, ẏ, ż]ᵀ and angular velocity ω = [ωx, ωy, ωz]ᵀ. Written as ν = [v; ω].",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "diff_003",
+            "type": "definition",
+            "content": "Jacobian matrix J(q): The matrix of partial derivatives relating joint velocities to end-effector velocity. Jᵢⱼ = ∂rᵢ/∂qⱼ.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "diff_004",
+            "type": "equation",
+            "content": "\\nu = J(q) \\dot{q}",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:jacobian"
+          },
+          {
+            "id": "diff_005",
+            "type": "equation",
+            "content": "J = \\begin{pmatrix} \\frac{\\partial x}{\\partial q_1} & \\cdots & \\frac{\\partial x}{\\partial q_n} \\\\ \\vdots & \\ddots & \\vdots \\\\ \\frac{\\partial \\omega_z}{\\partial q_1} & \\cdots & \\frac{\\partial \\omega_z}{\\partial q_n} \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:jacobian_full"
+          },
+          {
+            "id": "diff_006",
+            "type": "intuition",
+            "content": "Column j of J: How end-effector velocity changes when joint j moves (others fixed). Row i of J: How velocity component i depends on all joints.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "diff_007",
+            "type": "intuition",
+            "content": "J changes with configuration q. At some configurations, certain motions become impossible (singularities). The Jacobian captures this configuration-dependent behavior.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "diff_008",
+            "type": "derivation",
+            "content": "Compute J by differentiating FK equations with respect to each joint variable: J = ∂f(q)/∂q. Can also be computed geometrically from joint axes and positions.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          }
+        ]
+      },
+      {
+        "id": "inverse_kinematics",
+        "title": "Inverse Kinematics",
+        "layer": 2,
+        "chapter": "Chapter 3.4",
+        "pool": [
+          {
+            "id": "ik_001",
+            "type": "definition",
+            "content": "Inverse kinematics: Finding joint configuration q that achieves desired end-effector pose r. Mathematically: q = f⁻¹(r). The inverse of forward kinematics.",
+            "format": "text",
+            "file": "kinematics-inverse.tex"
+          },
+          {
+            "id": "ik_002",
+            "type": "intuition",
+            "content": "IK is hard because: (1) May have no solution (target unreachable). (2) May have multiple solutions (which elbow configuration?). (3) May have infinite solutions (redundant robot).",
+            "format": "text",
+            "file": "kinematics-inverse.tex"
+          },
+          {
+            "id": "ik_003",
+            "type": "definition",
+            "content": "Geometric IK: Solve using trigonometry and geometry. Works for simple arms. Example: 2-link arm uses law of cosines to find elbow angle, then solves for shoulder.",
+            "format": "text",
+            "file": "kinematics-inverse.tex"
+          },
+          {
+            "id": "ik_004",
+            "type": "derivation",
+            "content": "2-link IK: cos(β) = (x² + y² - l₁² - l₂²)/(2l₁l₂). β = ±acos(...) gives two solutions (elbow up/down). Then α = atan2(y,x) - atan2(l₂sin(β), l₁+l₂cos(β)).",
+            "format": "text",
+            "file": "kinematics-inverse.tex"
+          },
+          {
+            "id": "ik_005",
+            "type": "definition",
+            "content": "Numerical IK: Use iterative optimization. Start with guess, compute FK error, adjust joints to reduce error, repeat. Works for any robot but may find local minima.",
+            "format": "text",
+            "file": "kinematics-inverse.tex"
+          },
+          {
+            "id": "ik_006",
+            "type": "equation",
+            "content": "\\Delta q = J^+ e = J^T(JJ^T)^{-1} e",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:ik_pseudoinverse"
+          },
+          {
+            "id": "ik_007",
+            "type": "derivation",
+            "content": "Jacobian-based IK: e = r_desired - r_current. Δq = J⁺e moves joints to reduce error. Iterate: q ← q + αΔq until e ≈ 0. α is step size.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "ik_008",
+            "type": "definition",
+            "content": "Damped least squares: Δq = (JᵀJ + λ²I)⁻¹Jᵀe. The damping λ prevents huge velocities near singularities. Trades accuracy for stability.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "ik_009",
+            "type": "equation",
+            "content": "\\Delta q = (J^T J + \\lambda^2 I)^{-1} J^T e",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:damped_ls"
+          }
+        ]
+      },
+      {
+        "id": "singularities",
+        "title": "Kinematic Singularities",
+        "layer": 2,
+        "chapter": "Chapter 3.4",
+        "pool": [
+          {
+            "id": "sing_001",
+            "type": "definition",
+            "content": "Singularity: A configuration where the Jacobian loses rank (becomes non-invertible). The robot loses one or more degrees of freedom in task space.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "sing_002",
+            "type": "intuition",
+            "content": "Physical meaning: At a singularity, certain end-effector motions become impossible regardless of joint velocities. Or: achieving a small task-space motion requires infinite joint velocities.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "sing_003",
+            "type": "example",
+            "content": "Workspace boundary: Arm fully extended—can't move further outward. Aligned axes: Two joint axes line up, reducing effective DoF. Both are singularities.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "sing_004",
+            "type": "intuition",
+            "content": "Near singularities: J⁺ 'explodes'—small errors cause huge joint commands. Damped least squares adds λ²I to prevent this, sacrificing accuracy for safety.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "sing_005",
+            "type": "definition",
+            "content": "Manipulability: w = √det(JJᵀ). Measures how easily the robot can move in all directions. w = 0 at singularities. Used to plan paths avoiding singular configurations.",
+            "format": "text",
+            "file": "forces.tex"
+          },
+          {
+            "id": "sing_006",
+            "type": "equation",
+            "content": "w = \\sqrt{\\det(J J^T)}",
+            "format": "latex",
+            "file": "forces.tex",
+            "location": "eq:manipulability"
+          }
+        ]
+      },
+      {
+        "id": "holonomy",
+        "title": "Holonomic and Non-Holonomic Systems",
+        "layer": 2,
+        "chapter": "Chapter 3.3",
+        "pool": [
+          {
+            "id": "holo_001",
+            "type": "definition",
+            "content": "Holonomic system: A closed path in configuration space returns the system to its starting state. Position depends only on current joint values, not on how we got there.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "holo_002",
+            "type": "definition",
+            "content": "Non-holonomic system: A closed path in configuration space may NOT return to the starting state. History matters—the sequence of motions affects final position.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "holo_003",
+            "type": "example",
+            "content": "Robot arm: Holonomic. Return joints to initial angles → return to initial pose. Train on tracks: Holonomic. Reverse wheels → return to start.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "holo_004",
+            "type": "example",
+            "content": "Car/differential drive: Non-holonomic. Returning wheels to initial angles doesn't return car to initial position. The path taken matters.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "holo_005",
+            "type": "intuition",
+            "content": "For non-holonomic robots, you can't directly command position—only velocity. Position must be computed by integrating velocities over time (odometry), accumulating error.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "holo_006",
+            "type": "intuition",
+            "content": "Parallel parking demonstrates non-holonomy: a car can't move sideways directly. It must execute a sequence of forward/backward motions with steering to achieve lateral displacement.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          }
+        ]
+      },
+      {
+        "id": "locomotion_basics",
+        "title": "Locomotion Fundamentals",
+        "layer": 4,
+        "chapter": "Chapter 2",
+        "pool": [
+          {
+            "id": "loco_001",
+            "type": "definition",
+            "content": "Locomotion: The mechanism by which a robot moves through its environment. Includes wheeled, legged, tracked, swimming, and flying systems.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "loco_002",
+            "type": "definition",
+            "content": "Static stability: The robot's center of gravity projection falls within the support polygon (convex hull of contact points) at all times. Requires ≥3 contact points.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "loco_003",
+            "type": "definition",
+            "content": "Dynamic stability: Allows CoG outside support polygon by using momentum. Robot must actively balance. Examples: running, Segway, walking with one foot lifted.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "loco_004",
+            "type": "intuition",
+            "content": "Trade-off: Static stability (safe, slow, needs more legs/wheels) vs. dynamic stability (faster, more agile, but requires active control and can fall).",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "loco_005",
+            "type": "definition",
+            "content": "Support polygon: The convex hull of all ground contact points. For a 4-wheeled robot, it's the quadrilateral connecting the wheels.",
+            "format": "text",
+            "file": "locomotion.tex"
+          }
+        ]
+      },
+      {
+        "id": "wheel_types",
+        "title": "Wheel Types",
+        "layer": 4,
+        "chapter": "Chapter 2",
+        "pool": [
+          {
+            "id": "wheel_001",
+            "type": "definition",
+            "content": "Standard wheel: Rotates around axle (1 DoF controlled) and around contact point for steering (1 DoF). Total 2 DoF. Cannot move sideways—imposes kinematic constraint.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "wheel_002",
+            "type": "definition",
+            "content": "Caster wheel: Like standard wheel but steering axis offset from contact point. Self-aligns to direction of motion. Common on shopping carts, office chairs.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "wheel_003",
+            "type": "definition",
+            "content": "Swedish (Mecanum) wheel: Has angled rollers around circumference (typically 45°). Combines driven rotation with passive roller motion. Enables omnidirectional movement.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "wheel_004",
+            "type": "intuition",
+            "content": "Swedish wheels: The magic is in the roller angle. Four wheels with opposing roller angles allow independent forward/backward, sideways, and rotational motion by coordinating wheel speeds.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "wheel_005",
+            "type": "definition",
+            "content": "Omnidirectional wheel: Similar to Swedish but with rollers perpendicular to wheel plane. Also enables holonomic motion but with different mechanical design.",
+            "format": "text",
+            "file": "locomotion.tex"
+          },
+          {
+            "id": "wheel_006",
+            "type": "definition",
+            "content": "Track (continuous tread): Like infinite number of wheels. Distributes load over large area. Good for soft/uneven terrain. High friction for turning.",
+            "format": "text",
+            "file": "locomotion.tex"
+          }
+        ]
+      },
+      {
+        "id": "differential_drive",
+        "title": "Differential Wheel Drive",
+        "layer": 4,
+        "chapter": "Chapter 3.3",
+        "pool": [
+          {
+            "id": "dd_001",
+            "type": "definition",
+            "content": "Differential drive: Two independently driven wheels on a common axis, plus one or more casters for stability. Most common mobile robot configuration.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "dd_002",
+            "type": "intuition",
+            "content": "Control principle: Same speed both wheels → straight line. Different speeds → curved path. Opposite speeds → spin in place. Simple and effective.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "dd_003",
+            "type": "definition",
+            "content": "Robot frame {R}: Origin at center of wheel axis. x-axis points forward. y-axis points left. z-axis points up. Robot velocity expressed in this frame.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "dd_004",
+            "type": "definition",
+            "content": "Inertial frame {I}: Fixed world frame. Robot pose (x_I, y_I, θ) expressed relative to this frame. θ is heading angle from world x-axis.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "dd_005",
+            "type": "equation",
+            "content": "\\dot{x}_R = \\frac{r(\\dot{\\phi}_l + \\dot{\\phi}_r)}{2}",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:dd_forward"
+          },
+          {
+            "id": "dd_006",
+            "type": "equation",
+            "content": "\\dot{\\theta} = \\frac{r(\\dot{\\phi}_r - \\dot{\\phi}_l)}{d}",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:dd_rotation"
+          },
+          {
+            "id": "dd_007",
+            "type": "intuition",
+            "content": "Forward speed = average of wheel speeds. Rotation = difference of wheel speeds divided by wheel separation d. The wider the robot, the slower it turns for same wheel speed difference.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "dd_008",
+            "type": "equation",
+            "content": "\\begin{pmatrix} \\dot{x}_I \\\\ \\dot{y}_I \\\\ \\dot{\\theta} \\end{pmatrix} = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta & 0 \\\\ \\sin\\theta & \\cos\\theta & 0 \\\\ 0 & 0 & 1 \\end{pmatrix} \\begin{pmatrix} \\dot{x}_R \\\\ 0 \\\\ \\dot{\\theta} \\end{pmatrix}",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:dd_world"
+          },
+          {
+            "id": "dd_009",
+            "type": "intuition",
+            "content": "Note: ẏ_R = 0 always. The robot cannot slide sideways—this is the non-holonomic constraint imposed by standard wheels.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          }
+        ]
+      },
+      {
+        "id": "odometry",
+        "title": "Odometry",
+        "layer": 4,
+        "chapter": "Chapter 3.3",
+        "pool": [
+          {
+            "id": "odo_001",
+            "type": "definition",
+            "content": "Odometry: Estimating robot pose by integrating wheel encoder readings over time. Dead reckoning using internal sensors only.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "odo_002",
+            "type": "equation",
+            "content": "x(t) = x(0) + \\int_0^t \\dot{x}(\\tau) d\\tau \\approx x(0) + \\sum_{k=0}^{t} \\dot{x}(k) \\Delta t",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:odometry"
+          },
+          {
+            "id": "odo_003",
+            "type": "derivation",
+            "content": "Discrete update: x(k+1) = x(k) + Δx·Δt, y(k+1) = y(k) + Δy·Δt, θ(k+1) = θ(k) + Δθ·Δt. Velocities computed from encoder differences.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "odo_004",
+            "type": "intuition",
+            "content": "Odometry is an approximation. Errors compound: (1) Integration is approximate. (2) Wheel slip. (3) Uneven terrain. (4) Encoder quantization. Error grows unboundedly over time.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "odo_005",
+            "type": "intuition",
+            "content": "Odometry error growth: After n steps, position uncertainty ≈ √n × per-step uncertainty (random walk). Without correction, a robot quickly becomes lost.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "odo_006",
+            "type": "definition",
+            "content": "Wheel encoder: Sensor measuring wheel rotation. Incremental encoders count pulses (need to track direction). Absolute encoders give position directly.",
+            "format": "text",
+            "file": "sensors.tex"
+          }
+        ]
+      },
+      {
+        "id": "ackermann_steering",
+        "title": "Ackermann Steering",
+        "layer": 4,
+        "chapter": "Chapter 3.3",
+        "pool": [
+          {
+            "id": "ack_001",
+            "type": "definition",
+            "content": "Ackermann steering: Car-like steering where front wheels pivot. Each wheel has its own pivot point arranged so all wheels drive on circles with a common center.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "ack_002",
+            "type": "intuition",
+            "content": "Why Ackermann? Without it, front wheels would scrub (fight each other) when turning. The geometry ensures both wheels roll without slip on different-radius circles.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "ack_003",
+            "type": "equation",
+            "content": "\\tan\\phi = \\frac{L}{R}",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:ackermann"
+          },
+          {
+            "id": "ack_004",
+            "type": "definition",
+            "content": "Bicycle model: Simplified Ackermann model—single front wheel, single rear wheel. Captures essential kinematics while simplifying analysis. L = wheelbase.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "ack_005",
+            "type": "equation",
+            "content": "\\dot{x} = v\\cos\\theta, \\quad \\dot{y} = v\\sin\\theta, \\quad \\dot{\\theta} = \\frac{v\\tan\\phi}{L}",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:bicycle"
+          },
+          {
+            "id": "ack_006",
+            "type": "intuition",
+            "content": "Minimum turning radius: R_min = L/tan(φ_max). Longer wheelbase or smaller max steering angle → larger turning circle. This limits maneuverability.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "ack_007",
+            "type": "intuition",
+            "content": "Ackermann vs. differential drive: Cars can't spin in place (need space to turn). But: single-motor drive, better high-speed stability, no caster wheel needed.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          }
+        ]
+      },
+      {
+        "id": "omnidirectional_drive",
+        "title": "Omnidirectional Drive",
+        "layer": 4,
+        "chapter": "Chapter 3.3",
+        "pool": [
+          {
+            "id": "omni_001",
+            "type": "definition",
+            "content": "Omnidirectional drive: A drive system that can move in any direction instantly without rotating first. Achieved using Swedish/Mecanum or omnidirectional wheels.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "omni_002",
+            "type": "intuition",
+            "content": "Omnidirectional = holonomic. The robot can execute any velocity (vx, vy, ω) independently. No need to rotate before translating sideways.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "omni_003",
+            "type": "definition",
+            "content": "Swedish wheel kinematics: Each wheel contributes velocity along its main axis and perpendicular (via rollers). Four wheels with specific angles allow full 3-DoF planar motion.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          },
+          {
+            "id": "omni_004",
+            "type": "equation",
+            "content": "v_i = v_x + v_y + r_i\\omega_z - h_i\\omega_z",
+            "format": "latex",
+            "file": "kinematics-differential.tex",
+            "location": "eq:swedish"
+          },
+          {
+            "id": "omni_005",
+            "type": "intuition",
+            "content": "Trade-offs: Omnidirectional drives are complex (4 motors), less efficient (rollers slip), lower load capacity, and more expensive. But excellent maneuverability in tight spaces.",
+            "format": "text",
+            "file": "kinematics-differential.tex"
+          }
+        ]
+      },
+      {
+        "id": "actuators_overview",
+        "title": "Actuators Overview",
+        "layer": 3,
+        "chapter": "Chapter 6",
+        "pool": [
+          {
+            "id": "act_001",
+            "type": "definition",
+            "content": "Actuator: A device that converts energy (usually electrical) into mechanical motion. The 'muscles' of a robot that make things move.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "act_002",
+            "type": "definition",
+            "content": "Key actuator properties: Torque/force output, speed, power, efficiency, controllability, backdrivability, size, weight, cost.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "act_003",
+            "type": "intuition",
+            "content": "Actuator selection trade-offs: High torque usually means low speed (and vice versa). Gearing can trade speed for torque. Size/weight constrains what's practical for a given robot.",
+            "format": "text",
+            "file": "actuators.tex"
+          }
+        ]
+      },
+      {
+        "id": "dc_motors",
+        "title": "DC Motors",
+        "layer": 3,
+        "chapter": "Chapter 6",
+        "pool": [
+          {
+            "id": "dc_001",
+            "type": "definition",
+            "content": "DC motor: Converts electrical energy to rotational mechanical energy via electromagnetic interaction between stator field and rotor current.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "dc_002",
+            "type": "definition",
+            "content": "Brushed DC motor: Uses mechanical commutator and brushes to switch current direction. Simple, cheap, but brushes wear and create electrical noise.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "dc_003",
+            "type": "definition",
+            "content": "Brushless DC (BLDC) motor: Electronic commutation using Hall sensors or back-EMF sensing. More efficient, longer life, but needs controller.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "dc_004",
+            "type": "equation",
+            "content": "\\tau = K_t I, \\quad V = K_e \\omega + IR",
+            "format": "latex",
+            "file": "actuators.tex",
+            "location": "eq:dc_motor"
+          },
+          {
+            "id": "dc_005",
+            "type": "intuition",
+            "content": "DC motor characteristics: Torque proportional to current. Speed proportional to voltage (minus resistive losses). Easy to control with PWM.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "dc_006",
+            "type": "definition",
+            "content": "Motor constant Kt: Torque per amp. Also equals back-EMF constant Ke (in consistent units). Higher Kt = more torque but lower speed for same voltage.",
+            "format": "text",
+            "file": "actuators.tex"
+          }
+        ]
+      },
+      {
+        "id": "stepper_motors",
+        "title": "Stepper Motors",
+        "layer": 3,
+        "chapter": "Chapter 6",
+        "pool": [
+          {
+            "id": "step_001",
+            "type": "definition",
+            "content": "Stepper motor: Moves in discrete angular steps (e.g., 1.8° = 200 steps/revolution). Position known from step count without feedback encoder.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "step_002",
+            "type": "intuition",
+            "content": "Stepper advantage: Open-loop position control—just count steps. No encoder needed. Precise positioning for CNC, 3D printers, etc.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "step_003",
+            "type": "intuition",
+            "content": "Stepper disadvantages: Limited torque at high speeds. Can 'miss steps' if overloaded (loses position). Vibrates at certain speeds (resonance).",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "step_004",
+            "type": "definition",
+            "content": "Microstepping: Driving coils with varying currents to achieve fractional steps (1/4, 1/8, 1/16, etc.). Smoother motion, reduced vibration, higher resolution.",
+            "format": "text",
+            "file": "actuators.tex"
+          }
+        ]
+      },
+      {
+        "id": "servo_motors",
+        "title": "Servo Motors",
+        "layer": 3,
+        "chapter": "Chapter 6",
+        "pool": [
+          {
+            "id": "servo_001",
+            "type": "definition",
+            "content": "Servo motor: An integrated package of motor + gearbox + position sensor + controller. Commanded by position (hobby) or velocity/torque (industrial).",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "servo_002",
+            "type": "definition",
+            "content": "Hobby servo: Controlled via PWM pulse width (1-2ms). Internal controller moves to commanded angle. Limited rotation (usually 180°). Cheap, ubiquitous.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "servo_003",
+            "type": "definition",
+            "content": "Industrial servo: Brushless motor with high-resolution encoder. External controller for position/velocity/torque control. High performance, expensive.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "servo_004",
+            "type": "intuition",
+            "content": "Servo = closed-loop control. The controller continuously adjusts motor power to minimize error between commanded and actual position. Key for precision robotics.",
+            "format": "text",
+            "file": "actuators.tex"
+          }
+        ]
+      },
+      {
+        "id": "gearing",
+        "title": "Gears and Transmissions",
+        "layer": 3,
+        "chapter": "Chapter 6",
+        "pool": [
+          {
+            "id": "gear_001",
+            "type": "definition",
+            "content": "Gear ratio N: Output torque / input torque = input speed / output speed. N > 1 means speed reduction with torque multiplication.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "gear_002",
+            "type": "equation",
+            "content": "N = \\frac{\\tau_{out}}{\\tau_{in}} = \\frac{\\omega_{in}}{\\omega_{out}}",
+            "format": "latex",
+            "file": "actuators.tex",
+            "location": "eq:gear_ratio"
+          },
+          {
+            "id": "gear_003",
+            "type": "definition",
+            "content": "Harmonic drive (strain wave): Very high ratio (50:1 to 320:1) in compact package. Zero backlash. Common in robot joints. Expensive.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "gear_004",
+            "type": "definition",
+            "content": "Planetary gearbox: Compact, high torque capacity, multiple gear ratios possible. Sun gear, planet gears, ring gear arrangement.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "gear_005",
+            "type": "definition",
+            "content": "Backlash: Play/looseness in gear mesh. Causes position error and vibration. Harmonic drives and preloaded gears minimize backlash.",
+            "format": "text",
+            "file": "actuators.tex"
+          },
+          {
+            "id": "gear_006",
+            "type": "definition",
+            "content": "Backdrivability: Can output shaft drive input shaft? High gear ratios typically not backdrivable (friction locks). Affects safety and force sensing.",
+            "format": "text",
+            "file": "actuators.tex"
+          }
+        ]
+      },
+      {
+        "id": "sensors_overview",
+        "title": "Sensors Overview",
+        "layer": 3,
+        "chapter": "Chapter 7",
+        "pool": [
+          {
+            "id": "sens_001",
+            "type": "definition",
+            "content": "Sensor: A device that measures a physical quantity and converts it to a signal (usually electrical) that can be read by the robot's computer.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "sens_002",
+            "type": "definition",
+            "content": "Proprioceptive sensors: Measure internal state—joint angles (encoders), velocities (tachometers), forces (strain gauges), orientation (IMU).",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "sens_003",
+            "type": "definition",
+            "content": "Exteroceptive sensors: Measure external environment—distance (lidar, sonar, IR), vision (cameras), touch (tactile arrays), sound (microphones).",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "sens_004",
+            "type": "definition",
+            "content": "Key sensor properties: Range, resolution, accuracy, precision, noise, bandwidth, cost, size, power consumption.",
+            "format": "text",
+            "file": "sensors.tex"
+          }
+        ]
+      },
+      {
+        "id": "encoders",
+        "title": "Encoders",
+        "layer": 3,
+        "chapter": "Chapter 7",
+        "pool": [
+          {
+            "id": "enc_001",
+            "type": "definition",
+            "content": "Encoder: Sensor measuring rotational or linear position. Essential for servo control and odometry. Two main types: incremental and absolute.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "enc_002",
+            "type": "definition",
+            "content": "Incremental encoder: Outputs pulses as shaft rotates. Two channels (A, B) in quadrature allow direction detection. Count pulses for position; differentiate for velocity.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "enc_003",
+            "type": "definition",
+            "content": "Quadrature encoding: A and B channels 90° out of phase. If A leads B: forward. If B leads A: backward. 4× resolution by counting all edges.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "enc_004",
+            "type": "definition",
+            "content": "Absolute encoder: Outputs unique code for each position. Knows position immediately on power-up. More expensive, often used for joint angles.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "enc_005",
+            "type": "definition",
+            "content": "Encoder resolution: Counts per revolution (CPR) or pulses per revolution (PPR). Higher resolution = more precise position measurement. 1000-10000 CPR common.",
+            "format": "text",
+            "file": "sensors.tex"
+          }
+        ]
+      },
+      {
+        "id": "imu",
+        "title": "Inertial Measurement Unit",
+        "layer": 3,
+        "chapter": "Chapter 7",
+        "pool": [
+          {
+            "id": "imu_001",
+            "type": "definition",
+            "content": "IMU: Inertial Measurement Unit. Typically combines 3-axis accelerometer + 3-axis gyroscope. May include 3-axis magnetometer (9-DoF IMU).",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "imu_002",
+            "type": "definition",
+            "content": "Accelerometer: Measures linear acceleration (including gravity). MEMS accelerometers use tiny proof masses on springs. Can determine tilt from gravity direction.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "imu_003",
+            "type": "intuition",
+            "content": "Accelerometer limitation: Cannot distinguish gravity from acceleration. A stationary tilted IMU and a horizontally accelerating IMU produce identical readings.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "imu_004",
+            "type": "definition",
+            "content": "Gyroscope: Measures angular velocity (rotation rate). MEMS gyros use vibrating structures and Coriolis effect. Integrate to get orientation.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "imu_005",
+            "type": "intuition",
+            "content": "Gyro drift: Small bias errors accumulate when integrating angular velocity. MEMS gyros drift significantly—orientation estimate degrades over minutes without correction.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "imu_006",
+            "type": "definition",
+            "content": "Magnetometer: Measures magnetic field (including Earth's). Provides absolute heading reference. Affected by local magnetic disturbances (motors, metal structures).",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "imu_007",
+            "type": "intuition",
+            "content": "Sensor fusion: Combine accelerometer (long-term stable but noisy) with gyroscope (short-term accurate but drifts) using complementary or Kalman filter. Best of both worlds.",
+            "format": "text",
+            "file": "sensors.tex"
+          }
+        ]
+      },
+      {
+        "id": "distance_sensors",
+        "title": "Distance Sensors",
+        "layer": 3,
+        "chapter": "Chapter 7",
+        "pool": [
+          {
+            "id": "dist_001",
+            "type": "definition",
+            "content": "Distance sensor: Measures distance to nearest object in a given direction. Technologies: infrared, ultrasonic, laser (lidar), structured light, time-of-flight cameras.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "dist_002",
+            "type": "definition",
+            "content": "Infrared range finder: Emits IR beam, measures reflected light intensity or angle. Short range (<1m typically). Affected by surface color and ambient light.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "dist_003",
+            "type": "definition",
+            "content": "Ultrasonic sensor: Emits sound pulse, measures time to echo return. Longer range (several meters). Wide beam (cone ~30°). Affected by soft/angled surfaces.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "dist_004",
+            "type": "equation",
+            "content": "d = \\frac{c \\cdot t}{2}",
+            "format": "latex",
+            "file": "sensors.tex",
+            "location": "eq:tof"
+          },
+          {
+            "id": "dist_005",
+            "type": "definition",
+            "content": "Lidar: Laser-based distance measurement. Very accurate, long range, narrow beam. 2D scanning lidar rotates single beam. 3D lidar uses multiple beams or 2D scanning.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "dist_006",
+            "type": "definition",
+            "content": "Time-of-Flight (ToF) camera: Measures distance at each pixel using modulated light and phase detection. Produces depth images at video rates.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "dist_007",
+            "type": "definition",
+            "content": "Structured light: Projects known pattern (dots, stripes), observes distortion to compute depth. Used in Kinect v1. Works indoors, fails in sunlight.",
+            "format": "text",
+            "file": "sensors.tex"
+          }
+        ]
+      },
+      {
+        "id": "force_torque_sensors",
+        "title": "Force/Torque Sensors",
+        "layer": 3,
+        "chapter": "Chapter 7",
+        "pool": [
+          {
+            "id": "ft_001",
+            "type": "definition",
+            "content": "Force/Torque sensor: Measures 6-axis wrench (3 forces + 3 torques) at mounting point. Uses strain gauges on a calibrated structure.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "ft_002",
+            "type": "definition",
+            "content": "Strain gauge: Resistor whose resistance changes with deformation. Mounted on flexing element in Wheatstone bridge configuration for sensitivity.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "ft_003",
+            "type": "intuition",
+            "content": "Wrist-mounted F/T sensor: Placed between last joint and end-effector. Measures contact forces during manipulation. Essential for assembly, polishing, human interaction.",
+            "format": "text",
+            "file": "sensors.tex"
+          },
+          {
+            "id": "ft_004",
+            "type": "intuition",
+            "content": "Force control: Use F/T sensor feedback to regulate contact force. Example: maintain 10N while polishing regardless of surface irregularities.",
+            "format": "text",
+            "file": "sensors.tex"
+          }
+        ]
+      },
+      {
+        "id": "statics",
+        "title": "Statics and Force Analysis",
+        "layer": 4,
+        "chapter": "Chapter 4",
+        "pool": [
+          {
+            "id": "stat_001",
+            "type": "definition",
+            "content": "Statics: Analysis of forces on systems in equilibrium (no acceleration). Sum of forces = 0, sum of torques = 0. Foundation for grasp analysis and load calculation.",
+            "format": "text",
+            "file": "forces.tex"
+          },
+          {
+            "id": "stat_002",
+            "type": "definition",
+            "content": "Wrench: A 6-vector combining force F = [fx, fy, fz]ᵀ and torque τ = [τx, τy, τz]ᵀ. Written W = [F; τ]. Dual to velocity twist.",
+            "format": "text",
+            "file": "forces.tex"
+          },
+          {
+            "id": "stat_003",
+            "type": "equation",
+            "content": "W = \\begin{pmatrix} F \\\\ \\tau \\end{pmatrix} = \\begin{pmatrix} f_x \\\\ f_y \\\\ f_z \\\\ \\tau_x \\\\ \\tau_y \\\\ \\tau_z \\end{pmatrix}",
+            "format": "latex",
+            "file": "forces.tex",
+            "location": "eq:wrench"
+          },
+          {
+            "id": "stat_004",
+            "type": "definition",
+            "content": "Kineto-statics duality: Velocity and force are dual—they transform inversely. If ν = Jq̇ for velocities, then τ = JᵀW for forces. The Jacobian transpose maps task-space forces to joint torques.",
+            "format": "text",
+            "file": "forces.tex"
+          },
+          {
+            "id": "stat_005",
+            "type": "equation",
+            "content": "\\tau = J^T W",
+            "format": "latex",
+            "file": "forces.tex",
+            "location": "eq:kinetostatics"
+          },
+          {
+            "id": "stat_006",
+            "type": "intuition",
+            "content": "Using Jᵀ: Given desired end-effector force, compute required joint torques. This is how force control works—command joint torques to achieve task-space forces.",
+            "format": "text",
+            "file": "forces.tex"
+          },
+          {
+            "id": "stat_007",
+            "type": "definition",
+            "content": "Manipulability ellipsoid: Visualization of how easily the robot can move/exert force in different directions. Elongated in easy directions, flattened in hard directions.",
+            "format": "text",
+            "file": "forces.tex"
+          },
+          {
+            "id": "stat_008",
+            "type": "intuition",
+            "content": "At singularities: Manipulability ellipsoid collapses in one direction. Robot cannot move/exert force in that direction regardless of joint effort.",
+            "format": "text",
+            "file": "forces.tex"
+          }
+        ]
+      },
+      {
+        "id": "friction",
+        "title": "Friction",
+        "layer": 4,
+        "chapter": "Chapter 5",
+        "pool": [
+          {
+            "id": "fric_001",
+            "type": "definition",
+            "content": "Coulomb friction: Maximum friction force proportional to normal force. Ff ≤ μFn, where μ is friction coefficient.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "fric_002",
+            "type": "equation",
+            "content": "F_f \\leq \\mu F_n",
+            "format": "latex",
+            "file": "grasping.tex",
+            "location": "eq:coulomb"
+          },
+          {
+            "id": "fric_003",
+            "type": "definition",
+            "content": "Static vs kinetic friction: Static μs (before sliding) typically higher than kinetic μk (during sliding). Objects stick until force exceeds μsFn, then slide with resistance μkFn.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "fric_004",
+            "type": "definition",
+            "content": "Friction cone: The set of forces that maintain contact without slip. Half-angle = arctan(μ). Forces inside cone: object stays put. Forces outside: object slides.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "fric_005",
+            "type": "intuition",
+            "content": "Higher friction = wider cone = more stable grasp. Rubber (high μ) grips better than steel (low μ). Why gripper fingers often have rubber pads.",
+            "format": "text",
+            "file": "grasping.tex"
+          }
+        ]
+      },
+      {
+        "id": "grasping",
+        "title": "Grasping",
+        "layer": 4,
+        "chapter": "Chapter 5",
+        "pool": [
+          {
+            "id": "grasp_001",
+            "type": "definition",
+            "content": "Grasp: A set of contacts between gripper and object that constrains object motion. Goal: hold object securely despite external disturbances.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grasp_002",
+            "type": "definition",
+            "content": "Form closure: Object constrained purely by geometry—cannot move regardless of friction. Requires many contacts surrounding object.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grasp_003",
+            "type": "definition",
+            "content": "Force closure: Object constrained by friction forces—can resist any external wrench by appropriate contact forces. Fewer contacts needed than form closure.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grasp_004",
+            "type": "intuition",
+            "content": "Force closure test: Can contact forces (within friction cones) produce any desired wrench on object? If yes, grasp has force closure and can resist any disturbance.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grasp_005",
+            "type": "definition",
+            "content": "Grasp matrix G: Maps contact forces to object wrench. W_object = G · f_contacts. If G spans full wrench space, grasp can produce any wrench.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grasp_006",
+            "type": "intuition",
+            "content": "Antipodal grasp: Two-finger grasp where contact normals are collinear and oppose. Simplest force-closure grasp. Works for parallel-jaw grippers on convex objects.",
+            "format": "text",
+            "file": "grasping.tex"
+          }
+        ]
+      },
+      {
+        "id": "gripper_types",
+        "title": "Gripper Mechanisms",
+        "layer": 4,
+        "chapter": "Chapter 5",
+        "pool": [
+          {
+            "id": "grip_001",
+            "type": "definition",
+            "content": "Parallel jaw gripper: Two flat fingers move linearly toward each other. 1 DoF. Simple, reliable. Limited to objects fitting between fingers.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grip_002",
+            "type": "definition",
+            "content": "Angular gripper: Fingers pivot rather than translate. Can have wider opening for same actuator travel. Common for larger objects.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grip_003",
+            "type": "definition",
+            "content": "Vacuum gripper: Uses suction to hold flat/smooth objects. Works on surfaces that are hard to grasp mechanically. Requires air supply.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grip_004",
+            "type": "definition",
+            "content": "Soft gripper: Compliant fingers that conform to object shape. Made of rubber, silicone, or pneumatic bladders. Gentle on delicate objects.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grip_005",
+            "type": "definition",
+            "content": "Multi-fingered hand: 3+ fingers with multiple joints each. High dexterity—can manipulate objects in-hand. Complex control. Examples: Shadow Hand, Allegro Hand.",
+            "format": "text",
+            "file": "grasping.tex"
+          },
+          {
+            "id": "grip_006",
+            "type": "intuition",
+            "content": "Gripper selection: Match to task. Parallel jaw for prismatic objects. Vacuum for flat sheets. Soft for fragile items. Dexterous hand for complex manipulation.",
+            "format": "text",
+            "file": "grasping.tex"
+          }
+        ]
+      },
+      {
+        "id": "image_formation",
+        "title": "Image Formation",
+        "layer": 5,
+        "chapter": "Chapter 8",
+        "pool": [
+          {
+            "id": "img_001",
+            "type": "definition",
+            "content": "Image: A 2D array of intensity values. Grayscale: single value per pixel. Color: typically 3 values (RGB) per pixel. Values usually 0-255 (8-bit).",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "img_002",
+            "type": "intuition",
+            "content": "Image as signal: Treat image I(x,y) as a 2D function. x, y are spatial coordinates. I is intensity. Image processing = signal processing in 2D.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "img_003",
+            "type": "definition",
+            "content": "Pinhole camera model: Light rays pass through single point (pinhole) to form inverted image on sensor. Defines relationship between 3D world and 2D image.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "img_004",
+            "type": "equation",
+            "content": "\\frac{x}{X} = \\frac{y}{Y} = \\frac{f}{Z}",
+            "format": "latex",
+            "file": "vision.tex",
+            "location": "eq:pinhole"
+          },
+          {
+            "id": "img_005",
+            "type": "definition",
+            "content": "Focal length f: Distance from pinhole to image plane. Determines field of view and magnification. Larger f = narrower view, more magnification.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "img_006",
+            "type": "intuition",
+            "content": "Perspective projection loses depth: A 3D point projects to 2D pixel. Cannot recover Z from single image. Need stereo, structure from motion, or depth sensor.",
+            "format": "text",
+            "file": "vision.tex"
+          }
+        ]
+      },
+      {
+        "id": "convolution_images",
+        "title": "Image Convolution",
+        "layer": 5,
+        "chapter": "Chapter 8",
+        "pool": [
+          {
+            "id": "conv_img_001",
+            "type": "definition",
+            "content": "2D Convolution: Slide kernel (small matrix) over image, at each position compute weighted sum of covered pixels. Output is filtered image.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "conv_img_002",
+            "type": "equation",
+            "content": "(I * K)(x,y) = \\sum_u \\sum_v I(x-u, y-v) K(u,v)",
+            "format": "latex",
+            "file": "vision.tex",
+            "location": "eq:convolution_2d"
+          },
+          {
+            "id": "conv_img_003",
+            "type": "definition",
+            "content": "Kernel (filter): Small matrix of weights defining the operation. Different kernels produce different effects: blur, sharpen, edge detect, etc.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "conv_img_004",
+            "type": "example",
+            "content": "Box blur kernel: All 1s divided by count. Example 3×3: [[1,1,1],[1,1,1],[1,1,1]]/9. Averages neighbors → smooths image.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "conv_img_005",
+            "type": "definition",
+            "content": "Gaussian blur: Kernel weights follow Gaussian distribution. Larger sigma = more blur. Reduces noise while preserving edges better than box blur.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "conv_img_006",
+            "type": "equation",
+            "content": "G(x,y) = \\frac{1}{2\\pi\\sigma^2} e^{-\\frac{x^2+y^2}{2\\sigma^2}}",
+            "format": "latex",
+            "file": "vision.tex",
+            "location": "eq:gaussian_kernel"
+          }
+        ]
+      },
+      {
+        "id": "edge_detection",
+        "title": "Edge Detection",
+        "layer": 5,
+        "chapter": "Chapter 8",
+        "pool": [
+          {
+            "id": "edge_001",
+            "type": "definition",
+            "content": "Edge: Location of rapid intensity change. Edges often correspond to object boundaries, shadows, or texture changes. Finding edges is fundamental to vision.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "edge_002",
+            "type": "definition",
+            "content": "Gradient: Vector of partial derivatives [∂I/∂x, ∂I/∂y]. Points in direction of steepest intensity increase. Magnitude indicates edge strength.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "edge_003",
+            "type": "definition",
+            "content": "Sobel operator: Kernels approximating x and y derivatives. Gx detects vertical edges, Gy detects horizontal edges.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "edge_004",
+            "type": "equation",
+            "content": "G_x = \\begin{pmatrix} -1 & 0 & 1 \\\\ -2 & 0 & 2 \\\\ -1 & 0 & 1 \\end{pmatrix}, \\quad G_y = \\begin{pmatrix} -1 & -2 & -1 \\\\ 0 & 0 & 0 \\\\ 1 & 2 & 1 \\end{pmatrix}",
+            "format": "latex",
+            "file": "vision.tex",
+            "location": "eq:sobel"
+          },
+          {
+            "id": "edge_005",
+            "type": "equation",
+            "content": "\\|\\nabla I\\| = \\sqrt{G_x^2 + G_y^2}, \\quad \\theta = \\text{atan2}(G_y, G_x)",
+            "format": "latex",
+            "file": "vision.tex",
+            "location": "eq:gradient_magnitude"
+          },
+          {
+            "id": "edge_006",
+            "type": "definition",
+            "content": "Canny edge detector: Multi-stage algorithm: (1) Gaussian blur, (2) gradient computation, (3) non-maximum suppression, (4) hysteresis thresholding. Gold standard for edge detection.",
+            "format": "text",
+            "file": "vision.tex"
+          }
+        ]
+      },
+      {
+        "id": "stereo_vision",
+        "title": "Stereo Vision",
+        "layer": 5,
+        "chapter": "Chapter 8",
+        "pool": [
+          {
+            "id": "stereo_001",
+            "type": "definition",
+            "content": "Stereo vision: Using two cameras (known geometry) to triangulate 3D positions. Mimics human binocular vision.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "stereo_002",
+            "type": "definition",
+            "content": "Baseline: Distance between camera centers. Larger baseline = better depth resolution but harder to match points (more disparity).",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "stereo_003",
+            "type": "definition",
+            "content": "Disparity: Difference in x-coordinates of matching points between left and right images. Inversely proportional to depth.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "stereo_004",
+            "type": "equation",
+            "content": "Z = \\frac{f \\cdot b}{d}",
+            "format": "latex",
+            "file": "vision.tex",
+            "location": "eq:stereo_depth"
+          },
+          {
+            "id": "stereo_005",
+            "type": "intuition",
+            "content": "Stereo correspondence problem: Which pixel in right image matches pixel in left image? Hard due to occlusion, textureless regions, repetitive patterns.",
+            "format": "text",
+            "file": "vision.tex"
+          },
+          {
+            "id": "stereo_006",
+            "type": "definition",
+            "content": "Epipolar geometry: Matching point must lie on a specific line (epipolar line) in other image. Reduces 2D search to 1D. Requires calibrated cameras.",
+            "format": "text",
+            "file": "vision.tex"
+          }
+        ]
+      },
+      {
+        "id": "feature_detection",
+        "title": "Feature Detection",
+        "layer": 5,
+        "chapter": "Chapter 9",
+        "pool": [
+          {
+            "id": "feat_001",
+            "type": "definition",
+            "content": "Feature: A distinctive, detectable location in an image—typically corners, blobs, or edge junctions. Should be repeatable and informative.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "feat_002",
+            "type": "definition",
+            "content": "Harris corner detector: Finds points where intensity changes significantly in all directions. Uses eigenvalues of structure tensor to classify corners.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "feat_003",
+            "type": "definition",
+            "content": "SIFT (Scale-Invariant Feature Transform): Detects blob-like features across scales using Difference-of-Gaussian. Creates 128-dim descriptor histogram of gradients.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "feat_004",
+            "type": "intuition",
+            "content": "SIFT invariances: Scale-invariant (finds features at multiple sizes). Rotation-invariant (aligns to dominant gradient). Partially robust to illumination and viewpoint changes.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "feat_005",
+            "type": "definition",
+            "content": "Feature descriptor: Vector summarizing local image appearance around detected point. Enables matching features between images by comparing descriptors.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "feat_006",
+            "type": "definition",
+            "content": "ORB (Oriented FAST and Rotated BRIEF): Fast alternative to SIFT. Binary descriptor (256 bits). Much faster to compute and match. Good for real-time applications.",
+            "format": "text",
+            "file": "features.tex"
+          }
+        ]
+      },
+      {
+        "id": "line_fitting",
+        "title": "Line Fitting",
+        "layer": 5,
+        "chapter": "Chapter 9",
+        "pool": [
+          {
+            "id": "line_001",
+            "type": "definition",
+            "content": "Least squares line fitting: Find line that minimizes sum of squared vertical distances from points. Classic regression problem.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "line_002",
+            "type": "equation",
+            "content": "\\min_m,_b \\sum_i (y_i - (mx_i + b))^2",
+            "format": "latex",
+            "file": "features.tex",
+            "location": "eq:least_squares"
+          },
+          {
+            "id": "line_003",
+            "type": "derivation",
+            "content": "Normal equations: AᵀAx = Aᵀb, where A contains point coordinates, x = [m, b]ᵀ, b contains y values. Closed-form solution exists.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "line_004",
+            "type": "intuition",
+            "content": "Least squares problem: Sensitive to outliers. A single bad point can dramatically skew the fit. Need robust methods for real sensor data.",
+            "format": "text",
+            "file": "features.tex"
+          }
+        ]
+      },
+      {
+        "id": "ransac",
+        "title": "RANSAC",
+        "layer": 5,
+        "chapter": "Chapter 9",
+        "pool": [
+          {
+            "id": "ransac_001",
+            "type": "definition",
+            "content": "RANSAC (RANdom SAmple Consensus): Robust fitting algorithm that handles outliers. Iteratively samples minimal point sets, fits model, counts inliers.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "ransac_002",
+            "type": "derivation",
+            "content": "RANSAC algorithm: (1) Randomly sample minimum points for model (2 for line). (2) Fit model to samples. (3) Count inliers within threshold. (4) Repeat, keep best. (5) Refit to all inliers.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "ransac_003",
+            "type": "intuition",
+            "content": "RANSAC philosophy: Most random samples contain at least one outlier → bad fit. But some samples are all inliers → good fit. More iterations = higher chance of finding good sample.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "ransac_004",
+            "type": "equation",
+            "content": "k = \\frac{\\log(1-p)}{\\log(1-w^n)}",
+            "format": "latex",
+            "file": "features.tex",
+            "location": "eq:ransac_iterations"
+          },
+          {
+            "id": "ransac_005",
+            "type": "intuition",
+            "content": "k = iterations needed, p = desired success probability, w = inlier ratio, n = sample size. With 50% outliers, need ~17 iterations for 99% confidence on a line.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "ransac_006",
+            "type": "example",
+            "content": "RANSAC applications: Line fitting in lidar scans, plane detection in point clouds, homography estimation for image stitching, fundamental matrix estimation.",
+            "format": "text",
+            "file": "features.tex"
+          }
+        ]
+      },
+      {
+        "id": "hough_transform",
+        "title": "Hough Transform",
+        "layer": 5,
+        "chapter": "Chapter 9",
+        "pool": [
+          {
+            "id": "hough_001",
+            "type": "definition",
+            "content": "Hough transform: Maps image points to parameter space. Each point votes for all models passing through it. Peaks in accumulator indicate detected shapes.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "hough_002",
+            "type": "definition",
+            "content": "Line parameterization: ρ = x·cos(θ) + y·sin(θ), where ρ is perpendicular distance from origin, θ is angle. Avoids infinite slope problem of y = mx + b.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "hough_003",
+            "type": "equation",
+            "content": "\\rho = x\\cos\\theta + y\\sin\\theta",
+            "format": "latex",
+            "file": "features.tex",
+            "location": "eq:hough_line"
+          },
+          {
+            "id": "hough_004",
+            "type": "derivation",
+            "content": "Hough for lines: Each edge point traces a sinusoid in (ρ, θ) space. Collinear points have sinusoids intersecting at one point. That point = the line parameters.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "hough_005",
+            "type": "intuition",
+            "content": "Hough transform is robust: Works even if line is broken into segments. All points on the line vote for same (ρ, θ). Good for detecting lanes, walls, straight edges.",
+            "format": "text",
+            "file": "features.tex"
+          },
+          {
+            "id": "hough_006",
+            "type": "definition",
+            "content": "Generalized Hough transform: Can detect arbitrary shapes by using a lookup table of edge points relative to center. Flexible but expensive.",
+            "format": "text",
+            "file": "features.tex"
+          }
+        ]
+      },
+      {
+        "id": "neural_network_basics",
+        "title": "Neural Networks Fundamentals",
+        "layer": 5,
+        "chapter": "Chapter 10",
+        "pool": [
+          {
+            "id": "nn_001",
+            "type": "definition",
+            "content": "Artificial neuron (perceptron): Computes weighted sum of inputs, adds bias, applies nonlinear activation function. y = g(Σwᵢxᵢ + b).",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "nn_002",
+            "type": "equation",
+            "content": "y = g\\left(\\sum_{i} w_i x_i + b\\right) = g(\\mathbf{w}^T \\mathbf{x} + b)",
+            "format": "latex",
+            "file": "deeplearning.tex",
+            "location": "eq:perceptron"
+          },
+          {
+            "id": "nn_003",
+            "type": "definition",
+            "content": "Activation functions: Sigmoid σ(x) = 1/(1+e⁻ˣ), squashes to [0,1]. ReLU(x) = max(0,x), simple and effective. Tanh squashes to [-1,1].",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "nn_004",
+            "type": "intuition",
+            "content": "Why nonlinearity? Without it, stacked layers collapse to single linear transform. Nonlinearity enables learning complex functions.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "nn_005",
+            "type": "definition",
+            "content": "Multi-layer perceptron (MLP): Stack of fully-connected layers. Input layer → hidden layers → output layer. Universal approximator with enough hidden units.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "nn_006",
+            "type": "definition",
+            "content": "Loss function: Measures how wrong predictions are. MSE for regression: L = Σ(y - ŷ)². Cross-entropy for classification. Training minimizes loss.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          }
+        ]
+      },
+      {
+        "id": "backpropagation",
+        "title": "Backpropagation",
+        "layer": 5,
+        "chapter": "Appendix D",
+        "pool": [
+          {
+            "id": "bp_001",
+            "type": "definition",
+            "content": "Backpropagation: Algorithm to compute gradient of loss with respect to all weights. Enables training neural networks via gradient descent.",
+            "format": "text",
+            "file": "backpropagation.tex"
+          },
+          {
+            "id": "bp_002",
+            "type": "intuition",
+            "content": "Key insight: Use chain rule, compute gradients backward from output to input. Reuse intermediate results—much more efficient than computing each gradient separately.",
+            "format": "text",
+            "file": "backpropagation.tex"
+          },
+          {
+            "id": "bp_003",
+            "type": "definition",
+            "content": "Error signal δ at layer k: δₖ = ∂L/∂aₖ, where aₖ is pre-activation. Propagates backward: δₖ = g'(aₖ) · Σⱼ(wₖⱼ · δₖ₊₁).",
+            "format": "text",
+            "file": "backpropagation.tex"
+          },
+          {
+            "id": "bp_004",
+            "type": "equation",
+            "content": "\\frac{\\partial L}{\\partial w_{ij}^k} = \\delta_j^k o_i^{k-1}",
+            "format": "latex",
+            "file": "backpropagation.tex",
+            "location": "eq:backprop"
+          },
+          {
+            "id": "bp_005",
+            "type": "derivation",
+            "content": "Training loop: (1) Forward pass: compute predictions. (2) Compute loss. (3) Backward pass: compute gradients via backprop. (4) Update weights: w ← w - α·∂L/∂w. (5) Repeat.",
+            "format": "text",
+            "file": "backpropagation.tex"
+          },
+          {
+            "id": "bp_006",
+            "type": "intuition",
+            "content": "Modern frameworks (PyTorch, TensorFlow) implement automatic differentiation. Define forward computation; gradients computed automatically. No manual backprop derivation needed.",
+            "format": "text",
+            "file": "backpropagation.tex"
+          }
+        ]
+      },
+      {
+        "id": "cnn",
+        "title": "Convolutional Neural Networks",
+        "layer": 5,
+        "chapter": "Chapter 10",
+        "pool": [
+          {
+            "id": "cnn_001",
+            "type": "definition",
+            "content": "CNN: Neural network using convolutional layers instead of fully-connected. Learns spatial filters. State-of-the-art for image tasks.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "cnn_002",
+            "type": "definition",
+            "content": "Convolutional layer: Learns K filters (kernels). Each filter slides over input, producing a feature map. Detects local patterns regardless of position.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "cnn_003",
+            "type": "intuition",
+            "content": "Why convolution? (1) Translation invariance—same filter works everywhere. (2) Weight sharing—fewer parameters than fully-connected. (3) Local connectivity—exploits spatial structure.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "cnn_004",
+            "type": "definition",
+            "content": "Pooling layer: Downsamples feature maps by taking max or average over local regions. Reduces size, adds invariance to small translations.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "cnn_005",
+            "type": "intuition",
+            "content": "CNN architecture pattern: [Conv → ReLU → Pool] × N → Flatten → FC layers → Output. Early layers detect edges; later layers detect complex patterns.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          },
+          {
+            "id": "cnn_006",
+            "type": "example",
+            "content": "Famous CNNs: LeNet (1998), AlexNet (2012), VGG (2014), ResNet (2015). Depth increased from 5 to 150+ layers. Error rates dropped dramatically.",
+            "format": "text",
+            "file": "deeplearning.tex"
+          }
+        ]
+      },
+      {
+        "id": "task_architectures",
+        "title": "Task Execution Architectures",
+        "layer": 6,
+        "chapter": "Chapter 11",
+        "pool": [
+          {
+            "id": "task_001",
+            "type": "definition",
+            "content": "Reactive control: Direct sensor-to-actuator mapping. No internal state or planning. Fast but limited. Example: Braitenberg vehicles.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "task_002",
+            "type": "definition",
+            "content": "Braitenberg vehicles: Simple robots with direct sensor-motor wiring. Cross-wiring creates 'aggression' (approach lights). Same-side wiring creates 'fear' (avoid lights).",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "task_003",
+            "type": "intuition",
+            "content": "Braitenberg lesson: Complex-seeming behavior can emerge from simple rules. No explicit goal representation needed. But: limited flexibility, hard to scale.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "task_004",
+            "type": "definition",
+            "content": "Deliberative control: Plan actions based on world model and goals. Slower but flexible. Can reason about consequences. Classical AI planning.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "task_005",
+            "type": "intuition",
+            "content": "Reactive vs deliberative: Trade-off between speed and flexibility. Most modern systems are hybrid—reactive for low-level control, deliberative for high-level decisions.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          }
+        ]
+      },
+      {
+        "id": "fsm",
+        "title": "Finite State Machines",
+        "layer": 6,
+        "chapter": "Chapter 11",
+        "pool": [
+          {
+            "id": "fsm_001",
+            "type": "definition",
+            "content": "FSM: Set of states + transitions between them. Each state has associated behavior. Transitions triggered by conditions (sensor events, timeouts).",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "fsm_002",
+            "type": "example",
+            "content": "Simple FSM: States = {Wander, Approach, Grab}. Transitions: Wander→Approach (object detected), Approach→Grab (close enough), Grab→Wander (object held).",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "fsm_003",
+            "type": "intuition",
+            "content": "FSM advantages: Easy to understand and debug. Predictable behavior. Good for simple sequential tasks.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "fsm_004",
+            "type": "intuition",
+            "content": "FSM disadvantages: State explosion—n states can need O(n²) transitions. Hard to add new behaviors without breaking existing ones. No parallelism.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "fsm_005",
+            "type": "definition",
+            "content": "Hierarchical FSM (HFSM): States can contain sub-FSMs. Reduces complexity by grouping related states. But still fundamentally limited.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          }
+        ]
+      },
+      {
+        "id": "behavior_trees",
+        "title": "Behavior Trees",
+        "layer": 6,
+        "chapter": "Chapter 11",
+        "pool": [
+          {
+            "id": "bt_001",
+            "type": "definition",
+            "content": "Behavior Tree: Hierarchical tree structure for task execution. Nodes are behaviors or control flow. Tick traverses tree each update, executing behaviors.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "bt_002",
+            "type": "definition",
+            "content": "Sequence node: Executes children left-to-right. Returns SUCCESS if all succeed. Returns FAILURE on first failure. Like logical AND.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "bt_003",
+            "type": "definition",
+            "content": "Selector (Fallback) node: Executes children left-to-right. Returns SUCCESS on first success. Returns FAILURE if all fail. Like logical OR.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "bt_004",
+            "type": "definition",
+            "content": "Leaf nodes: Either Actions (do something, return success/failure/running) or Conditions (check something, return success/failure).",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "bt_005",
+            "type": "intuition",
+            "content": "BT advantages over FSM: Modular—subtrees are reusable. Easy to add/remove behaviors. Natural priority ordering. Support for parallel behaviors.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "bt_006",
+            "type": "example",
+            "content": "Example BT: Selector[Sequence[BatteryLow?, GoCharge], Sequence[ObjectNear?, PickUp], Wander]. Try charging if needed, else pick up if possible, else wander.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          }
+        ]
+      },
+      {
+        "id": "strips_planning",
+        "title": "STRIPS Planning",
+        "layer": 6,
+        "chapter": "Chapter 11",
+        "pool": [
+          {
+            "id": "strips_001",
+            "type": "definition",
+            "content": "STRIPS: Classical AI planning formalism. World described by predicates (facts). Actions have preconditions and effects (add/delete lists).",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "strips_002",
+            "type": "definition",
+            "content": "Action schema: Preconditions (what must be true to execute), Add list (facts becoming true), Delete list (facts becoming false). Example: PickUp(x) requires OnTable(x), adds Holding(x), deletes OnTable(x).",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "strips_003",
+            "type": "definition",
+            "content": "Planning problem: Given initial state, goal state, and action schemas, find sequence of actions transforming initial to goal.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "strips_004",
+            "type": "derivation",
+            "content": "Forward search: Start from initial state, apply applicable actions, search for goal. Can use A* with heuristic (e.g., count unsatisfied goals).",
+            "format": "text",
+            "file": "taskexecution.tex"
+          },
+          {
+            "id": "strips_005",
+            "type": "intuition",
+            "content": "STRIPS limitations: Closed-world assumption (unknown = false). Deterministic actions. No uncertainty. No continuous values. Real robotics needs extensions.",
+            "format": "text",
+            "file": "taskexecution.tex"
+          }
+        ]
+      },
+      {
+        "id": "mapping_basics",
+        "title": "Mapping Fundamentals",
+        "layer": 6,
+        "chapter": "Chapter 12",
+        "pool": [
+          {
+            "id": "map_001",
+            "type": "definition",
+            "content": "Map: Representation of environment for navigation and planning. Types: metric (geometric coordinates), topological (graph of places), semantic (labeled regions).",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "map_002",
+            "type": "definition",
+            "content": "Occupancy grid: Discretize space into cells. Each cell stores probability of being occupied. Update via Bayes rule with sensor observations.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "map_003",
+            "type": "equation",
+            "content": "P(m_i | z_{1:t}) = \\frac{P(z_t | m_i) P(m_i | z_{1:t-1})}{P(z_t | z_{1:t-1})}",
+            "format": "latex",
+            "file": "mapping.tex",
+            "location": "eq:occupancy_update"
+          },
+          {
+            "id": "map_004",
+            "type": "definition",
+            "content": "Log-odds representation: l = log(p/(1-p)). Converts multiplicative Bayes updates to additive. Avoids numerical issues with probabilities near 0 or 1.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "map_005",
+            "type": "equation",
+            "content": "l_{t} = l_{t-1} + \\log\\frac{P(m|z)}{1-P(m|z)} - l_0",
+            "format": "latex",
+            "file": "mapping.tex",
+            "location": "eq:log_odds"
+          },
+          {
+            "id": "map_006",
+            "type": "intuition",
+            "content": "Occupancy grid trade-off: Finer resolution = more detail but more memory. Coarser = less memory but lose small features. Typical: 5-10cm cells for indoor robots.",
+            "format": "text",
+            "file": "mapping.tex"
+          }
+        ]
+      },
+      {
+        "id": "icp",
+        "title": "Iterative Closest Point",
+        "layer": 6,
+        "chapter": "Chapter 12",
+        "pool": [
+          {
+            "id": "icp_001",
+            "type": "definition",
+            "content": "ICP: Algorithm to align two point clouds. Iteratively: (1) find closest point pairs, (2) compute optimal rigid transform, (3) apply transform, (4) repeat until convergence.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "icp_002",
+            "type": "derivation",
+            "content": "ICP step 2: Given correspondences, optimal rotation and translation found via SVD of cross-covariance matrix. Closed-form solution.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "icp_003",
+            "type": "intuition",
+            "content": "ICP limitations: Needs good initial guess (can converge to local minimum). Sensitive to outliers. Assumes rigid transformation (no scale change).",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "icp_004",
+            "type": "example",
+            "content": "ICP applications: Lidar scan matching for odometry. Aligning 3D model to point cloud for pose estimation. Registration of multiple views for 3D reconstruction.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "icp_005",
+            "type": "definition",
+            "content": "Point-to-plane ICP: Instead of minimizing point-to-point distance, minimize distance to tangent plane at closest point. Converges faster, more accurate on smooth surfaces.",
+            "format": "text",
+            "file": "mapping.tex"
+          }
+        ]
+      },
+      {
+        "id": "octomap",
+        "title": "Octomap and 3D Mapping",
+        "layer": 6,
+        "chapter": "Chapter 12",
+        "pool": [
+          {
+            "id": "octo_001",
+            "type": "definition",
+            "content": "Octomap: 3D occupancy map using octree data structure. Hierarchical subdivision of space. Only subdivides where needed—efficient memory use.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "octo_002",
+            "type": "intuition",
+            "content": "Octree: Tree where each node has 8 children (octants). Large empty/full regions stored as single node. Detail added only where occupancy varies.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "octo_003",
+            "type": "intuition",
+            "content": "Octomap advantages: Probabilistic updates, multi-resolution queries, efficient storage of large outdoor environments. Standard for 3D mapping.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "octo_004",
+            "type": "definition",
+            "content": "TSDF (Truncated Signed Distance Function): Each voxel stores signed distance to nearest surface. Positive outside, negative inside, zero at surface. Good for dense surface reconstruction.",
+            "format": "text",
+            "file": "mapping.tex"
+          },
+          {
+            "id": "octo_005",
+            "type": "intuition",
+            "content": "TSDF advantages: Naturally handles noise (distances average out). Surface extraction via marching cubes. Used in KinectFusion and similar RGB-D SLAM systems.",
+            "format": "text",
+            "file": "mapping.tex"
+          }
+        ]
+      },
+      {
+        "id": "path_planning_basics",
+        "title": "Path Planning Fundamentals",
+        "layer": 6,
+        "chapter": "Chapter 13",
+        "pool": [
+          {
+            "id": "path_001",
+            "type": "definition",
+            "content": "Path planning: Find collision-free path from start to goal. Input: map, robot model, start, goal. Output: sequence of configurations or waypoints.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "path_002",
+            "type": "definition",
+            "content": "Configuration space (C-space): Space of all robot configurations. For mobile robot: (x, y, θ). For arm: (θ₁, ..., θₙ). Obstacles in workspace map to C-space obstacles.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "path_003",
+            "type": "intuition",
+            "content": "C-space insight: Expand obstacles by robot size → robot becomes point. Plan for point robot in C-space. Collision checking simplified to point-in-region test.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "path_004",
+            "type": "definition",
+            "content": "Completeness: A planner is complete if it finds a path when one exists. Resolution complete: finds path if resolution is fine enough. Probabilistically complete: probability of finding path approaches 1.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "path_005",
+            "type": "definition",
+            "content": "Optimality: An optimal planner finds the shortest/cheapest path. Asymptotically optimal: approaches optimal as planning time increases.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          }
+        ]
+      },
+      {
+        "id": "graph_search",
+        "title": "Graph Search Algorithms",
+        "layer": 6,
+        "chapter": "Chapter 13",
+        "pool": [
+          {
+            "id": "graph_001",
+            "type": "definition",
+            "content": "Dijkstra's algorithm: Find shortest path in weighted graph. Expand lowest-cost node, update neighbor costs. Explores in order of path cost from start.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "graph_002",
+            "type": "derivation",
+            "content": "Dijkstra: (1) Initialize distances to ∞, start to 0. (2) Extract min-cost unvisited node. (3) Update neighbors: d[v] = min(d[v], d[u]+w(u,v)). (4) Repeat until goal reached.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "graph_003",
+            "type": "definition",
+            "content": "A* algorithm: Like Dijkstra but uses f(n) = g(n) + h(n). g(n) = cost from start. h(n) = heuristic estimate to goal. Prioritizes nodes that seem closer to goal.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "graph_004",
+            "type": "equation",
+            "content": "f(n) = g(n) + h(n)",
+            "format": "latex",
+            "file": "pathplanning.tex",
+            "location": "eq:astar"
+          },
+          {
+            "id": "graph_005",
+            "type": "definition",
+            "content": "Admissible heuristic: Never overestimates true cost to goal. h(n) ≤ h*(n). With admissible h, A* is optimal—guaranteed to find shortest path.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "graph_006",
+            "type": "example",
+            "content": "Common heuristics: Euclidean distance (straight line), Manhattan distance (grid), Octile distance (8-connected grid). All admissible for corresponding movement models.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "graph_007",
+            "type": "intuition",
+            "content": "A* vs Dijkstra: A* explores fewer nodes by focusing toward goal. With h=0, A* becomes Dijkstra. Better heuristic = fewer nodes expanded = faster.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          }
+        ]
+      },
+      {
+        "id": "sampling_planners",
+        "title": "Sampling-Based Planners",
+        "layer": 6,
+        "chapter": "Chapter 13",
+        "pool": [
+          {
+            "id": "samp_001",
+            "type": "intuition",
+            "content": "Problem with grid-based: C-space is high-dimensional for robot arms. Grid size exponential in DoF. Need planners that scale to high dimensions.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "samp_002",
+            "type": "definition",
+            "content": "RRT (Rapidly-exploring Random Tree): Build tree by randomly sampling C-space. Extend tree toward samples. Naturally explores unexplored regions.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "samp_003",
+            "type": "derivation",
+            "content": "RRT algorithm: (1) Sample random config q_rand. (2) Find nearest tree node q_near. (3) Extend from q_near toward q_rand by step ε. (4) If collision-free, add new node. (5) Repeat until goal reached.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "samp_004",
+            "type": "intuition",
+            "content": "RRT property: Voronoi bias—nodes in large unexplored regions more likely to be 'nearest' to random samples. Tree naturally expands toward unexplored space.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "samp_005",
+            "type": "definition",
+            "content": "RRT*: RRT with rewiring. When adding node, check if it provides shorter path to nearby existing nodes. Reconnect if so. Asymptotically optimal.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "samp_006",
+            "type": "intuition",
+            "content": "RRT vs RRT*: RRT finds any path quickly. RRT* finds better paths given more time. RRT* paths approach optimal as samples → ∞.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          },
+          {
+            "id": "samp_007",
+            "type": "definition",
+            "content": "PRM (Probabilistic Roadmap): Two phases: (1) Build roadmap by sampling configs, connecting nearby collision-free pairs. (2) Query: connect start/goal to roadmap, search.",
+            "format": "text",
+            "file": "pathplanning.tex"
+          }
+        ]
+      },
+      {
+        "id": "error_propagation",
+        "title": "Error Propagation",
+        "layer": 5,
+        "chapter": "Chapter 15",
+        "pool": [
+          {
+            "id": "err_001",
+            "type": "intuition",
+            "content": "Uncertainty propagates through computation. If input has error, output has error. Error propagation tells us how uncertainty transforms.",
+            "format": "text",
+            "file": "errorpropagation.tex"
+          },
+          {
+            "id": "err_002",
+            "type": "definition",
+            "content": "Error propagation law: For y = f(x), if x has covariance Σₓ, then y has covariance Σᵧ = J Σₓ Jᵀ, where J is the Jacobian of f.",
+            "format": "text",
+            "file": "errorpropagation.tex"
+          },
+          {
+            "id": "err_003",
+            "type": "equation",
+            "content": "\\Sigma_y = J \\Sigma_x J^T",
+            "format": "latex",
+            "file": "errorpropagation.tex",
+            "location": "eq:error_prop"
+          },
+          {
+            "id": "err_004",
+            "type": "derivation",
+            "content": "Derivation: First-order Taylor expansion y ≈ f(μ) + J(x - μ). Variance of y = E[(y - E[y])²] = E[J(x - μ)(x - μ)ᵀJᵀ] = JE[(x - μ)(x - μ)ᵀ]Jᵀ = JΣₓJᵀ.",
+            "format": "text",
+            "file": "errorpropagation.tex"
+          },
+          {
+            "id": "err_005",
+            "type": "example",
+            "content": "Odometry error: Each motion step transforms uncertainty via J. Uncertainties accumulate. After many steps, position uncertainty grows without bound.",
+            "format": "text",
+            "file": "errorpropagation.tex"
+          },
+          {
+            "id": "err_006",
+            "type": "intuition",
+            "content": "Covariance matrix: Diagonal = variances of individual variables. Off-diagonal = covariances (correlations). Positive-definite, symmetric.",
+            "format": "text",
+            "file": "errorpropagation.tex"
+          }
+        ]
+      },
+      {
+        "id": "sensor_fusion",
+        "title": "Sensor Fusion",
+        "layer": 6,
+        "chapter": "Chapter 15",
+        "pool": [
+          {
+            "id": "fuse_001",
+            "type": "definition",
+            "content": "Sensor fusion: Combining multiple sensor measurements to get better estimate than any single sensor. Weights measurements by reliability (inverse variance).",
+            "format": "text",
+            "file": "errorpropagation.tex"
+          },
+          {
+            "id": "fuse_002",
+            "type": "equation",
+            "content": "x_{fused} = \\frac{\\sigma_2^2 x_1 + \\sigma_1^2 x_2}{\\sigma_1^2 + \\sigma_2^2}",
+            "format": "latex",
+            "file": "errorpropagation.tex",
+            "location": "eq:fusion_simple"
+          },
+          {
+            "id": "fuse_003",
+            "type": "equation",
+            "content": "\\sigma_{fused}^2 = \\frac{\\sigma_1^2 \\sigma_2^2}{\\sigma_1^2 + \\sigma_2^2}",
+            "format": "latex",
+            "file": "errorpropagation.tex",
+            "location": "eq:fusion_variance"
+          },
+          {
+            "id": "fuse_004",
+            "type": "intuition",
+            "content": "Key insight: Fused variance is always smaller than either individual variance. More sensors = less uncertainty. Even bad sensors help (a little).",
+            "format": "text",
+            "file": "errorpropagation.tex"
+          },
+          {
+            "id": "fuse_005",
+            "type": "intuition",
+            "content": "Complementary filtering: Combine sensors with different noise characteristics. Gyro: accurate short-term, drifts long-term. Accelerometer: noisy short-term, stable long-term. Fuse for best of both.",
+            "format": "text",
+            "file": "errorpropagation.tex"
+          }
+        ]
+      },
+      {
+        "id": "localization_basics",
+        "title": "Localization Fundamentals",
+        "layer": 6,
+        "chapter": "Chapter 16",
+        "pool": [
+          {
+            "id": "loc_001",
+            "type": "definition",
+            "content": "Localization: Estimating robot pose (position + orientation) in a known map using sensor observations. The 'where am I?' problem.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "loc_002",
+            "type": "definition",
+            "content": "Local localization (tracking): Robot knows approximate initial pose. Track pose over time. Easier—uncertainty stays bounded.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "loc_003",
+            "type": "definition",
+            "content": "Global localization: Robot has no idea where it is initially. Must determine pose from scratch. Harder—must consider all possible poses.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "loc_004",
+            "type": "definition",
+            "content": "Kidnapped robot problem: Robot is suddenly teleported to unknown location. Must recover. Tests ability to detect and recover from localization failure.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "loc_005",
+            "type": "intuition",
+            "content": "Why is localization hard? Sensor noise. Ambiguous environments (symmetry). Odometry drift. Dynamic environments (things move). Partial observability.",
+            "format": "text",
+            "file": "localization.tex"
+          }
+        ]
+      },
+      {
+        "id": "bayes_filter",
+        "title": "Bayes Filter",
+        "layer": 6,
+        "chapter": "Chapter 16",
+        "pool": [
+          {
+            "id": "bf_001",
+            "type": "definition",
+            "content": "Bayes filter: General framework for recursive state estimation. Maintains probability distribution over states (belief). Updates with actions and observations.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "bf_002",
+            "type": "equation",
+            "content": "bel(x_t) = \\eta \\cdot P(z_t|x_t) \\int P(x_t|u_t, x_{t-1}) bel(x_{t-1}) dx_{t-1}",
+            "format": "latex",
+            "file": "localization.tex",
+            "location": "eq:bayes_filter"
+          },
+          {
+            "id": "bf_003",
+            "type": "definition",
+            "content": "Prediction step: ∫P(xₜ|uₜ, xₜ₋₁)bel(xₜ₋₁)dx. Apply motion model to propagate belief forward. Uncertainty typically increases.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "bf_004",
+            "type": "definition",
+            "content": "Update step: η·P(zₜ|xₜ)·bel⁻(xₜ). Weight predicted belief by observation likelihood. Uncertainty typically decreases.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "bf_005",
+            "type": "intuition",
+            "content": "Bayes filter cycle: Predict (motion spreads uncertainty) → Update (observation concentrates uncertainty). Repeat forever. Balance between growing and shrinking uncertainty.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "bf_006",
+            "type": "intuition",
+            "content": "Bayes filter is abstract. Concrete implementations differ in how they represent belief: Kalman filter (Gaussian), particle filter (samples), histogram filter (grid).",
+            "format": "text",
+            "file": "localization.tex"
+          }
+        ]
+      },
+      {
+        "id": "kalman_filter",
+        "title": "Kalman Filter",
+        "layer": 6,
+        "chapter": "Chapter 16",
+        "pool": [
+          {
+            "id": "kf_001",
+            "type": "definition",
+            "content": "Kalman filter: Bayes filter for linear systems with Gaussian noise. Represents belief as Gaussian (mean + covariance). Optimal for linear-Gaussian case.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "kf_002",
+            "type": "equation",
+            "content": "\\bar{\\mu}_t = A\\mu_{t-1} + Bu_t, \\quad \\bar{\\Sigma}_t = A\\Sigma_{t-1}A^T + R",
+            "format": "latex",
+            "file": "localization.tex",
+            "location": "eq:kf_predict"
+          },
+          {
+            "id": "kf_003",
+            "type": "equation",
+            "content": "K_t = \\bar{\\Sigma}_t C^T (C\\bar{\\Sigma}_t C^T + Q)^{-1}",
+            "format": "latex",
+            "file": "localization.tex",
+            "location": "eq:kalman_gain"
+          },
+          {
+            "id": "kf_004",
+            "type": "equation",
+            "content": "\\mu_t = \\bar{\\mu}_t + K_t(z_t - C\\bar{\\mu}_t), \\quad \\Sigma_t = (I - K_t C)\\bar{\\Sigma}_t",
+            "format": "latex",
+            "file": "localization.tex",
+            "location": "eq:kf_update"
+          },
+          {
+            "id": "kf_005",
+            "type": "definition",
+            "content": "Kalman gain K: Weights innovation (zₜ - Cμ̄ₜ) when updating estimate. High K: trust observation. Low K: trust prediction. K depends on relative uncertainties.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "kf_006",
+            "type": "definition",
+            "content": "EKF (Extended Kalman Filter): Linearizes nonlinear motion/observation models using Jacobians. Applies standard Kalman updates to linearized system. Most common filter in robotics.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "kf_007",
+            "type": "intuition",
+            "content": "EKF limitations: Only one mode (unimodal Gaussian). Cannot represent 'robot might be here OR there'. Linearization can diverge if nonlinearity is strong.",
+            "format": "text",
+            "file": "localization.tex"
+          }
+        ]
+      },
+      {
+        "id": "particle_filter",
+        "title": "Particle Filter",
+        "layer": 6,
+        "chapter": "Chapter 16",
+        "pool": [
+          {
+            "id": "pf_001",
+            "type": "definition",
+            "content": "Particle filter: Represents belief as set of weighted samples (particles). Each particle is a hypothesis about robot state. More particles = better approximation.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "pf_002",
+            "type": "derivation",
+            "content": "Particle filter algorithm: (1) Sample from motion model: x[i]ₜ ~ P(xₜ|uₜ, x[i]ₜ₋₁). (2) Weight by observation: w[i] = P(zₜ|x[i]ₜ). (3) Resample proportional to weights.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "pf_003",
+            "type": "intuition",
+            "content": "Resampling: Duplicates high-weight particles, eliminates low-weight ones. Focuses computation on likely hypotheses. Without it, weights degenerate (few particles dominate).",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "pf_004",
+            "type": "intuition",
+            "content": "Particle filter advantages: Handles multimodal distributions (global localization). No linearity assumptions. Works with arbitrary motion/sensor models.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "pf_005",
+            "type": "intuition",
+            "content": "Particle filter disadvantages: Needs many particles in high dimensions. Can lose track if all particles bad (particle depletion). Randomness in output.",
+            "format": "text",
+            "file": "localization.tex"
+          },
+          {
+            "id": "pf_006",
+            "type": "definition",
+            "content": "Monte Carlo Localization (MCL): Particle filter for robot localization. Standard approach for mobile robot localization in ROS and other frameworks.",
+            "format": "text",
+            "file": "localization.tex"
+          }
+        ]
+      },
+      {
+        "id": "slam_basics",
+        "title": "SLAM Fundamentals",
+        "layer": 6,
+        "chapter": "Chapter 17",
+        "pool": [
+          {
+            "id": "slam_001",
+            "type": "definition",
+            "content": "SLAM: Simultaneous Localization And Mapping. Build map while simultaneously localizing within it. The chicken-and-egg problem of robotics.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "slam_002",
+            "type": "intuition",
+            "content": "Why is SLAM hard? Need map to localize. Need pose to map. Both are uncertain. Errors in one affect the other. Must jointly estimate both.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "slam_003",
+            "type": "intuition",
+            "content": "Key insight: Robot pose and landmark positions are correlated. Observing landmark reduces uncertainty in both robot pose and that landmark's position. All landmarks become correlated through robot.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "slam_004",
+            "type": "definition",
+            "content": "SLAM state vector: Robot pose + all landmark positions. For 2D robot with N landmarks: [x, y, θ, x₁, y₁, x₂, y₂, ..., xₙ, yₙ]. Grows with map size.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "slam_005",
+            "type": "definition",
+            "content": "SLAM approaches: Filter-based (EKF-SLAM, particle filter), graph-based (pose graph optimization), hybrid. Different trade-offs in accuracy, efficiency, scalability.",
+            "format": "text",
+            "file": "SLAM.tex"
+          }
+        ]
+      },
+      {
+        "id": "ekf_slam",
+        "title": "EKF SLAM",
+        "layer": 6,
+        "chapter": "Chapter 17",
+        "pool": [
+          {
+            "id": "ekf_slam_001",
+            "type": "definition",
+            "content": "EKF SLAM: Maintain Gaussian over full state (robot + landmarks). State vector grows as landmarks discovered. Covariance matrix grows quadratically.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "ekf_slam_002",
+            "type": "equation",
+            "content": "\\Sigma = \\begin{pmatrix} \\Sigma_{rr} & \\Sigma_{rl} \\\\ \\Sigma_{lr} & \\Sigma_{ll} \\end{pmatrix}",
+            "format": "latex",
+            "file": "SLAM.tex",
+            "location": "eq:ekf_slam_cov"
+          },
+          {
+            "id": "ekf_slam_003",
+            "type": "intuition",
+            "content": "Covariance interpretation: Σᵣᵣ = robot pose uncertainty. Σₗₗ = landmark uncertainties. Σᵣₗ = robot-landmark correlations. Observing landmark updates all correlated entries.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "ekf_slam_004",
+            "type": "intuition",
+            "content": "EKF SLAM complexity: O(N²) per update for N landmarks. Updating one landmark affects correlations with all others. Doesn't scale to large maps.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "ekf_slam_005",
+            "type": "intuition",
+            "content": "EKF SLAM is conceptually important but rarely used for large-scale mapping. Graph-based SLAM now standard for practical applications.",
+            "format": "text",
+            "file": "SLAM.tex"
+          }
+        ]
+      },
+      {
+        "id": "graph_slam",
+        "title": "Graph-Based SLAM",
+        "layer": 6,
+        "chapter": "Chapter 17",
+        "pool": [
+          {
+            "id": "graph_slam_001",
+            "type": "definition",
+            "content": "Graph SLAM: Poses are nodes, measurements are edges (constraints). Optimize graph to find poses that best satisfy all constraints.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "graph_slam_002",
+            "type": "definition",
+            "content": "Pose graph: Nodes = robot poses at different times. Edges = relative motion (odometry) or relative observations between poses. No explicit landmarks.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "graph_slam_003",
+            "type": "equation",
+            "content": "x^* = \\arg\\min_x \\sum_{ij} (z_{ij} - h(x_i, x_j))^T \\Omega_{ij} (z_{ij} - h(x_i, x_j))",
+            "format": "latex",
+            "file": "SLAM.tex",
+            "location": "eq:graph_slam"
+          },
+          {
+            "id": "graph_slam_004",
+            "type": "derivation",
+            "content": "Graph optimization: Minimize sum of squared constraint errors weighted by information matrix Ω. Gauss-Newton or Levenberg-Marquardt for nonlinear least squares.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "graph_slam_005",
+            "type": "intuition",
+            "content": "Graph SLAM advantages: Sparse system (each pose connected to few others). Efficient solvers (sparse Cholesky). Can optimize entire trajectory, not just current state.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "graph_slam_006",
+            "type": "example",
+            "content": "Modern SLAM systems: GTSAM, g2o, Ceres. LiDAR SLAM: Cartographer, LOAM. Visual SLAM: ORB-SLAM, VINS-Mono. All use graph optimization.",
+            "format": "text",
+            "file": "SLAM.tex"
+          }
+        ]
+      },
+      {
+        "id": "loop_closure",
+        "title": "Loop Closure",
+        "layer": 6,
+        "chapter": "Chapter 17",
+        "pool": [
+          {
+            "id": "loop_001",
+            "type": "definition",
+            "content": "Loop closure: Recognizing when robot returns to previously visited location. Creates constraint between current and past pose. Critical for correcting drift.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "loop_002",
+            "type": "intuition",
+            "content": "Why loop closure matters: Odometry drifts over time. Without loop closure, map becomes inconsistent. Loop closure 'snaps' trajectory back, correcting accumulated error.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "loop_003",
+            "type": "definition",
+            "content": "Place recognition: Determine if current observation matches any previous location. Methods: bag-of-words (visual), scan matching (lidar), learned embeddings (deep learning).",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "loop_004",
+            "type": "intuition",
+            "content": "Loop closure is hard: Must distinguish true loop (same place) from perceptual aliasing (similar but different place). False positives catastrophically break map.",
+            "format": "text",
+            "file": "SLAM.tex"
+          },
+          {
+            "id": "loop_005",
+            "type": "intuition",
+            "content": "When loop closes, entire trajectory adjusts. Error distributed across all poses in loop. This is why graph optimization is powerful—global consistency from local measurements.",
+            "format": "text",
+            "file": "SLAM.tex"
+          }
+        ]
+      },
+      {
+        "id": "manipulation_basics",
+        "title": "Manipulation Fundamentals",
+        "layer": 4,
+        "chapter": "Chapter 14",
+        "pool": [
+          {
+            "id": "manip_001",
+            "type": "definition",
+            "content": "Manipulation: Using robot to interact with and change objects in environment. Core tasks: picking, placing, pushing, assembly.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "manip_002",
+            "type": "definition",
+            "content": "Pick-and-place: Most common industrial task. (1) Move to object, (2) grasp, (3) lift, (4) move to destination, (5) place, (6) release, (7) retract.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "manip_003",
+            "type": "definition",
+            "content": "Grasp planning: Finding gripper pose that achieves stable grasp. Consider object geometry, gripper kinematics, task requirements.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "manip_004",
+            "type": "intuition",
+            "content": "Grasp planning approaches: Analytical (geometry-based, force closure analysis), data-driven (learn from examples), simulation-based (physics engine evaluation).",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "manip_005",
+            "type": "definition",
+            "content": "Motion planning for manipulation: Plan collision-free arm trajectory. Consider obstacles, joint limits, singularities. Often use RRT or trajectory optimization.",
+            "format": "text",
+            "file": "manipulation.tex"
+          }
+        ]
+      },
+      {
+        "id": "peg_in_hole",
+        "title": "Contact-Rich Manipulation",
+        "layer": 4,
+        "chapter": "Chapter 14",
+        "pool": [
+          {
+            "id": "peg_001",
+            "type": "definition",
+            "content": "Peg-in-hole: Classic assembly task. Insert peg into hole with tight tolerance. Requires precise alignment or force-based search strategies.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "peg_002",
+            "type": "intuition",
+            "content": "Peg-in-hole challenge: Position uncertainty + tight clearance = jamming. Pure position control fails. Need force sensing and compliance.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "peg_003",
+            "type": "definition",
+            "content": "Compliance: Allowing controlled deflection in response to force. Can be passive (springs) or active (force control). Helps with alignment and prevents damage.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "peg_004",
+            "type": "definition",
+            "content": "Search strategies: Spiral search, circular search. Move while maintaining contact until hole found. Contact force guides exploration.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "peg_005",
+            "type": "intuition",
+            "content": "Force control for assembly: Maintain desired contact force while moving. If force too high, back off. If contact lost, search. Much more robust than pure position control.",
+            "format": "text",
+            "file": "manipulation.tex"
+          }
+        ]
+      },
+      {
+        "id": "non_prehensile",
+        "title": "Non-Prehensile Manipulation",
+        "layer": 4,
+        "chapter": "Chapter 14",
+        "pool": [
+          {
+            "id": "nonp_001",
+            "type": "definition",
+            "content": "Non-prehensile manipulation: Moving objects without grasping. Pushing, pivoting, sliding, throwing, catching. Uses environment and dynamics.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "nonp_002",
+            "type": "example",
+            "content": "Pushing: Single contact can move object if friction sufficient. Can reposition objects too large or awkward to grasp. Common in warehouse robotics.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "nonp_003",
+            "type": "intuition",
+            "content": "Non-prehensile advantages: Works with objects that can't be grasped. Can move larger objects. Sometimes faster than pick-and-place.",
+            "format": "text",
+            "file": "manipulation.tex"
+          },
+          {
+            "id": "nonp_004",
+            "type": "intuition",
+            "content": "Non-prehensile challenges: Requires accurate models of friction and contact dynamics. Harder to predict and control than grasping. Less precise.",
+            "format": "text",
+            "file": "manipulation.tex"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "trigonometry",
+        "to": "rotation_matrices"
+      },
+      {
+        "from": "trigonometry",
+        "to": "coordinate_systems"
+      },
+      {
+        "from": "linear_algebra",
+        "to": "rotation_matrices"
+      },
+      {
+        "from": "linear_algebra",
+        "to": "homogeneous_transforms"
+      },
+      {
+        "from": "linear_algebra",
+        "to": "quaternions"
+      },
+      {
+        "from": "probability_basics",
+        "to": "gaussian_distribution"
+      },
+      {
+        "from": "probability_basics",
+        "to": "bayes_rule"
+      },
+      {
+        "from": "linear_algebra",
+        "to": "convolution"
+      },
+      {
+        "from": "rotation_matrices",
+        "to": "forward_kinematics"
+      },
+      {
+        "from": "coordinate_systems",
+        "to": "forward_kinematics"
+      },
+      {
+        "from": "homogeneous_transforms",
+        "to": "forward_kinematics"
+      },
+      {
+        "from": "homogeneous_transforms",
+        "to": "dh_parameters"
+      },
+      {
+        "from": "degrees_of_freedom",
+        "to": "forward_kinematics"
+      },
+      {
+        "from": "degrees_of_freedom",
+        "to": "differential_kinematics"
+      },
+      {
+        "from": "quaternions",
+        "to": "forward_kinematics"
+      },
+      {
+        "from": "forward_kinematics",
+        "to": "dh_parameters"
+      },
+      {
+        "from": "forward_kinematics",
+        "to": "differential_kinematics"
+      },
+      {
+        "from": "differential_kinematics",
+        "to": "inverse_kinematics"
+      },
+      {
+        "from": "differential_kinematics",
+        "to": "singularities"
+      },
+      {
+        "from": "differential_kinematics",
+        "to": "holonomy"
+      },
+      {
+        "from": "forward_kinematics",
+        "to": "actuators_overview"
+      },
+      {
+        "from": "forward_kinematics",
+        "to": "sensors_overview"
+      },
+      {
+        "from": "differential_kinematics",
+        "to": "encoders"
+      },
+      {
+        "from": "actuators_overview",
+        "to": "dc_motors"
+      },
+      {
+        "from": "actuators_overview",
+        "to": "stepper_motors"
+      },
+      {
+        "from": "actuators_overview",
+        "to": "servo_motors"
+      },
+      {
+        "from": "dc_motors",
+        "to": "gearing"
+      },
+      {
+        "from": "sensors_overview",
+        "to": "encoders"
+      },
+      {
+        "from": "sensors_overview",
+        "to": "imu"
+      },
+      {
+        "from": "sensors_overview",
+        "to": "distance_sensors"
+      },
+      {
+        "from": "sensors_overview",
+        "to": "force_torque_sensors"
+      },
+      {
+        "from": "dc_motors",
+        "to": "locomotion_basics"
+      },
+      {
+        "from": "servo_motors",
+        "to": "locomotion_basics"
+      },
+      {
+        "from": "encoders",
+        "to": "odometry"
+      },
+      {
+        "from": "imu",
+        "to": "odometry"
+      },
+      {
+        "from": "force_torque_sensors",
+        "to": "grasping"
+      },
+      {
+        "from": "locomotion_basics",
+        "to": "wheel_types"
+      },
+      {
+        "from": "wheel_types",
+        "to": "differential_drive"
+      },
+      {
+        "from": "wheel_types",
+        "to": "ackermann_steering"
+      },
+      {
+        "from": "wheel_types",
+        "to": "omnidirectional_drive"
+      },
+      {
+        "from": "differential_drive",
+        "to": "odometry"
+      },
+      {
+        "from": "statics",
+        "to": "friction"
+      },
+      {
+        "from": "friction",
+        "to": "grasping"
+      },
+      {
+        "from": "grasping",
+        "to": "gripper_types"
+      },
+      {
+        "from": "grasping",
+        "to": "manipulation_basics"
+      },
+      {
+        "from": "manipulation_basics",
+        "to": "peg_in_hole"
+      },
+      {
+        "from": "manipulation_basics",
+        "to": "non_prehensile"
+      },
+      {
+        "from": "odometry",
+        "to": "error_propagation"
+      },
+      {
+        "from": "manipulation_basics",
+        "to": "image_formation"
+      },
+      {
+        "from": "image_formation",
+        "to": "convolution_images"
+      },
+      {
+        "from": "convolution_images",
+        "to": "edge_detection"
+      },
+      {
+        "from": "image_formation",
+        "to": "stereo_vision"
+      },
+      {
+        "from": "edge_detection",
+        "to": "feature_detection"
+      },
+      {
+        "from": "feature_detection",
+        "to": "line_fitting"
+      },
+      {
+        "from": "line_fitting",
+        "to": "ransac"
+      },
+      {
+        "from": "feature_detection",
+        "to": "hough_transform"
+      },
+      {
+        "from": "neural_network_basics",
+        "to": "backpropagation"
+      },
+      {
+        "from": "backpropagation",
+        "to": "cnn"
+      },
+      {
+        "from": "error_propagation",
+        "to": "statistical_testing"
+      },
+      {
+        "from": "feature_detection",
+        "to": "mapping_basics"
+      },
+      {
+        "from": "cnn",
+        "to": "task_architectures"
+      },
+      {
+        "from": "error_propagation",
+        "to": "sensor_fusion"
+      },
+      {
+        "from": "stereo_vision",
+        "to": "mapping_basics"
+      },
+      {
+        "from": "ransac",
+        "to": "icp"
+      },
+      {
+        "from": "task_architectures",
+        "to": "fsm"
+      },
+      {
+        "from": "task_architectures",
+        "to": "behavior_trees"
+      },
+      {
+        "from": "behavior_trees",
+        "to": "path_planning_basics"
+      },
+      {
+        "from": "path_planning_basics",
+        "to": "graph_search"
+      },
+      {
+        "from": "path_planning_basics",
+        "to": "sampling_planners"
+      },
+      {
+        "from": "task_architectures",
+        "to": "strips_planning"
+      },
+      {
+        "from": "sensor_fusion",
+        "to": "bayes_filter"
+      },
+      {
+        "from": "bayes_filter",
+        "to": "kalman_filter"
+      },
+      {
+        "from": "bayes_filter",
+        "to": "particle_filter"
+      },
+      {
+        "from": "mapping_basics",
+        "to": "icp"
+      },
+      {
+        "from": "mapping_basics",
+        "to": "octomap"
+      },
+      {
+        "from": "particle_filter",
+        "to": "localization_basics"
+      },
+      {
+        "from": "kalman_filter",
+        "to": "localization_basics"
+      },
+      {
+        "from": "mapping_basics",
+        "to": "localization_basics"
+      },
+      {
+        "from": "localization_basics",
+        "to": "slam_basics"
+      },
+      {
+        "from": "slam_basics",
+        "to": "ekf_slam"
+      },
+      {
+        "from": "slam_basics",
+        "to": "graph_slam"
+      },
+      {
+        "from": "slam_basics",
+        "to": "loop_closure"
+      }
+    ]
+  }
+}
