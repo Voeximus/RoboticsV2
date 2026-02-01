@@ -726,6 +726,10 @@ class Librarian:
 
 # ==================== RECORDS: PROFILE OPERATIONS ====================
 
+    def get_student_data(self) -> dict:
+        """Get the full student records (profile, mastery, retention, gaps, history)."""
+        return self.records
+
     def get_student_name(self) -> str:
         """Get the student's name."""
         return self.records.get("profile", {}).get("name", "Unknown")

@@ -893,6 +893,43 @@
         const detailDesc = document.getElementById('detailDesc');
         const subtopicList = document.getElementById('subtopicList');
 
+        // State mapping: student.json uses UPPERCASE, HTML/CSS use lowercase
+        // Also maps to display labels for UI
+        const STATE_MAP = {
+            // API state → { css: class name, label: display text }
+            'LOCKED': { css: 'locked', label: 'Locked' },
+            'AVAILABLE': { css: 'available', label: 'Available' },
+            'LEARNING': { css: 'learning', label: 'In Progress' },
+            'TESTING': { css: 'testing', label: 'Testing' },
+            'OPERATIONAL': { css: 'operational', label: 'Mastered' },
+            'UNSTABLE': { css: 'unstable', label: 'Needs Review' },
+            // UI-only states (not in student.json)
+            'FRONTIER': { css: 'frontier', label: 'Next Step' }
+        };
+
+        // Normalize state from API format to CSS class
+        // Handles both UPPERCASE API states and lowercase HTML states
+        function normalizeState(apiState) {
+            if (!apiState) return 'locked';
+            const upper = apiState.toUpperCase();
+            return STATE_MAP[upper]?.css || apiState.toLowerCase();
+        }
+
+        // Get display label for state
+        function getStateLabel(apiState) {
+            if (!apiState) return 'Unknown';
+            const upper = apiState.toUpperCase();
+            return STATE_MAP[upper]?.label || apiState;
+        }
+
+        // Check if a concept should be marked as frontier
+        // Frontier = first AVAILABLE concept in the recommended learning order
+        function isFrontier(conceptId, masteryData) {
+            // To be implemented during wiring
+            // For now, frontier is explicitly set in HTML
+            return false;
+        }
+
         // Concept data (would come from Librarian in production)
         const conceptData = {
             trigonometry: {
@@ -959,16 +996,20 @@
         }
 
         // Floor click handler
+        // Note: data-state should be lowercase (CSS class format)
+        // When wiring to live data, use normalizeState() to convert API states
         floors.forEach(floor => {
             floor.addEventListener('click', () => {
-                const state = floor.dataset.state;
+                const state = normalizeState(floor.dataset.state);
                 const concept = floor.dataset.concept;
 
                 if (state === 'locked') return;
 
                 currentConcept = concept;
 
-                if (state === 'frontier') {
+                // 'frontier' is a UI concept = next available concept to learn
+                // In API terms, this is an AVAILABLE concept that is the recommended next step
+                if (state === 'frontier' || floor.classList.contains('frontier')) {
                     showFrontierPanel(concept);
                 } else {
                     showDetailPanel(concept, state);

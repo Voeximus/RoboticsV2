@@ -1,12 +1,16 @@
 {
-  "version": "1.0",
+  "version": "2.0",
   "lessons": {
     "trigonometry": {
-      "file": "trigonometry.html",
-      "type": "lesson",
-      "created": "2026-01-31T02:37:17.435546",
-      "concept_id": "trigonometry"
+      "sub_topics": {
+        "trig_ratios": {
+          "file": "trigonometry/trig_ratios.html",
+          "type": "lesson",
+          "created": "2026-01-31T02:37:17.435546",
+          "dimensions_targeted": ["mechanism_trace", "component_role"]
+        }
+      }
     }
   },
-  "last_updated": "2026-01-31T02:37:17.435568"
+  "last_updated": "2026-01-31T23:00:00.000000"
 }

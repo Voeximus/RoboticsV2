@@ -8,8 +8,12 @@ Usage:
     Default port: 8080
 
 Endpoints:
-    GET  /*         - Serve static files (lessons, CSS, JS)
-    POST /api/save  - Receive gate data, persist to student.json
+    GET  /*              - Serve static files (lessons, CSS, JS, Hub)
+    GET  /api/student    - Get full student profile and mastery data
+    GET  /api/library    - Get full knowledge graph (library.json)
+    GET  /api/concepts   - Get list of all concepts with basic info
+    GET  /api/mastery    - Get mastery data for all concepts
+    POST /api/save       - Receive gate data, persist to student.json
 """
 
 import json
@@ -44,6 +48,70 @@ class SenseiHandler(SimpleHTTPRequestHandler):
         """Handle CORS preflight requests"""
         self.send_response(200)
         self.end_headers()
+
+    def do_GET(self):
+        """Handle GET requests - API endpoints or static files"""
+        parsed = urlparse(self.path)
+
+        # API endpoints
+        if parsed.path == '/api/student':
+            self.handle_get_student()
+        elif parsed.path == '/api/library':
+            self.handle_get_library()
+        elif parsed.path == '/api/concepts':
+            self.handle_get_concepts()
+        elif parsed.path == '/api/mastery':
+            self.handle_get_mastery()
+        else:
+            # Fall back to static file serving
+            super().do_GET()
+
+    def handle_get_student(self):
+        """GET /api/student - Return full student profile and data"""
+        try:
+            student_data = self.librarian.get_student_data()
+            self.send_json(student_data)
+        except Exception as e:
+            self.send_json_error(500, f'Failed to load student data: {e}')
+
+    def handle_get_library(self):
+        """GET /api/library - Return full knowledge graph"""
+        try:
+            # Read library.json directly
+            library_path = os.path.join(PROJECT_ROOT, 'librarian', 'core', 'library.json')
+            with open(library_path, 'r', encoding='utf-8') as f:
+                library_data = json.load(f)
+            self.send_json(library_data)
+        except Exception as e:
+            self.send_json_error(500, f'Failed to load library: {e}')
+
+    def handle_get_concepts(self):
+        """GET /api/concepts - Return list of concepts with basic info"""
+        try:
+            nodes = self.librarian.get_all_nodes()
+            # Return simplified concept list for Hub
+            concepts = []
+            for node in nodes:
+                concepts.append({
+                    'id': node.get('id'),
+                    'title': node.get('title'),
+                    'layer': node.get('layer'),
+                    'sub_topics': node.get('sub_topics', [])
+                })
+            self.send_json({'concepts': concepts, 'count': len(concepts)})
+        except Exception as e:
+            self.send_json_error(500, f'Failed to load concepts: {e}')
+
+    def handle_get_mastery(self):
+        """GET /api/mastery - Return mastery data for all concepts"""
+        try:
+            student_data = self.librarian.get_student_data()
+            mastery = student_data.get('mastery', {})
+            # Remove schema key if present
+            mastery_clean = {k: v for k, v in mastery.items() if not k.startswith('_')}
+            self.send_json({'mastery': mastery_clean})
+        except Exception as e:
+            self.send_json_error(500, f'Failed to load mastery data: {e}')
 
     def do_POST(self):
         """Handle POST requests"""
@@ -217,13 +285,21 @@ def run_server(port=8080):
     # Create and start server
     server = HTTPServer(('localhost', port), handler_class)
 
-    print("=" * 50)
-    print("  SENSEI Lesson Server")
-    print("=" * 50)
+    print("=" * 60)
+    print("  SENSEI Server")
+    print("=" * 60)
     print(f"  Running at: http://localhost:{port}")
-    print(f"  Lessons:    http://localhost:{port}/lessons/")
-    print(f"  Save API:   POST http://localhost:{port}/api/save")
-    print("=" * 50)
+    print()
+    print("  Hub:")
+    print(f"    Courtyard:  http://localhost:{port}/hub/courtyard.html")
+    print()
+    print("  API Endpoints:")
+    print(f"    GET  /api/student   - Student profile & mastery")
+    print(f"    GET  /api/library   - Full knowledge graph")
+    print(f"    GET  /api/concepts  - Concept list with sub-topics")
+    print(f"    GET  /api/mastery   - Mastery data only")
+    print(f"    POST /api/save      - Save lesson gate data")
+    print("=" * 60)
     print("  Press Ctrl+C to stop")
     print()
 

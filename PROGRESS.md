@@ -1,8 +1,8 @@
 # Project Progress & Context
 
 **Last Updated:** January 31, 2026
-**Status:** HUB DESIGN PHASE - All Worlds Complete
-**Next Step:** Integrate Library/Chronicle with live Librarian data
+**Status:** WIRING PHASE - Ready for Integration
+**Next Step:** Wire Hub to live Librarian data (fetch from API endpoints)
 
 ---
 
@@ -537,6 +537,11 @@ CONCEPT (e.g., trigonometry)
 | Jan 31 | Chronicle trials/ → views/ | Cleaner folder structure for production files |
 | Jan 31 | Delete all trial files | Clean codebase with only production HTML files |
 | Jan 31 | Background opacity increase | Chronicle background elements were too subtle, now properly visible |
+| Jan 31 | Publish to GitHub | Share patterns and architecture for others to learn from |
+| Jan 31 | API endpoints for Hub | GET /api/student, /api/library, /api/concepts, /api/mastery for data loading |
+| Jan 31 | State normalization | Map UPPERCASE API states to lowercase CSS classes, preserve consistency |
+| Jan 31 | manifest.json v2.0 | Sub-topic aware structure matching lessons/{concept}/{sub_topic}.html |
+| Jan 31 | Clean student.json for wiring | Empty mastery/history but preserve cognition patterns |
 
 ---
 
@@ -943,6 +948,42 @@ CONCEPT (e.g., trigonometry)
     - `hub/worlds/chronicle/index.html`
     - `hub/worlds/chronicle/views/dimensions.html`
     - `hub/worlds/chronicle/views/layers.html`
+
+**Session 16 (Jan 31, continued):**
+- **PROJECT PUBLISHED TO GITHUB:**
+  - Created comprehensive README.md explaining architecture and patterns
+  - Added MIT LICENSE
+  - Created .gitignore (excludes .claude/, textbook source, __pycache__)
+  - Sanitized student.json for public sharing
+  - Pushed to https://github.com/Voeximus/RoboticsV2
+  - Renamed branch from master to main
+- **WIRING PREPARATION - COMPREHENSIVE REVIEW:**
+  - Explored entire codebase to identify issues before integration
+  - Identified: manifest.json out of sync, API endpoints needed, state string mismatch
+- **FIXES APPLIED:**
+  - **manifest.json** - Updated to v2.0 with sub-topic structure
+    - Now tracks `lessons/{concept_id}/{sub_topic_id}.html` paths
+  - **COMMISSION.md** - Updated file path examples for sub-topics
+  - **save_server.py** - Added 4 new API endpoints:
+    - `GET /api/student` - Full student profile and mastery
+    - `GET /api/library` - Full knowledge graph
+    - `GET /api/concepts` - Concept list with sub-topics
+    - `GET /api/mastery` - Mastery data only
+  - **librarian.py** - Added `get_student_data()` method
+  - **journey/index.html** - Added state normalization helpers:
+    - `STATE_MAP` - Maps UPPERCASE API states to lowercase CSS classes
+    - `normalizeState()` - Converts API format to CSS class
+    - `getStateLabel()` - Gets display label for state
+    - `isFrontier()` - Placeholder for frontier detection
+  - **student.json** - Reset to clean state:
+    - Name restored to "Gino"
+    - Cognition patterns preserved
+    - Empty mastery, retention, gaps, patterns, history
+- **READY FOR WIRING:**
+  - All API endpoints available
+  - State normalization in place
+  - Clean data ready for fresh start
+  - 99 tests passing
 
 **Session 6 (Jan 31, continued):**
 - **IDENTIFIED CORE PROBLEM:**

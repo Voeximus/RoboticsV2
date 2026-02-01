@@ -10,9 +10,9 @@
 
 | Artifact | Path | Example |
 |----------|------|---------|
-| Lessons | `lessons/{concept_id}.html` | `lessons/rotation_matrices.html` |
-| Reviews | `lessons/reviews/{concept_id}_review_{n}.html` | `lessons/reviews/trig_review_001.html` |
-| Remediation | `lessons/remediation/{concept_id}_remediation.html` | `lessons/remediation/trig_remediation.html` |
+| Lessons | `lessons/{concept_id}/{sub_topic_id}.html` | `lessons/rotation_matrices/2d_rotation.html` |
+| Reviews | `lessons/{concept_id}/reviews/{sub_topic_id}_review_{n}.html` | `lessons/trigonometry/reviews/trig_ratios_review_001.html` |
+| Remediation | `lessons/{concept_id}/remediation/{sub_topic_id}_remediation.html` | `lessons/trigonometry/remediation/trig_ratios_remediation.html` |
 | Manifest | `lessons/data/manifest.json` | - |
 | Student Data | `librarian/records/student.json` | Via Librarian API |
 
