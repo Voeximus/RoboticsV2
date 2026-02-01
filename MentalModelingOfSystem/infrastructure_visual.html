@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson Infrastructure - Data Flow & Components</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #c41e3a, #c4a35a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Section styling */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            color: #c41e3a;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(196, 30, 58, 0.3);
+        }
+
+        /* Data Flow Diagram */
+        .data-flow {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .flow-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .flow-node {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            border: 2px solid transparent;
+            min-width: 140px;
+        }
+        .flow-node.browser { border-color: #c4a35a; }
+        .flow-node.js { border-color: #4ecdc4; }
+        .flow-node.server { border-color: #c41e3a; }
+        .flow-node.librarian { border-color: #f093fb; }
+        .flow-node.data { border-color: #667eea; }
+
+        .flow-node-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-node-name {
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .flow-node.browser .flow-node-name { color: #c4a35a; }
+        .flow-node.js .flow-node-name { color: #4ecdc4; }
+        .flow-node.server .flow-node-name { color: #c41e3a; }
+        .flow-node.librarian .flow-node-name { color: #f093fb; }
+        .flow-node.data .flow-node-name { color: #667eea; }
+
+        .flow-node-file {
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: #888;
+            background: rgba(0,0,0,0.3);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: #555;
+            padding: 0 0.5rem;
+        }
+        .flow-arrow.down {
+            transform: rotate(90deg);
+            display: block;
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+
+        /* Component Cards */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .component-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid;
+        }
+        .component-card.css { border-color: #c41e3a; }
+        .component-card.lesson { border-color: #4ecdc4; }
+        .component-card.gates { border-color: #c4a35a; }
+        .component-card.sync { border-color: #f093fb; }
+        .component-card.server { border-color: #667eea; }
+
+        .component-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .component-icon {
+            font-size: 1.5rem;
+        }
+        .component-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .component-card.css .component-name { color: #c41e3a; }
+        .component-card.lesson .component-name { color: #4ecdc4; }
+        .component-card.gates .component-name { color: #c4a35a; }
+        .component-card.sync .component-name { color: #f093fb; }
+        .component-card.server .component-name { color: #667eea; }
+
+        .component-path {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #888;
+            background: rgba(0,0,0,0.3);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .component-desc {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .component-features {
+            font-size: 0.8rem;
+        }
+        .component-features li {
+            padding: 0.3rem 0;
+            color: #888;
+            list-style: none;
+            position: relative;
+            padding-left: 1rem;
+        }
+        .component-features li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #555;
+        }
+
+        /* Session Lifecycle */
+        .lifecycle {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        .lifecycle-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .lifecycle-step {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1.5rem;
+            position: relative;
+        }
+        .lifecycle-step:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 60px;
+            top: 60px;
+            bottom: -10px;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(196, 30, 58, 0.5), rgba(196, 30, 58, 0.1));
+        }
+        .step-phase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 0.5rem;
+        }
+        .phase-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #c41e3a, #8a1528);
+        }
+        .phase-name {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+        .step-content {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .step-title {
+            font-size: 1rem;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+        }
+        .step-detail {
+            font-size: 0.8rem;
+            color: #888;
+            line-height: 1.5;
+        }
+        .step-detail code {
+            background: rgba(0,0,0,0.3);
+            padding: 0.1rem 0.4rem;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #aaa;
+        }
+
+        /* File Structure */
+        .file-tree {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+        .tree-folder {
+            color: #c4a35a;
+        }
+        .tree-file {
+            color: #aaa;
+        }
+        .tree-file.main {
+            color: #4ecdc4;
+        }
+        .tree-indent {
+            color: #444;
+        }
+        .tree-comment {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Session ID Box */
+        .session-id-box {
+            background: linear-gradient(135deg, rgba(196, 164, 90, 0.1), rgba(196, 30, 58, 0.1));
+            border: 1px solid rgba(196, 164, 90, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .session-id-box h3 {
+            color: #c4a35a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .session-id-box p {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .session-id-box code {
+            background: rgba(0,0,0,0.3);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #c41e3a, #c4a35a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Key Insight */
+        .key-insight {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(68, 160, 141, 0.1));
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .key-insight h4 {
+            color: #4ecdc4;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .key-insight p {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(22, 27, 34, 0.95);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            z-index: 100;
+        }
+        .nav a {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: #c41e3a;
+        }
+        .nav a.active {
+            color: #c41e3a;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .flow-row {
+                flex-direction: column;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+            .lifecycle-step {
+                grid-template-columns: 80px 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Lesson Infrastructure</h1>
+    <p class="subtitle">The data pipeline from browser to student.json</p>
+
+    <!-- Stats -->
+    <div class="section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Components</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">45KB</div>
+                <div class="stat-label">Total Code</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Gate Types</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2s</div>
+                <div class="stat-label">Sync Debounce</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 1: Data Flow -->
+    <div class="section">
+        <h2 class="section-title">Data Flow Pipeline</h2>
+
+        <div class="data-flow">
+            <div class="flow-row">
+                <div class="flow-node browser">
+                    <div class="flow-node-icon">👤</div>
+                    <div class="flow-node-name">Student</div>
+                    <div class="flow-node-file">types in gate</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node browser">
+                    <div class="flow-node-icon">🌐</div>
+                    <div class="flow-node-name">Browser</div>
+                    <div class="flow-node-file">lesson HTML</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node js">
+                    <div class="flow-node-icon">📝</div>
+                    <div class="flow-node-name">gates.js</div>
+                    <div class="flow-node-file">capture response</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node js">
+                    <div class="flow-node-icon">💾</div>
+                    <div class="flow-node-name">localStorage</div>
+                    <div class="flow-node-file">immediate save</div>
+                </div>
+            </div>
+
+            <div class="flow-row">
+                <span class="flow-arrow down">↓</span>
+            </div>
+
+            <div class="flow-row">
+                <div class="flow-node js">
+                    <div class="flow-node-icon">🔄</div>
+                    <div class="flow-node-name">sync.js</div>
+                    <div class="flow-node-file">debounced (2s)</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node server">
+                    <div class="flow-node-icon">🖥️</div>
+                    <div class="flow-node-name">save_server.py</div>
+                    <div class="flow-node-file">POST /api/save</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node librarian">
+                    <div class="flow-node-icon">📚</div>
+                    <div class="flow-node-name">Librarian</div>
+                    <div class="flow-node-file">upsert_session()</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node data">
+                    <div class="flow-node-icon">📊</div>
+                    <div class="flow-node-name">student.json</div>
+                    <div class="flow-node-file">persisted</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="key-insight">
+            <h4>🔑 Key Insight: Offline Resilience</h4>
+            <p>
+                localStorage saves are <strong>immediate</strong> — data is never lost even if server is down.
+                Server sync is <strong>best-effort</strong> — retries on failure, sendBeacon on tab close.
+                The frontend owns the session_id, server upserts (update if exists, insert if not).
+            </p>
+        </div>
+    </div>
+
+    <!-- Section 2: Session ID -->
+    <div class="section">
+        <div class="session-id-box">
+            <h3>🔑 Session ID Strategy</h3>
+            <p>
+                <strong>Problem solved:</strong> Multiple syncs (on gate submit + lesson complete) were creating duplicate sessions.<br><br>
+                <strong>Solution:</strong> Frontend generates session_id once at lesson start: <code>session_20260131_004134_8eqd</code><br>
+                Server calls <code>Librarian.upsert_session()</code> — updates existing session or inserts new one.<br><br>
+                <strong>Format:</strong> <code>session_{YYYYMMDD}_{HHMMSS}_{random4}</code>
+            </p>
+        </div>
+    </div>
+
+    <!-- Section 3: Components -->
+    <div class="section">
+        <h2 class="section-title">Component Breakdown</h2>
+
+        <div class="components-grid">
+            <div class="component-card css">
+                <div class="component-header">
+                    <span class="component-icon">🎨</span>
+                    <span class="component-name">base.css</span>
+                </div>
+                <span class="component-path">lessons/styles/base.css</span>
+                <p class="component-desc">Complete design system with crimson/gold theme. CSS variables for colors, spacing, typography.</p>
+                <ul class="component-features">
+                    <li>Void black background with grid pattern</li>
+                    <li>Crimson accent (#c41e3a) + gold (#c4a35a)</li>
+                    <li>Rajdhani font for futuristic feel</li>
+                    <li>Phase containers, gates, buttons, nav</li>
+                    <li>Math block styling, viz containers</li>
+                </ul>
+            </div>
+
+            <div class="component-card lesson">
+                <div class="component-header">
+                    <span class="component-icon">📖</span>
+                    <span class="component-name">lesson.js</span>
+                </div>
+                <span class="component-path">lessons/scripts/lesson.js</span>
+                <p class="component-desc">Stepped navigation through lesson phases. One phase visible at a time for 100% focus.</p>
+                <ul class="component-features">
+                    <li>Phase visibility management</li>
+                    <li>Gate blocking (can't proceed until submitted)</li>
+                    <li>Back/Next button state</li>
+                    <li>Header phase indicator updates</li>
+                    <li>Exposes markGateComplete() to gates.js</li>
+                </ul>
+            </div>
+
+            <div class="component-card gates">
+                <div class="component-header">
+                    <span class="component-icon">🚪</span>
+                    <span class="component-name">gates.js</span>
+                </div>
+                <span class="component-path">lessons/scripts/gates.js</span>
+                <p class="component-desc">Captures gate responses, tracks attempts, persists to localStorage immediately.</p>
+                <ul class="component-features">
+                    <li>4 gate types: ARTICULATE, TRANSFER, BREAK_IT, TRACE</li>
+                    <li>Session ID generation (frontend owns ID)</li>
+                    <li>Attempt tracking per gate</li>
+                    <li>Acknowledge message after submit</li>
+                    <li>Triggers sync.js after each submit</li>
+                </ul>
+            </div>
+
+            <div class="component-card sync">
+                <div class="component-header">
+                    <span class="component-icon">🔄</span>
+                    <span class="component-name">sync.js</span>
+                </div>
+                <span class="component-path">lessons/scripts/sync.js</span>
+                <p class="component-desc">Debounced server sync with retry logic. Handles offline gracefully.</p>
+                <ul class="component-features">
+                    <li>2 second debounce (don't spam server)</li>
+                    <li>Retry on failure (3 attempts)</li>
+                    <li>sendBeacon on beforeunload</li>
+                    <li>Offline detection and queuing</li>
+                    <li>Marks lesson complete on final phase</li>
+                </ul>
+            </div>
+
+            <div class="component-card server">
+                <div class="component-header">
+                    <span class="component-icon">🖥️</span>
+                    <span class="component-name">save_server.py</span>
+                </div>
+                <span class="component-path">save_server.py</span>
+                <p class="component-desc">HTTP server serving lessons + POST endpoint for data persistence via Librarian.</p>
+                <ul class="component-features">
+                    <li>Serves static files (lessons, CSS, JS)</li>
+                    <li>POST /api/save endpoint</li>
+                    <li>Transforms gate data to session format</li>
+                    <li>Calls Librarian.upsert_session()</li>
+                    <li>CORS headers for local development</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Session Lifecycle -->
+    <div class="section">
+        <h2 class="section-title">Session Lifecycle</h2>
+
+        <div class="lifecycle">
+            <div class="lifecycle-steps">
+                <div class="lifecycle-step">
+                    <div class="step-phase">
+                        <div class="phase-number">1</div>
+                        <span class="phase-name">Lesson Start</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Student opens lesson in browser</div>
+                        <div class="step-detail">
+                            <code>gates.js</code> initializes, generates <code>session_id</code>, records <code>started_at</code> timestamp.
+                            localStorage key created: <code>gates_{lesson_id}</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lifecycle-step">
+                    <div class="step-phase">
+                        <div class="phase-number">2</div>
+                        <span class="phase-name">Navigation</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Student moves through phases</div>
+                        <div class="step-detail">
+                            <code>lesson.js</code> manages phase visibility. HOOK → MECHANISM → FORMALIZE → VISUALIZE → GATE → CONNECT.
+                            Progress saved to localStorage after each phase change.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lifecycle-step">
+                    <div class="step-phase">
+                        <div class="phase-number">3</div>
+                        <span class="phase-name">Gate Submit</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Student submits gate response</div>
+                        <div class="step-detail">
+                            <code>gates.js</code> captures response, increments attempts, saves to localStorage <strong>immediately</strong>.
+                            Shows acknowledge message. Calls <code>markGateComplete()</code> to unlock Next button.
+                            Triggers <code>sync.js</code> to send to server (debounced 2s).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lifecycle-step">
+                    <div class="step-phase">
+                        <div class="phase-number">4</div>
+                        <span class="phase-name">Server Sync</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Data syncs to server</div>
+                        <div class="step-detail">
+                            <code>sync.js</code> POSTs to <code>/api/save</code>.
+                            <code>save_server.py</code> receives, transforms to session format, calls <code>Librarian.upsert_session()</code>.
+                            Session upserted in <code>student.json</code> (update if exists, insert if not).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lifecycle-step">
+                    <div class="step-phase">
+                        <div class="phase-number">5</div>
+                        <span class="phase-name">Complete</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Student clicks Complete (nav bar)</div>
+                        <div class="step-detail">
+                            <code>gates.js completeLesson()</code> generates <strong>Scientist Protocol Message</strong> and copies to clipboard.
+                            Message includes: concept, sub-topic, session ID, file paths, execute steps, confirm checklist.
+                            Button turns green "Copied!". <code>sync.js</code> triggers final sync with <code>completed_at</code>.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lifecycle-step">
+                    <div class="step-phase">
+                        <div class="phase-number">6</div>
+                        <span class="phase-name">Protocol</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Student pastes protocol message to Claude</div>
+                        <div class="step-detail">
+                            Protocol message tells Claude exactly what to read (session, rubrics) and what to execute (score, persist).
+                            Includes <strong>CONFIRM checklist</strong>: dimensions scored, gaps logged, state change, student.json UPDATED.
+                            Forces Claude to report persist completion - prevents contextual drift.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lifecycle-step">
+                    <div class="step-phase">
+                        <div class="phase-number">7</div>
+                        <span class="phase-name">Analysis</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Scientist analyzes and persists</div>
+                        <div class="step-detail">
+                            Claude wears Scientist hat. Reads session + rubrics via Librarian. Scores dimensions (mechanism_trace, component_role, etc.).
+                            Updates mastery state. Creates gap entries if dimension &lt; 0.5. Adds scientist_notes. All stored back in <code>student.json</code>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: File Structure -->
+    <div class="section">
+        <h2 class="section-title">File Structure</h2>
+
+        <div class="file-tree">
+            <span class="tree-folder">lessons/</span><br>
+            <span class="tree-indent">├── </span><span class="tree-folder">styles/</span><br>
+            <span class="tree-indent">│   └── </span><span class="tree-file main">base.css</span> <span class="tree-comment">← Design system (16KB)</span><br>
+            <span class="tree-indent">├── </span><span class="tree-folder">scripts/</span><br>
+            <span class="tree-indent">│   ├── </span><span class="tree-file main">lesson.js</span> <span class="tree-comment">← Phase navigation (7KB)</span><br>
+            <span class="tree-indent">│   ├── </span><span class="tree-file main">gates.js</span> <span class="tree-comment">← Response capture (8KB)</span><br>
+            <span class="tree-indent">│   └── </span><span class="tree-file main">sync.js</span> <span class="tree-comment">← Server sync (7KB)</span><br>
+            <span class="tree-indent">├── </span><span class="tree-folder">data/</span><br>
+            <span class="tree-indent">│   └── </span><span class="tree-file">manifest.json</span> <span class="tree-comment">← Lesson registry</span><br>
+            <span class="tree-indent">└── </span><span class="tree-folder">{concept_id}/</span> <span class="tree-comment">← One folder per concept</span><br>
+            <span class="tree-indent">    └── </span><span class="tree-file">{sub_topic_id}.html</span> <span class="tree-comment">← Sub-topic lessons</span><br>
+            <br>
+            <span class="tree-file main">save_server.py</span> <span class="tree-comment">← HTTP server + API (7KB)</span><br>
+            <br>
+            <span class="tree-folder">librarian/</span><br>
+            <span class="tree-indent">├── </span><span class="tree-folder">core/</span><br>
+            <span class="tree-indent">│   ├── </span><span class="tree-file">librarian.py</span> <span class="tree-comment">← 61+ methods incl. upsert_session()</span><br>
+            <span class="tree-indent">│   └── </span><span class="tree-file">library.json</span> <span class="tree-comment">← Knowledge graph (74 nodes)</span><br>
+            <span class="tree-indent">└── </span><span class="tree-folder">records/</span><br>
+            <span class="tree-indent">    └── </span><span class="tree-file">student.json</span> <span class="tree-comment">← All student data</span><br>
+        </div>
+    </div>
+
+    <!-- Section 6: Gate Types -->
+    <div class="section">
+        <h2 class="section-title">Gate Types</h2>
+
+        <div class="components-grid">
+            <div class="component-card css">
+                <div class="component-header">
+                    <span class="component-icon">💬</span>
+                    <span class="component-name">ARTICULATE</span>
+                </div>
+                <p class="component-desc">Free-form explanation. Tests whether student can express understanding in their own words.</p>
+                <ul class="component-features">
+                    <li>Single textarea</li>
+                    <li>Tests: mechanism_trace, component_role</li>
+                    <li>Example: "Explain why rotation preserves distance"</li>
+                </ul>
+            </div>
+
+            <div class="component-card lesson">
+                <div class="component-header">
+                    <span class="component-icon">🔄</span>
+                    <span class="component-name">TRANSFER</span>
+                </div>
+                <p class="component-desc">Apply concept to new context. Tests whether understanding generalizes.</p>
+                <ul class="component-features">
+                    <li>Scenario + response textarea</li>
+                    <li>Tests: transfer</li>
+                    <li>Example: "How would you use rotation for a camera gimbal?"</li>
+                </ul>
+            </div>
+
+            <div class="component-card gates">
+                <div class="component-header">
+                    <span class="component-icon">💥</span>
+                    <span class="component-name">BREAK_IT</span>
+                </div>
+                <p class="component-desc">Identify what could go wrong. Tests misconception resistance.</p>
+                <ul class="component-features">
+                    <li>Scenario + "what's wrong" response</li>
+                    <li>Tests: misconception_resistance</li>
+                    <li>Example: "What happens if you scale before rotating?"</li>
+                </ul>
+            </div>
+
+            <div class="component-card sync">
+                <div class="component-header">
+                    <span class="component-icon">👣</span>
+                    <span class="component-name">TRACE</span>
+                </div>
+                <p class="component-desc">Step through a process. Tests procedural understanding.</p>
+                <ul class="component-features">
+                    <li>Multiple numbered step fields</li>
+                    <li>Tests: mechanism_trace, solve</li>
+                    <li>Example: "Walk through rotating point (3,4) by 45°"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="library.html">Library</a>
+        <a href="librarian_visual.html">Librarian</a>
+        <a href="scientist_visual.html">Scientist</a>
+        <a href="sculptor_visual.html">Sculptor</a>
+        <a href="workflow_visual.html">Workflow</a>
+        <a href="infrastructure_visual.html" class="active">Infrastructure</a>
+        <a href="complete_tools.html">Tools</a>
+    </nav>
+</body>
+</html>

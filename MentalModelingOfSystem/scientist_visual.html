@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Scientist - Measurement System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            color: #c9d1d9;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #58a6ff, #a371f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #8b949e;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Section headers */
+        .section-title {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #58a6ff;
+            margin: 3rem 0 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .section-desc {
+            text-align: center;
+            color: #8b949e;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Role Overview */
+        .role-box {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.1) 0%, rgba(163, 113, 247, 0.1) 100%);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        .role-box h2 {
+            color: #58a6ff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .role-box h2::before {
+            content: '🔬';
+            font-size: 1.5rem;
+        }
+        .role-equation {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #a371f7;
+            margin: 1.5rem 0;
+            font-family: monospace;
+        }
+        .role-equation span {
+            color: #58a6ff;
+        }
+
+        /* Data Flow Diagram */
+        .flow-container {
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+            padding: 2rem;
+        }
+        .flow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .flow-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        .flow-box.highlight {
+            background: rgba(88, 166, 255, 0.15);
+            border-color: rgba(88, 166, 255, 0.4);
+        }
+        .flow-box h3 {
+            color: #58a6ff;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-box p {
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: #58a6ff;
+        }
+
+        /* Toolkit Grid */
+        .toolkit {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Tool Cards */
+        .tool-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+        .tool-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .tool-icon.observer { background: linear-gradient(135deg, #238636, #2ea043); }
+        .tool-icon.scorer { background: linear-gradient(135deg, #a371f7, #8957e5); }
+        .tool-icon.diagnoser { background: linear-gradient(135deg, #f0883e, #d29922); }
+        .tool-icon.tracker { background: linear-gradient(135deg, #58a6ff, #388bfd); }
+        .tool-icon.scheduler { background: linear-gradient(135deg, #f778ba, #db61a2); }
+
+        .tool-header h3 {
+            color: #c9d1d9;
+            font-size: 1.2rem;
+        }
+        .tool-header .purpose {
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+        .tool-body {
+            padding: 1.5rem;
+        }
+        .tool-detail {
+            margin-bottom: 1.25rem;
+        }
+        .tool-detail:last-child {
+            margin-bottom: 0;
+        }
+        .detail-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8b949e;
+            margin-bottom: 0.5rem;
+        }
+        .detail-content {
+            font-size: 0.9rem;
+            color: #c9d1d9;
+            line-height: 1.5;
+        }
+        .detail-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .detail-list li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: #c9d1d9;
+        }
+        .detail-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #58a6ff;
+        }
+
+        /* Dimension Visualization */
+        .dimensions-viz {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .dim-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        .dim-box.knowledge {
+            border-left: 3px solid #58a6ff;
+        }
+        .dim-box.performance {
+            border-left: 3px solid #a371f7;
+        }
+        .dim-name {
+            font-size: 0.7rem;
+            color: #8b949e;
+            margin-bottom: 0.25rem;
+        }
+        .dim-score {
+            font-size: 1.1rem;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .dim-box.knowledge .dim-score { color: #58a6ff; }
+        .dim-box.performance .dim-score { color: #a371f7; }
+
+        /* Prism Metaphor */
+        .prism-viz {
+            position: relative;
+            height: 120px;
+            margin: 1.5rem 0;
+        }
+        .prism-light {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 20px;
+            background: linear-gradient(90deg, #fff, #f8f8f8);
+            border-radius: 4px;
+        }
+        .prism-light::after {
+            content: 'RESPONSE';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            font-size: 0.65rem;
+            color: #8b949e;
+            letter-spacing: 1px;
+        }
+        .prism-triangle {
+            position: absolute;
+            left: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid rgba(88, 166, 255, 0.3);
+        }
+        .prism-triangle::after {
+            content: 'PRISM';
+            position: absolute;
+            top: 80px;
+            left: -15px;
+            font-size: 0.65rem;
+            color: #58a6ff;
+            letter-spacing: 1px;
+        }
+        .spectrum {
+            position: absolute;
+            left: 200px;
+            top: 10px;
+            bottom: 10px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            justify-content: space-between;
+        }
+        .spectrum-band {
+            height: 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .spectrum-band:nth-child(1) { background: linear-gradient(90deg, #58a6ff, #58a6ff88); }
+        .spectrum-band:nth-child(2) { background: linear-gradient(90deg, #56d4dd, #56d4dd88); }
+        .spectrum-band:nth-child(3) { background: linear-gradient(90deg, #3fb950, #3fb95088); }
+        .spectrum-band:nth-child(4) { background: linear-gradient(90deg, #d29922, #d2992288); }
+        .spectrum-band:nth-child(5) { background: linear-gradient(90deg, #f0883e, #f0883e88); }
+        .spectrum-band:nth-child(6) { background: linear-gradient(90deg, #f778ba, #f778ba88); }
+
+        /* State Machine */
+        .state-machine {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .state-node {
+            padding: 0.5rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .state-node.locked { background: #30363d; color: #8b949e; }
+        .state-node.available { background: rgba(88, 166, 255, 0.2); color: #58a6ff; }
+        .state-node.learning { background: rgba(210, 153, 34, 0.2); color: #d29922; }
+        .state-node.testing { background: rgba(163, 113, 247, 0.2); color: #a371f7; }
+        .state-node.operational { background: rgba(63, 185, 80, 0.2); color: #3fb950; }
+        .state-node.unstable { background: rgba(248, 81, 73, 0.2); color: #f85149; }
+        .state-arrow {
+            color: #8b949e;
+            font-size: 1rem;
+        }
+
+        /* Gap Types */
+        .gap-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+        .gap-type {
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            background: rgba(240, 136, 62, 0.15);
+            color: #f0883e;
+            border: 1px solid rgba(240, 136, 62, 0.3);
+        }
+
+        /* Retention Formula */
+        .retention-formula {
+            background: rgba(247, 120, 186, 0.1);
+            border: 1px solid rgba(247, 120, 186, 0.3);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #f778ba;
+            margin-bottom: 0.5rem;
+        }
+        .formula-desc {
+            font-size: 0.75rem;
+            color: #8b949e;
+        }
+
+        /* Integration Section */
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 2rem auto;
+        }
+        .integration-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .integration-card h3 {
+            color: #58a6ff;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .integration-card code {
+            display: block;
+            background: rgba(0,0,0,0.3);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: #a371f7;
+            margin-bottom: 0.75rem;
+            text-align: left;
+            white-space: pre-line;
+        }
+        .integration-card p {
+            font-size: 0.8rem;
+            color: #8b949e;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(22, 27, 34, 0.95);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            z-index: 100;
+        }
+        .nav a {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: #58a6ff;
+        }
+        .nav a.active {
+            color: #58a6ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .toolkit {
+                grid-template-columns: 1fr;
+            }
+            .integration-grid {
+                grid-template-columns: 1fr;
+            }
+            .dimensions-viz {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>The Scientist</h1>
+    <p class="subtitle">Observation and Measurement System for Learning Assessment</p>
+
+    <!-- Role Overview -->
+    <div class="role-box">
+        <h2>What is the Scientist?</h2>
+        <p style="color: #c9d1d9; line-height: 1.7; margin-bottom: 1rem;">
+            The Scientist observes student interactions during lessons, measures understanding across multiple dimensions,
+            diagnoses learning gaps, tracks mastery progression, and schedules spaced retention reviews.
+        </p>
+        <p style="color: #8b949e; line-height: 1.6; font-size: 0.9rem;">
+            Unlike a separate AI service, the Scientist is <strong style="color: #58a6ff;">Claude wearing a different hat</strong>.
+            It uses the same intelligence but focuses on measurement rather than teaching. The Scientist collects data
+            through the Gates System and packages it for the Librarian's Records.
+        </p>
+        <div class="role-equation">
+            <span>SCIENTIST</span> = Observer + Scorer + Diagnoser + Tracker + Scheduler
+        </div>
+    </div>
+
+    <!-- Data Flow -->
+    <h2 class="section-title">Data Flow</h2>
+    <p class="section-desc">
+        The Scientist sits between the lesson experience and the permanent record.
+        It observes everything, measures what matters, and packages insights for storage.
+    </p>
+    <div class="flow-container">
+        <div class="flow-diagram">
+            <div class="flow-box">
+                <h3>LESSON</h3>
+                <p>Student interacts with phases and gates</p>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-box highlight">
+                <h3>SCIENTIST</h3>
+                <p>Observes, measures, diagnoses</p>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-box">
+                <h3>PACKAGE</h3>
+                <p>Structured session data</p>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-box">
+                <h3>LIBRARIAN</h3>
+                <p>Records stored permanently</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- The 5 Tools -->
+    <h2 class="section-title">The Scientist's Toolkit</h2>
+    <p class="section-desc">
+        Five specialized instruments for measuring understanding. Each tool has a specific job,
+        and together they build a complete picture of the student's knowledge state.
+    </p>
+
+    <div class="toolkit">
+        <!-- Tool 1: Observer -->
+        <div class="tool-card">
+            <div class="tool-header">
+                <div class="tool-icon observer">👁️</div>
+                <div>
+                    <h3>Observer</h3>
+                    <p class="purpose">Captures raw data from lesson interactions</p>
+                </div>
+            </div>
+            <div class="tool-body">
+                <div class="tool-detail">
+                    <div class="detail-label">What It Captures</div>
+                    <ul class="detail-list">
+                        <li><strong>Gate Responses</strong> — Exact student answers at each gate</li>
+                        <li><strong>Attempt Counts</strong> — How many tries per gate</li>
+                        <li><strong>Navigation Path</strong> — Which phases visited, in what order</li>
+                        <li><strong>Flags</strong> — Back-tracks, hint requests, skipped visualizations</li>
+                    </ul>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">What It Does NOT Capture</div>
+                    <div class="detail-content" style="color: #f85149;">
+                        <strong>Time.</strong> Time is a noisy metric that introduces false data.
+                        A slow response could mean deep thinking or a phone call.
+                        We measure quality of response, not speed.
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Output</div>
+                    <div class="detail-content" style="font-family: monospace; color: #a371f7;">
+                        { responses: [...], attempts: {...}, navigation: [...], flags: [...] }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tool 2: Dimension Scorer -->
+        <div class="tool-card">
+            <div class="tool-header">
+                <div class="tool-icon scorer">🎯</div>
+                <div>
+                    <h3>Dimension Scorer</h3>
+                    <p class="purpose">Scores responses across 6 dimensions of understanding</p>
+                </div>
+            </div>
+            <div class="tool-body">
+                <div class="tool-detail">
+                    <div class="detail-label">The Prism Metaphor</div>
+                    <div class="prism-viz">
+                        <div class="prism-light"></div>
+                        <div class="prism-triangle"></div>
+                        <div class="spectrum">
+                            <div class="spectrum-band">mechanism_trace</div>
+                            <div class="spectrum-band">component_role</div>
+                            <div class="spectrum-band">transfer</div>
+                            <div class="spectrum-band">misconception_resistance</div>
+                            <div class="spectrum-band">solve</div>
+                            <div class="spectrum-band">build</div>
+                        </div>
+                    </div>
+                    <div class="detail-content" style="font-size: 0.8rem; color: #8b949e; margin-top: 1.5rem;">
+                        A student response is like white light. The Scorer is a prism that separates it
+                        into its component colors — each dimension scored independently.
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">6 Dimensions</div>
+                    <div class="dimensions-viz">
+                        <div class="dim-box knowledge">
+                            <div class="dim-name">MECHANISM TRACE</div>
+                            <div class="dim-score">0.0-1.0</div>
+                        </div>
+                        <div class="dim-box knowledge">
+                            <div class="dim-name">COMPONENT ROLE</div>
+                            <div class="dim-score">0.0-1.0</div>
+                        </div>
+                        <div class="dim-box knowledge">
+                            <div class="dim-name">TRANSFER</div>
+                            <div class="dim-score">0.0-1.0</div>
+                        </div>
+                        <div class="dim-box knowledge">
+                            <div class="dim-name">MISCONCEPTION</div>
+                            <div class="dim-score">0.0-1.0</div>
+                        </div>
+                        <div class="dim-box performance">
+                            <div class="dim-name">SOLVE</div>
+                            <div class="dim-score">0.0-1.0</div>
+                        </div>
+                        <div class="dim-box performance">
+                            <div class="dim-name">BUILD</div>
+                            <div class="dim-score">0.0-1.0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Gate Metadata</div>
+                    <div class="detail-content" style="font-size: 0.85rem;">
+                        Each gate declares which dimensions it tests and includes a scoring rubric.
+                        The Scorer reads this metadata to know how to interpret responses.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tool 3: Gap Diagnoser -->
+        <div class="tool-card">
+            <div class="tool-header">
+                <div class="tool-icon diagnoser">🔍</div>
+                <div>
+                    <h3>Gap Diagnoser</h3>
+                    <p class="purpose">Finds root cause of understanding failures</p>
+                </div>
+            </div>
+            <div class="tool-body">
+                <div class="tool-detail">
+                    <div class="detail-label">Gap Types</div>
+                    <div class="gap-types">
+                        <span class="gap-type">MISCONCEPTION</span>
+                        <span class="gap-type">MISSING_PREREQUISITE</span>
+                        <span class="gap-type">PARTIAL_UNDERSTANDING</span>
+                        <span class="gap-type">TRANSFER_FAILURE</span>
+                        <span class="gap-type">SURFACE_LEARNING</span>
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Deep Tracing</div>
+                    <div class="detail-content">
+                        When a gap is detected, the Diagnoser traces backwards through prerequisites
+                        to find the <strong>root cause</strong>, not just the surface symptom.
+                    </div>
+                    <div class="detail-content" style="font-family: monospace; font-size: 0.8rem; color: #f0883e; margin-top: 0.75rem;">
+                        rotation_matrices fails → trace → euler_angles weak → trace → trigonometry shaky
+                        <br>↳ Root gap: trigonometry (trace_depth: 2)
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Remediation Suggestions</div>
+                    <div class="detail-content" style="font-size: 0.85rem;">
+                        The Diagnoser suggests remediation approaches tailored to the student's
+                        cognition patterns. For Gino: physical-first, building metaphors, music analogies.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tool 4: Mastery Tracker -->
+        <div class="tool-card">
+            <div class="tool-header">
+                <div class="tool-icon tracker">📊</div>
+                <div>
+                    <h3>Mastery Tracker</h3>
+                    <p class="purpose">Manages concept state transitions</p>
+                </div>
+            </div>
+            <div class="tool-body">
+                <div class="tool-detail">
+                    <div class="detail-label">State Machine</div>
+                    <div class="state-machine">
+                        <span class="state-node locked">LOCKED</span>
+                        <span class="state-arrow">→</span>
+                        <span class="state-node available">AVAILABLE</span>
+                        <span class="state-arrow">→</span>
+                        <span class="state-node learning">LEARNING</span>
+                        <span class="state-arrow">→</span>
+                        <span class="state-node testing">TESTING</span>
+                        <span class="state-arrow">→</span>
+                        <span class="state-node operational">OPERATIONAL</span>
+                        <span class="state-arrow">⇄</span>
+                        <span class="state-node unstable">UNSTABLE</span>
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Operational Threshold</div>
+                    <div class="detail-content">
+                        <strong style="color: #3fb950;">0.80</strong> across <strong>all 6 dimensions</strong>.
+                        No shortcuts. Every dimension must meet the threshold.
+                    </div>
+                    <div class="detail-content" style="font-size: 0.85rem; color: #8b949e; margin-top: 0.5rem;">
+                        If even one dimension falls below, the concept stays in TESTING.
+                        This prevents surface-level understanding from being marked as mastery.
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Blocking Dimensions</div>
+                    <div class="detail-content" style="font-size: 0.85rem;">
+                        The Tracker maintains a list of which dimensions are blocking operational status.
+                        This tells the Sculptor exactly what to focus on next.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tool 5: Retention Scheduler -->
+        <div class="tool-card">
+            <div class="tool-header">
+                <div class="tool-icon scheduler">📅</div>
+                <div>
+                    <h3>Retention Scheduler</h3>
+                    <p class="purpose">Schedules spaced repetition reviews</p>
+                </div>
+            </div>
+            <div class="tool-body">
+                <div class="tool-detail">
+                    <div class="detail-label">SM-2 Inspired Algorithm</div>
+                    <div class="retention-formula">
+                        <div class="formula">new_interval = old_interval × ease</div>
+                        <div class="formula-desc">
+                            ease ranges from 1.3 (hard) to 3.0 (easy), default 2.5
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Starting Interval</div>
+                    <div class="detail-content">
+                        <strong style="color: #f778ba;">3 days</strong> — Cement learning early
+                        before it decays. First review comes soon after mastery.
+                    </div>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Review Results</div>
+                    <ul class="detail-list">
+                        <li><strong style="color: #3fb950;">Success</strong> — ease × 1.1, interval grows</li>
+                        <li><strong style="color: #d29922;">Partial</strong> — ease unchanged, interval × 0.8</li>
+                        <li><strong style="color: #f85149;">Fail</strong> — ease × 0.85, reset to 3 days, state → UNSTABLE</li>
+                    </ul>
+                </div>
+                <div class="tool-detail">
+                    <div class="detail-label">Unified Decay Model</div>
+                    <div class="detail-content" style="font-size: 0.85rem; color: #8b949e;">
+                        All dimensions decay together. This keeps the model simple.
+                        Can add per-dimension decay later if needed.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Integration with Librarian -->
+    <h2 class="section-title">Librarian Integration</h2>
+    <p class="section-desc">
+        The Scientist packages all its findings and sends them to the Librarian through specific methods.
+        The Librarian stores everything in Records for the Sculptor to query later.
+    </p>
+
+    <div class="integration-grid">
+        <div class="integration-card">
+            <h3>Session Package</h3>
+            <code>librarian.receive_session_package({
+  session_id: "...",
+  concepts: [...],
+  dimension_scores: {...},
+  gaps_identified: [...],
+  state_changes: [...],
+  retention_updates: [...]
+})</code>
+            <p>Main entry point — sends complete session data</p>
+        </div>
+        <div class="integration-card">
+            <h3>Mastery Updates</h3>
+            <code>librarian.update_mastery_dimensions(
+  "rotation_matrices",
+  { mechanism_trace: 0.85,
+    component_role: 0.90,
+    transfer: 0.75 }
+)</code>
+            <p>Updates dimension scores for a concept</p>
+        </div>
+        <div class="integration-card">
+            <h3>Gap Recording</h3>
+            <code>librarian.add_gap({
+  concept: "quaternions",
+  gap_type: "TRANSFER_FAILURE",
+  root_gap: "euler_angles",
+  trace_depth: 1
+})</code>
+            <p>Logs a new gap with root cause</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="library.html">Library</a>
+        <a href="librarian_visual.html">Librarian</a>
+        <a href="scientist_visual.html" class="active">Scientist</a>
+        <a href="sculptor_visual.html">Sculptor</a>
+        <a href="workflow_visual.html">Workflow</a>
+        <a href="infrastructure_visual.html">Infrastructure</a>
+        <a href="complete_tools.html">Tools</a>
+    </nav>
+</body>
+</html>

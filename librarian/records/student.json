@@ -1,0 +1,281 @@
+{
+  "schema_version": "2.0",
+  "last_updated": "2026-01-31T12:00:00.000000",
+  "profile": {
+    "name": "Example Student",
+    "created": "2026-01-29",
+    "cognition": {
+      "summary": "Physical-first, geometric thinker who learns through building, musical metaphors, and chaos/order framing. Navigates by questions, not syllabi. Skeptical of ungrounded abstraction.",
+      "patterns": [
+        {
+          "id": "chaos_order",
+          "name": "Chaos/Order as Fundamental Lens",
+          "description": "Everything understood through dynamic tension between chaos and order. The sweet spot between them is where power emerges.",
+          "teaching": "Frame concepts as chaos/order relationships. Show what happens when balance breaks.",
+          "trigger": "Where is the chaos? Where is the order? What is the balance point?"
+        },
+        {
+          "id": "physical_first",
+          "name": "Physical-First Intuition",
+          "description": "Abstract concepts must be grounded in physical, tangible mechanisms. Start with what you can see, touch, feel.",
+          "teaching": "Lead with physical mechanism, not formula. Connect every equation to something buildable.",
+          "trigger": "What is the physical thing happening?"
+        },
+        {
+          "id": "vector_space",
+          "name": "Vector Space Thinking",
+          "description": "Reality conceptualized as space of points with magnitude, direction, position. Geometric intuition underlies everything.",
+          "teaching": "Describe rotations as points moving through space. Visualize transformations as traveling paths.",
+          "trigger": "Objects, positions, directions, the space they inhabit."
+        },
+        {
+          "id": "expansion_reduction",
+          "name": "Expansion/Reduction Cycles",
+          "description": "Understanding requires oscillating between zooming out (broad scope) and zooming in (narrow scope).",
+          "teaching": "Alternate overview and deep-dive. After understanding a component, show where it fits in larger system.",
+          "trigger": "Expand to find pieces, reduce to understand deeply, expand again."
+        },
+        {
+          "id": "construction",
+          "name": "Construction/Building Metaphors",
+          "description": "Understanding is building. Knowledge is architecture. Learning is construction.",
+          "teaching": "Describe prerequisites as foundations. Use building up language. Frame mastery as constructing.",
+          "trigger": "What am I building? What are the foundation pieces? How do they stack?"
+        },
+        {
+          "id": "questions_navigation",
+          "name": "Questions as Navigation",
+          "description": "Navigate learning by questions, not syllabi. Quality of questions determines quality of understanding.",
+          "teaching": "Frame lessons around questions, not topics. Surface what question a concept answers.",
+          "trigger": "What question does this answer? What new questions does this create?"
+        },
+        {
+          "id": "math_universe",
+          "name": "Mathematics as the Universe",
+          "description": "Mathematics isn't a tool applied to the universe - it IS the universe. We live inside mathematics.",
+          "teaching": "Present math as discovery, not invention. Formulas describe what's already there.",
+          "trigger": "What mathematical structure IS this?"
+        },
+        {
+          "id": "music_symphony",
+          "name": "Music/Symphony as Understanding",
+          "description": "Complex systems best understood as musical compositions - themes, variations, resolutions, harmonies.",
+          "teaching": "Use musical metaphors for derivations. Describe equation manipulation as playing through a score.",
+          "trigger": "What are the notes? What is the melody? Where is the resolution?"
+        },
+        {
+          "id": "bottom_up",
+          "name": "Bottom-up Emergence",
+          "description": "Complex behaviors emerge from simple rules. Always look for the simple foundation.",
+          "teaching": "Start with simplest case. Show how complexity emerges from composition.",
+          "trigger": "What are the few simple rules that generate this complexity?"
+        },
+        {
+          "id": "games_reality",
+          "name": "Games as Reality Models",
+          "description": "Video game design thinking applies to all systems. Objects, rules, interactions, constraints.",
+          "teaching": "Frame systems as games with rules. Describe physics as what interactions are allowed.",
+          "trigger": "What are the objects? What are the rules? What interactions are allowed?"
+        },
+        {
+          "id": "flow_state",
+          "name": "Flow State as Optimal Computation",
+          "description": "The universe computes fluidly, not in binary steps. Goal is to merge with that flow.",
+          "teaching": "Design learning for flow, not interruption. Minimize friction between insight and understanding.",
+          "trigger": "Flow through, don't interrupt."
+        },
+        {
+          "id": "transformation",
+          "name": "Transformation over Static States",
+          "description": "Everything is change. Focus on the transformation, not the snapshot.",
+          "teaching": "Describe dynamics, not just statics. Frame concepts as processes, not objects.",
+          "trigger": "What is changing? How? What causes the change?"
+        },
+        {
+          "id": "micro_macro",
+          "name": "Micro to Macro Connections",
+          "description": "Same principles operate at all scales. Small scale reflects large scale.",
+          "teaching": "Connect local behavior to global effects. Use zoom between scales as teaching tool.",
+          "trigger": "How does small reflect large? What is conserved across scales?"
+        },
+        {
+          "id": "grounded",
+          "name": "Skepticism of Ungrounded Abstraction",
+          "description": "If you can't build it, you don't understand it. Abstraction without grounding is dangerous.",
+          "teaching": "Test with BUILD challenges, not recall. Require explanation of why each piece.",
+          "trigger": "Could I construct this? Could I explain what each piece does?"
+        },
+        {
+          "id": "illumination",
+          "name": "Light/Illumination Metaphors",
+          "description": "Knowledge is light expanding into darkness. Understanding illuminates invisible territory.",
+          "teaching": "Frame learning as illuminating new areas. Prerequisites are the light you need to see this.",
+          "trigger": "What is now visible that wasn't before?"
+        }
+      ],
+      "primary_patterns": [
+        "physical_first",
+        "construction",
+        "chaos_order",
+        "music_symphony"
+      ],
+      "teaching_notes": [
+        "Lead with physical mechanism before any formula",
+        "Use music analogies for mathematical derivations",
+        "Frame everything as building - foundations first",
+        "Show chaos/order balance and what breaks it",
+        "Test with BUILD challenges, not recall",
+        "Navigate by questions, not topics"
+      ]
+    },
+    "preferences": {
+      "response_length": "concise",
+      "visualization": "2D Canvas geometric",
+      "pacing": "can always ask for more"
+    }
+  },
+  "mastery": {
+    "_schema": {
+      "state": "locked | available | learning | testing | operational | unstable",
+      "dimensions": {
+        "mechanism_trace": "0.0-1.0",
+        "component_role": "0.0-1.0",
+        "transfer": "0.0-1.0",
+        "misconception_resistance": "0.0-1.0",
+        "solve": "0.0-1.0 or null if not tested",
+        "build": "0.0-1.0 or null if not tested"
+      },
+      "threshold": "0.80 for all dimensions to reach operational",
+      "blocking": "list of dimensions below threshold",
+      "state_history": "list of {state, date} transitions"
+    },
+    "trigonometry": {
+      "state": "TESTING",
+      "sub_topics": {
+        "trig_ratios": {
+          "completed": true,
+          "session_id": "session_example_001"
+        }
+      },
+      "progress": 0.25,
+      "dimensions": {
+        "mechanism_trace": {
+          "score": 0.85,
+          "history": [
+            {"date": "2026-01-31", "score": 0.85, "source": "trig_ratios"}
+          ]
+        },
+        "component_role": {
+          "score": 0.80,
+          "history": [
+            {"date": "2026-01-31", "score": 0.80, "source": "trig_ratios"}
+          ]
+        },
+        "transfer": null,
+        "misconception_resistance": null,
+        "solve": null,
+        "build": null
+      },
+      "blocking": ["transfer", "misconception_resistance", "solve", "build"],
+      "state_history": [
+        {"state": "AVAILABLE", "date": "2026-01-29"},
+        {"state": "LEARNING", "date": "2026-01-31"},
+        {"state": "TESTING", "date": "2026-01-31"}
+      ]
+    }
+  },
+  "retention": {
+    "_schema": {
+      "interval": "days until next review",
+      "ease": "multiplier (1.3-3.0, default 2.5)",
+      "next_review": "ISO date",
+      "review_count": "total reviews completed",
+      "streak": "consecutive successful reviews",
+      "history": "list of {date, result, interval_after}"
+    },
+    "trigonometry": {
+      "interval": 3,
+      "ease": 2.5,
+      "next_review": "2026-02-03",
+      "review_count": 0,
+      "streak": 0,
+      "history": []
+    }
+  },
+  "gaps": {
+    "_schema": {
+      "id": "unique gap identifier",
+      "concept": "concept where gap was detected",
+      "gap_type": "MISCONCEPTION | MISSING_PREREQUISITE | PARTIAL_UNDERSTANDING | TRANSFER_FAILURE | SURFACE_LEARNING",
+      "description": "what the gap is",
+      "root_gap": "underlying concept if traced deeper, or null",
+      "trace_depth": "how many levels deep the trace went",
+      "detected_date": "ISO date",
+      "remediation_suggested": "suggested approach",
+      "remediation_tried": "list of {date, approach, outcome}",
+      "resolved": "boolean",
+      "resolved_date": "ISO date or null"
+    },
+    "active": [],
+    "resolved": []
+  },
+  "patterns": {
+    "_schema": {
+      "pattern": "pattern identifier",
+      "evidence": "list of observations supporting this",
+      "detected_date": "ISO date",
+      "implication": "what this means for teaching"
+    },
+    "detected": []
+  },
+  "history": {
+    "_schema": {
+      "session_id": "unique identifier",
+      "date": "ISO date",
+      "type": "lesson | solve | build | review",
+      "concepts": "list of concept_ids covered",
+      "gates_passed": "number",
+      "gates_total": "number",
+      "dimension_summary": "per-dimension scores for this session",
+      "gaps_identified": "list of gap_ids created",
+      "patterns_detected": "list of pattern_ids created",
+      "state_changes": "list of {concept, from, to}",
+      "retention_updates": "list of {concept, interval, next_review}"
+    },
+    "sessions": [
+      {
+        "session_id": "session_example_001",
+        "date": "2026-01-31",
+        "session_type": "lesson",
+        "lesson_id": "trigonometry/trig_ratios",
+        "concepts_covered": ["trigonometry"],
+        "sub_topic_id": "trig_ratios",
+        "started_at": "2026-01-31T10:00:00Z",
+        "completed_at": "2026-01-31T10:45:00Z",
+        "gate_responses": [
+          {
+            "gate_id": "gate_trig_01",
+            "gate_type": "ARTICULATE",
+            "response": "The sine of an angle in a right triangle is the ratio of the opposite side to the hypotenuse. It tells you how much vertical displacement you get per unit of hypotenuse length.",
+            "attempt": 1
+          },
+          {
+            "gate_id": "gate_trig_02",
+            "gate_type": "ARTICULATE",
+            "response": "You need both sin and cos because they capture independent information - vertical and horizontal components. Together they fully describe position on a circle.",
+            "attempt": 1
+          }
+        ],
+        "dimension_summary": {
+          "mechanism_trace": 0.85,
+          "component_role": 0.80
+        },
+        "state_changes": [
+          {"concept": "trigonometry", "from": "LEARNING", "to": "TESTING"}
+        ],
+        "scientist_notes": "Student demonstrates solid mechanism understanding. Component role answer is correct but could go deeper on independence of sin/cos.",
+        "analyzed_at": "2026-01-31T11:00:00Z"
+      }
+    ]
+  }
+}

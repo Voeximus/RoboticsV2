@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "lessons": {
+    "trigonometry": {
+      "file": "trigonometry.html",
+      "type": "lesson",
+      "created": "2026-01-31T02:37:17.435546",
+      "concept_id": "trigonometry"
+    }
+  },
+  "last_updated": "2026-01-31T02:37:17.435568"
+}

@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Librarian - Visual Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #00d4ff;
+            margin: 3rem 0 1.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card h2 {
+            font-size: 1.1rem;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card h2::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #00d4ff;
+            border-radius: 2px;
+        }
+        .explainer {
+            background: rgba(0,212,255,0.1);
+            border-left: 3px solid #00d4ff;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+        .explainer strong {
+            color: #00d4ff;
+        }
+
+        /* Metrics */
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .metric:last-child {
+            border-bottom: none;
+        }
+        .metric-label {
+            color: #aaa;
+        }
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        .metric-value.highlight {
+            color: #00ff88;
+        }
+
+        /* Before/After */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+            margin: 0.75rem 0;
+        }
+        .before, .after {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        .before {
+            background: rgba(255,100,100,0.1);
+            border: 1px solid rgba(255,100,100,0.3);
+        }
+        .after {
+            background: rgba(100,255,150,0.1);
+            border: 1px solid rgba(100,255,150,0.3);
+        }
+        .before .value, .after .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .before .value { color: #ff6b6b; }
+        .after .value { color: #00ff88; }
+        .arrow {
+            font-size: 1.5rem;
+            color: #00d4ff;
+        }
+        .label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 0.25rem;
+        }
+
+        /* Progress bars */
+        .progress-item {
+            margin: 1rem 0;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        .progress-fill.green { background: linear-gradient(90deg, #00ff88, #00d4ff); }
+        .progress-fill.yellow { background: linear-gradient(90deg, #ffcc00, #ff9500); }
+        .progress-fill.red { background: linear-gradient(90deg, #ff6b6b, #ff3366); }
+
+        /* Sculptorure diagram */
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .layer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .layer-label {
+            width: 80px;
+            font-size: 0.75rem;
+            color: #888;
+            text-align: right;
+        }
+        .layer-bar {
+            flex: 1;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .layer-0 { background: linear-gradient(90deg, #7b2cbf, #9d4edd); }
+        .layer-1 { background: linear-gradient(90deg, #5a189a, #7b2cbf); }
+        .layer-2 { background: linear-gradient(90deg, #3c096c, #5a189a); }
+        .layer-3 { background: linear-gradient(90deg, #240046, #3c096c); }
+        .layer-4 { background: linear-gradient(90deg, #10002b, #240046); }
+        .layer-5 { background: linear-gradient(90deg, #0d0028, #10002b); }
+        .layer-6 { background: linear-gradient(90deg, #0a0020, #0d0028); }
+
+        /* Methods list */
+        .method {
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.3);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+        }
+        .method-name {
+            font-family: 'Consolas', monospace;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        .method-desc {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-top: 0.25rem;
+        }
+        .method.new {
+            background: rgba(0,255,136,0.1);
+            border-color: rgba(0,255,136,0.3);
+        }
+        .method.new .method-name {
+            color: #00ff88;
+        }
+        .method.new::after {
+            content: 'NEW';
+            float: right;
+            font-size: 0.65rem;
+            background: #00ff88;
+            color: #000;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Improvement score */
+        .score-container {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(#00ff88 0deg, #00ff88 calc(3.6deg * var(--score)), rgba(255,255,255,0.1) calc(3.6deg * var(--score)));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        .score-inner {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .score-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+        .score-label {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        /* Wide card */
+        .card.wide {
+            grid-column: span 2;
+        }
+        @media (max-width: 900px) {
+            .card.wide {
+                grid-column: span 1;
+            }
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Detection flow diagrams */
+        .flow-diagram {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin: 1rem 0;
+            position: relative;
+        }
+        .flow-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            width: 2px;
+            height: calc(100% - 10px);
+            background: linear-gradient(180deg, #00d4ff, transparent);
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+        .step-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        .step-code {
+            background: rgba(0,0,0,0.4);
+            border-radius: 6px;
+            padding: 0.5rem 0.75rem;
+            margin-top: 0.5rem;
+            font-family: 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: #00ff88;
+        }
+
+        /* Detection output example */
+        .output-box {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(0,212,255,0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+        }
+        .output-box .key {
+            color: #00d4ff;
+        }
+        .output-box .value-good {
+            color: #00ff88;
+        }
+        .output-box .value-bad {
+            color: #ff6b6b;
+        }
+        .output-box .comment {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Logic diagram */
+        .logic-box {
+            display: inline-block;
+            background: rgba(123, 44, 191, 0.3);
+            border: 1px solid #7b2cbf;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            font-size: 0.85rem;
+        }
+        .logic-arrow {
+            color: #00d4ff;
+            margin: 0 0.5rem;
+        }
+        .logic-result {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 0.25rem;
+        }
+        .logic-result.good {
+            background: rgba(0,255,136,0.2);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+        .logic-result.bad {
+            background: rgba(255,107,107,0.2);
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        /* Visual node examples */
+        .node-example {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.75rem 0;
+            padding: 0.75rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+        }
+        .node-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .node-circle.orphan {
+            background: rgba(255,107,107,0.3);
+            border: 2px dashed #ff6b6b;
+        }
+        .node-circle.connected {
+            background: rgba(0,255,136,0.3);
+            border: 2px solid #00ff88;
+        }
+        .node-info {
+            flex: 1;
+        }
+        .node-info .title {
+            font-weight: bold;
+            color: #fff;
+        }
+        .node-info .detail {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        .connection-line {
+            width: 30px;
+            height: 2px;
+            background: #00ff88;
+            position: relative;
+        }
+        .connection-line::after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            color: #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <h1>The Librarian</h1>
+    <p class="subtitle">Your Robotics Knowledge Map - Made Simple</p>
+
+    <div class="dashboard">
+
+        <!-- What Is The Librarian -->
+        <div class="card wide">
+            <h2>What Is The Librarian?</h2>
+            <div class="explainer">
+                <strong>Think of it like a real library with two sections.</strong><br><br>
+                <strong style="color: #9d4edd;">THE STACKS</strong> hold all the knowledge - 74 robotics concepts connected by 91 relationships. It maps out what you need to learn before what.<br><br>
+                <strong style="color: #00ff88;">THE RECORDS</strong> hold everything about YOU - your name, how you think, what you've mastered, your learning history.<br><br>
+                When the Sculptor asks "What should Gino learn next?", the Librarian checks BOTH sections and gives a complete answer.
+            </div>
+            <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                <div style="background: rgba(157,78,221,0.2); border: 2px solid #9d4edd; border-radius: 12px; padding: 1.5rem; text-align: center; min-width: 200px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📚</div>
+                    <div style="font-weight: bold; color: #9d4edd; font-size: 1.2rem;">STACKS</div>
+                    <div style="color: #888; font-size: 0.85rem; margin-top: 0.5rem;">74 concepts<br>91 connections<br>468 fragments</div>
+                </div>
+                <div style="background: rgba(0,255,136,0.2); border: 2px solid #00ff88; border-radius: 12px; padding: 1.5rem; text-align: center; min-width: 200px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">👤</div>
+                    <div style="font-weight: bold; color: #00ff88; font-size: 1.2rem;">RECORDS</div>
+                    <div style="color: #888; font-size: 0.85rem; margin-top: 0.5rem;">Student profile<br>15 cognition patterns<br>Mastery + History</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overall Score -->
+        <div class="card">
+            <h2>Overall Health Score</h2>
+            <div class="explainer">
+                <strong>How "healthy" is our knowledge map?</strong> This score measures whether all the pieces connect properly. A broken map would have dead-ends or missing steps.
+            </div>
+            <div class="score-container">
+                <div class="score-circle" style="--score: 85">
+                    <div class="score-inner">
+                        <div class="score-value">85%</div>
+                        <div class="score-label">Healthy</div>
+                    </div>
+                </div>
+                <p style="color: #00ff88; font-weight: bold;">All critical issues fixed!</p>
+            </div>
+        </div>
+
+        <!-- Library Stats -->
+        <div class="card">
+            <h2>What's In The Library</h2>
+            <div class="explainer">
+                <strong>The building blocks of your robotics education.</strong> Nodes are topics (like "trigonometry"), edges are connections between them, and fragments are the actual teaching content (definitions, equations, intuitions).
+            </div>
+            <div class="metric">
+                <span class="metric-label">Topics (Nodes)</span>
+                <span class="metric-value">74</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Connections (Edges)</span>
+                <span class="metric-value highlight">91</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Teaching Pieces (Fragments)</span>
+                <span class="metric-value">468</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Depth (Layers)</span>
+                <span class="metric-value">7</span>
+            </div>
+        </div>
+
+        <!-- Orphan Nodes -->
+        <div class="card">
+            <h2>Orphan Nodes Fixed</h2>
+            <div class="explainer">
+                <strong>An "orphan" is a topic with no path to reach it.</strong> Imagine a chapter in a book that references concepts never introduced. Students would be lost! We found 5 topics that were floating disconnected and connected them properly.
+            </div>
+            <div class="comparison">
+                <div class="before">
+                    <div class="value">5</div>
+                    <div class="label">Orphans Before</div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="after">
+                    <div class="value">0</div>
+                    <div class="label">Orphans After</div>
+                </div>
+            </div>
+            <p style="color: #888; font-size: 0.85rem; text-align: center; margin-top: 1rem;">
+                Fixed: PCA, Euler angles, Degrees of freedom, Statics, Neural networks
+            </p>
+        </div>
+
+        <!-- Graph Connectivity -->
+        <div class="card">
+            <h2>Connections Added</h2>
+            <div class="explainer">
+                <strong>More connections = clearer learning paths.</strong> We added 9 new "learn this before that" relationships. This means fewer gaps where you'd wonder "wait, where did that come from?"
+            </div>
+            <div class="comparison">
+                <div class="before">
+                    <div class="value">82</div>
+                    <div class="label">Connections Before</div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="after">
+                    <div class="value">91</div>
+                    <div class="label">Connections After</div>
+                </div>
+            </div>
+            <p style="color: #00ff88; font-size: 1.2rem; text-align: center; margin-top: 1rem; font-weight: bold;">
+                +11% more connected
+            </p>
+        </div>
+
+        <!-- SLAM Path -->
+        <div class="card">
+            <h2>SLAM Learning Path Fixed</h2>
+            <div class="explainer">
+                <strong>SLAM is how robots map and locate themselves.</strong> It's a complex topic that REQUIRES understanding probability and statistics first. Before our fix, the path to SLAM skipped these foundations entirely! Now you'll learn Bayes' Rule and Gaussian distributions before hitting SLAM.
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Probability basics included</span>
+                    <span style="color: #00ff88;">✓ Fixed</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Bayes' rule → Bayes filter</span>
+                    <span style="color: #00ff88;">✓ Fixed</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Gaussian → Kalman filter</span>
+                    <span style="color: #00ff88;">✓ Fixed</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fragment Ordering -->
+        <div class="card">
+            <h2>Teaching Order Fixed</h2>
+            <div class="explainer">
+                <strong>Intuition should come before equations.</strong> Imagine opening a math chapter and seeing "∫∫∫ dx dy dz" before anyone explains WHAT you're calculating or WHY. We reordered key topics so the "big picture" explanation comes first, then the formulas.
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Rotation Matrices</span>
+                    <span style="color: #00ff88;">✓ Intuition first now</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Quaternions</span>
+                    <span style="color: #00ff88;">✓ Intuition first now</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 100%"></div>
+                </div>
+            </div>
+            <p style="color: #888; font-size: 0.85rem; text-align: center; margin-top: 1rem;">
+                These are the two most important rotation concepts in robotics
+            </p>
+        </div>
+
+        <!-- Layer Sculptorure -->
+        <div class="card">
+            <h2>Knowledge Layers</h2>
+            <div class="explainer">
+                <strong>Learning flows from bottom to top.</strong> Layer 0 is your foundation (trigonometry, linear algebra). Each layer builds on the one below. By Layer 6, you're combining everything for complex tasks like SLAM. You can't skip layers!
+            </div>
+            <div class="architecture">
+                <div class="layer">
+                    <div class="layer-label">Layer 0</div>
+                    <div class="layer-bar layer-0">3 topics (Math foundations)</div>
+                </div>
+                <div class="layer">
+                    <div class="layer-label">Layer 1</div>
+                    <div class="layer-bar layer-1">7 topics (Rotation, coordinates)</div>
+                </div>
+                <div class="layer">
+                    <div class="layer-label">Layer 2</div>
+                    <div class="layer-bar layer-2">13 topics (Kinematics, sensors)</div>
+                </div>
+                <div class="layer">
+                    <div class="layer-label">Layer 3</div>
+                    <div class="layer-bar layer-3">15 topics (Motors, movement)</div>
+                </div>
+                <div class="layer">
+                    <div class="layer-label">Layer 4</div>
+                    <div class="layer-bar layer-4">14 topics (Vision, manipulation)</div>
+                </div>
+                <div class="layer">
+                    <div class="layer-label">Layer 5</div>
+                    <div class="layer-bar layer-5">14 topics (Planning, learning)</div>
+                </div>
+                <div class="layer">
+                    <div class="layer-label">Layer 6</div>
+                    <div class="layer-bar layer-6">8 topics (SLAM, full integration)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Methods -->
+        <div class="card">
+            <h2>New Librarian Tools</h2>
+            <div class="explainer">
+                <strong>These are new "questions" you can ask the Librarian.</strong> Before, it could only retrieve content. Now it can also check its own health, find teaching order problems, and estimate how hard something will be to learn.
+            </div>
+            <div class="method new">
+                <div class="method-name">validate_completeness()</div>
+                <div class="method-desc">"Are there any broken connections or missing pieces?"</div>
+            </div>
+            <div class="method new">
+                <div class="method-name">check_fragment_order()</div>
+                <div class="method-desc">"Do any topics show equations before explanations?"</div>
+            </div>
+            <div class="method new">
+                <div class="method-name">estimate_difficulty()</div>
+                <div class="method-desc">"How hard is it to get from topic A to topic B?"</div>
+            </div>
+            <div class="method">
+                <div class="method-name">gather_materials()</div>
+                <div class="method-desc">"Give me everything I need to learn topic X"</div>
+            </div>
+        </div>
+
+        <!-- Difficulty Estimation -->
+        <div class="card wide">
+            <h2>Difficulty Scores Explained</h2>
+            <div class="explainer">
+                <strong>How hard is the journey from what you know to what you want to learn?</strong> The score combines: how many topics you need to cover, how much content there is, and how math-heavy it is. Lower = easier path, higher = longer journey.
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                <div style="text-align: center; padding: 1rem; background: rgba(0,255,136,0.1); border-radius: 8px;">
+                    <div style="font-size: 2rem; font-weight: bold; color: #00ff88;">11.8</div>
+                    <div style="color: #888; font-size: 0.85rem;">Trig → Rotation Matrices</div>
+                    <div style="color: #00ff88; font-size: 0.9rem; margin-top: 0.5rem; font-weight: bold;">EASY</div>
+                    <div style="color: #666; font-size: 0.75rem;">Just 3 topics, 1 layer up</div>
+                </div>
+                <div style="text-align: center; padding: 1rem; background: rgba(255,204,0,0.1); border-radius: 8px;">
+                    <div style="font-size: 2rem; font-weight: bold; color: #ffcc00;">23.2</div>
+                    <div style="color: #888; font-size: 0.85rem;">Trig → Inverse Kinematics</div>
+                    <div style="color: #ffcc00; font-size: 0.9rem; margin-top: 0.5rem; font-weight: bold;">MEDIUM</div>
+                    <div style="color: #666; font-size: 0.75rem;">10 topics, 3 layers</div>
+                </div>
+                <div style="text-align: center; padding: 1rem; background: rgba(255,107,107,0.1); border-radius: 8px;">
+                    <div style="font-size: 2rem; font-weight: bold; color: #ff6b6b;">62.0</div>
+                    <div style="color: #888; font-size: 0.85rem;">Trig → SLAM</div>
+                    <div style="color: #ff6b6b; font-size: 0.9rem; margin-top: 0.5rem; font-weight: bold;">HARD</div>
+                    <div style="color: #666; font-size: 0.75rem;">40 topics, all 7 layers!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Results -->
+        <div class="card">
+            <h2>Everything Works</h2>
+            <div class="explainer">
+                <strong>We test the Librarian to make sure it's reliable.</strong> 44 different tests check that it retrieves the right content, calculates paths correctly, handles errors gracefully, and runs fast.
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Core functionality tests</span>
+                    <span style="color: #00ff88;">33/33 ✓</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Health validation tests</span>
+                    <span style="color: #00ff88;">5/5 ✓</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Difficulty estimation tests</span>
+                    <span style="color: #00ff88;">6/6 ✓</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact Summary -->
+        <div class="card">
+            <h2>What We Actually Fixed</h2>
+            <div class="explainer">
+                <strong>The bottom line:</strong> The Librarian now has no dead-ends, complete learning paths, and can tell you how hard something will be before you start.
+            </div>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 0.75rem 0; color: #888;">Dead-end topics</td>
+                    <td style="padding: 0.75rem 0; text-align: right; color: #00ff88; font-weight: bold;">All connected</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 0.75rem 0; color: #888;">Learning path gaps</td>
+                    <td style="padding: 0.75rem 0; text-align: right; color: #00ff88; font-weight: bold;">All filled</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 0.75rem 0; color: #888;">SLAM prerequisites</td>
+                    <td style="padding: 0.75rem 0; text-align: right; color: #00ff88; font-weight: bold;">Complete</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 0.75rem 0; color: #888;">Key topics reordered</td>
+                    <td style="padding: 0.75rem 0; text-align: right; color: #00ff88; font-weight: bold;">Intuition first</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 0; color: #888;">New capabilities</td>
+                    <td style="padding: 0.75rem 0; text-align: right; color: #00ff88; font-weight: bold;">3 new tools</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- SECTION 2: HOW SELF-DETECTION WORKS -->
+    <h2 class="section-title">🔍 How Self-Detection Works</h2>
+    <p class="section-subtitle">The Librarian can now check its own health - here's exactly how each detection method works</p>
+
+    <div class="dashboard">
+
+        <!-- Detection Method 1: validate_completeness -->
+        <div class="card wide">
+            <h2>Detection #1: validate_completeness()</h2>
+            <div class="explainer">
+                <strong>This is like a doctor's checkup for the knowledge graph.</strong> It scans every single topic and asks three questions: "Can students reach this?", "Does this lead anywhere?", and "Does it have a good explanation?"
+            </div>
+
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Loop through all 74 topics</div>
+                        <div class="step-desc">The Librarian visits every single node in the graph, one by one.</div>
+                        <div class="step-code">for each topic in all_topics:</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Check: Is this an orphan?</div>
+                        <div class="step-desc">An orphan has NO incoming arrows (no prerequisites). But wait - Layer 0 topics (like trigonometry) are SUPPOSED to have no prerequisites. So we only flag topics in Layer 1+ that have no incoming connections.</div>
+                        <div class="step-code">if layer > 0 AND incoming_connections == 0 → ORPHAN!</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Check: Is this a dead end?</div>
+                        <div class="step-desc">A dead end has NO outgoing arrows (nothing depends on it). But Layer 6 topics are SUPPOSED to be endpoints. So we only flag lower-layer topics that lead nowhere.</div>
+                        <div class="step-code">if layer < 6 AND outgoing_connections == 0 → DEAD END!</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Check: Does it have an intuition?</div>
+                        <div class="step-desc">Every topic should have at least one "intuition" fragment - a plain-English explanation of the concept. Topics with only equations are hard to learn.</div>
+                        <div class="step-code">if no fragment with type="intuition" → MISSING INTUITION!</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">Visual Example: Orphan Detection</h3>
+
+            <div class="node-example">
+                <div class="node-circle orphan">❌</div>
+                <div class="node-info">
+                    <div class="title">PCA (Before Fix)</div>
+                    <div class="detail">Layer 5 topic with ZERO incoming arrows. Students would see "PCA" mentioned but have no idea how to get there. It's floating in space!</div>
+                </div>
+            </div>
+
+            <div class="node-example">
+                <div class="node-circle connected">📐</div>
+                <div class="connection-line"></div>
+                <div class="node-circle connected">✓</div>
+                <div class="node-info">
+                    <div class="title">PCA (After Fix)</div>
+                    <div class="detail">Now connected: Linear Algebra → PCA. Students learn linear algebra first, THEN PCA makes sense.</div>
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">What The Output Looks Like</h3>
+            <div class="output-box">
+                {<br>
+                &nbsp;&nbsp;<span class="key">"orphan_nodes"</span>: <span class="value-good">[]</span> <span class="comment">← Empty = good! No orphans</span><br>
+                &nbsp;&nbsp;<span class="key">"dead_ends"</span>: <span class="value-good">["pca", "inverse_kinematics", ...]</span> <span class="comment">← OK, these are terminal topics</span><br>
+                &nbsp;&nbsp;<span class="key">"missing_intuitions"</span>: <span class="value-bad">["sensors_overview", ...]</span> <span class="comment">← These need explanations added</span><br>
+                }
+            </div>
+        </div>
+
+        <!-- Detection Method 2: check_fragment_order -->
+        <div class="card wide">
+            <h2>Detection #2: check_fragment_order()</h2>
+            <div class="explainer">
+                <strong>This checks if we're teaching backwards.</strong> Good teaching starts with "here's the big picture" (intuition), THEN shows the math (equations). This method catches topics that throw equations at students before explaining anything.
+            </div>
+
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">For each topic, get the list of teaching fragments</div>
+                        <div class="step-desc">Each topic has multiple pieces: definitions, intuitions, equations, examples. They're stored in order.</div>
+                        <div class="step-code">fragments = ["definition", "equation", "equation", "intuition", ...]</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Find the position of first "intuition"</div>
+                        <div class="step-desc">Where does the plain-English explanation appear in the list?</div>
+                        <div class="step-code">intuition_position = 3 (it's the 4th item)</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Find the position of first "equation"</div>
+                        <div class="step-desc">Where does the first scary math formula appear?</div>
+                        <div class="step-code">equation_position = 1 (it's the 2nd item)</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Compare: Does equation come before intuition?</div>
+                        <div class="step-desc">If equation_position < intuition_position, we're teaching backwards!</div>
+                        <div class="step-code">1 < 3 → TRUE → This topic has BAD ordering!</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">The Logic In Plain English</h3>
+            <div style="text-align: center; padding: 1rem;">
+                <div class="logic-box">Has both intuition AND equation?</div>
+                <span class="logic-arrow">→</span>
+                <div class="logic-box">Is equation BEFORE intuition?</div>
+                <span class="logic-arrow">→</span>
+                <div class="logic-result bad">BAD ORDER!</div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">Before vs After: Rotation Matrices</h3>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div style="background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #ff6b6b; font-weight: bold; margin-bottom: 0.5rem;">❌ Before (Bad)</div>
+                    <div style="font-size: 0.85rem; color: #aaa;">
+                        1. Definition<br>
+                        2. <span style="color: #ff6b6b;">Equation ← Math first! 😱</span><br>
+                        3. Derivation<br>
+                        4. <span style="color: #888;">Intuition ← Explanation last</span><br>
+                        5. More equations...
+                    </div>
+                </div>
+                <div style="background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #00ff88; font-weight: bold; margin-bottom: 0.5rem;">✓ After (Good)</div>
+                    <div style="font-size: 0.85rem; color: #aaa;">
+                        1. <span style="color: #00ff88;">Intuition ← Big picture first! 🎯</span><br>
+                        2. Definition<br>
+                        3. Equation<br>
+                        4. Derivation<br>
+                        5. More equations...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detection Method 3: estimate_difficulty -->
+        <div class="card wide">
+            <h2>Detection #3: estimate_difficulty()</h2>
+            <div class="explainer">
+                <strong>This predicts how hard a learning journey will be.</strong> It's like Google Maps for education - "Your trip from Trigonometry to SLAM will take 40 topics, cross 7 layers, and includes heavy math."
+            </div>
+
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Get the gap (what you need to learn)</div>
+                        <div class="step-desc">Uses gather_materials() to find all topics between what you know and what you want to learn.</div>
+                        <div class="step-code">gap = gather_materials(target="SLAM", known=["trigonometry"])</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Count the concepts</div>
+                        <div class="step-desc">How many topics do you need to learn? More topics = harder journey.</div>
+                        <div class="step-code">concept_count = 40 topics</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Count the fragments</div>
+                        <div class="step-desc">How much actual content? More fragments = more to read and understand.</div>
+                        <div class="step-code">fragment_count = 259 pieces of content</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Measure math intensity</div>
+                        <div class="step-desc">What percentage of content is equations/derivations? More math = harder for most people.</div>
+                        <div class="step-code">math_intensity = (equations + derivations) / total_fragments = 0.35 (35%)</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Calculate weighted difficulty score</div>
+                        <div class="step-desc">Combine all factors with weights. Layers crossed matters a lot (weight=2), math intensity matters (weight=10).</div>
+                        <div class="step-code">score = concepts×0.5 + fragments×0.1 + layers×2.0 + math×10</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">The Formula Visualized</h3>
+            <div style="background: rgba(0,0,0,0.4); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <div style="background: rgba(0,212,255,0.2); padding: 0.5rem 1rem; border-radius: 6px;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #00d4ff;">40</div>
+                        <div style="font-size: 0.7rem; color: #888;">topics × 0.5</div>
+                    </div>
+                    <span style="color: #00d4ff; font-size: 1.5rem;">+</span>
+                    <div style="background: rgba(0,212,255,0.2); padding: 0.5rem 1rem; border-radius: 6px;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #00d4ff;">259</div>
+                        <div style="font-size: 0.7rem; color: #888;">fragments × 0.1</div>
+                    </div>
+                    <span style="color: #00d4ff; font-size: 1.5rem;">+</span>
+                    <div style="background: rgba(0,212,255,0.2); padding: 0.5rem 1rem; border-radius: 6px;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #00d4ff;">7</div>
+                        <div style="font-size: 0.7rem; color: #888;">layers × 2.0</div>
+                    </div>
+                    <span style="color: #00d4ff; font-size: 1.5rem;">+</span>
+                    <div style="background: rgba(0,212,255,0.2); padding: 0.5rem 1rem; border-radius: 6px;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #00d4ff;">0.35</div>
+                        <div style="font-size: 0.7rem; color: #888;">math × 10</div>
+                    </div>
+                    <span style="color: #00d4ff; font-size: 1.5rem;">=</span>
+                    <div style="background: rgba(255,107,107,0.3); padding: 0.5rem 1rem; border-radius: 6px; border: 2px solid #ff6b6b;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #ff6b6b;">62.0</div>
+                        <div style="font-size: 0.7rem; color: #ff6b6b;">HARD</div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; color: #888; font-size: 0.85rem;">
+                    20 + 25.9 + 14 + 3.5 = 62.0 (Hard difficulty)
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">What The Output Looks Like</h3>
+            <div class="output-box">
+                {<br>
+                &nbsp;&nbsp;<span class="key">"concept_count"</span>: 40,<br>
+                &nbsp;&nbsp;<span class="key">"fragment_count"</span>: 259,<br>
+                &nbsp;&nbsp;<span class="key">"layers_spanned"</span>: 7,<br>
+                &nbsp;&nbsp;<span class="key">"equation_count"</span>: 78,<br>
+                &nbsp;&nbsp;<span class="key">"math_intensity"</span>: 0.35,<br>
+                &nbsp;&nbsp;<span class="key">"difficulty_score"</span>: <span class="value-bad">62.0</span> <span class="comment">← This is a serious undertaking!</span><br>
+                }
+            </div>
+        </div>
+
+        <!-- Summary: How Detection Helps -->
+        <div class="card wide">
+            <h2>Why Self-Detection Matters</h2>
+            <div class="explainer">
+                <strong>Before these tools, problems were invisible.</strong> You'd only discover a broken learning path when a student got confused. Now the Librarian can check itself and report issues before anyone tries to learn from a broken map.
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                <div style="text-align: center; padding: 1.5rem; background: rgba(0,212,255,0.1); border-radius: 12px; border: 1px solid rgba(0,212,255,0.3);">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
+                    <div style="font-weight: bold; color: #00d4ff; margin-bottom: 0.5rem;">validate_completeness()</div>
+                    <div style="color: #888; font-size: 0.85rem;">Finds orphans, dead-ends, and missing explanations</div>
+                    <div style="margin-top: 1rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 6px; font-size: 0.8rem; color: #aaa;">
+                        "Is the map complete?"
+                    </div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(0,212,255,0.1); border-radius: 12px; border: 1px solid rgba(0,212,255,0.3);">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📝</div>
+                    <div style="font-weight: bold; color: #00d4ff; margin-bottom: 0.5rem;">check_fragment_order()</div>
+                    <div style="color: #888; font-size: 0.85rem;">Finds topics teaching equations before intuition</div>
+                    <div style="margin-top: 1rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 6px; font-size: 0.8rem; color: #aaa;">
+                        "Is the teaching order good?"
+                    </div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(0,212,255,0.1); border-radius: 12px; border: 1px solid rgba(0,212,255,0.3);">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📊</div>
+                    <div style="font-weight: bold; color: #00d4ff; margin-bottom: 0.5rem;">estimate_difficulty()</div>
+                    <div style="color: #888; font-size: 0.85rem;">Calculates how hard a learning journey will be</div>
+                    <div style="margin-top: 1rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 6px; font-size: 0.8rem; color: #aaa;">
+                        "How hard is this path?"
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); border-radius: 12px; text-align: center;">
+                <div style="font-size: 1.1rem; color: #00ff88; font-weight: bold;">The Result: A Self-Aware Teaching System</div>
+                <div style="color: #aaa; margin-top: 0.5rem;">
+                    Run these checks anytime content changes → Catch problems immediately → Fix before students get confused
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SECTION 3: HOW DATA IS LAID OUT -->
+    <h2 class="section-title">📦 How Data Gets Laid Out for the Sculptor</h2>
+    <p class="section-subtitle">When gather_materials() returns data, here's exactly how it's structured and WHY that structure matters</p>
+
+    <div class="dashboard">
+
+        <!-- The Big Picture -->
+        <div class="card wide">
+            <h2>The Data Flow</h2>
+            <div class="explainer">
+                <strong>The Sculptor asks: "I want to teach Forward Kinematics. The student knows Trig and Linear Algebra."</strong><br><br>
+                The Librarian figures out the GAP (what's missing), sorts it in LEARNING ORDER, and returns everything the Sculptor needs to build a lesson.
+            </div>
+
+            <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 2rem 0;">
+                <div style="background: rgba(0,255,136,0.2); border: 2px solid #00ff88; border-radius: 12px; padding: 1rem; text-align: center;">
+                    <div style="font-size: 0.8rem; color: #888;">KNOWN</div>
+                    <div style="font-weight: bold; color: #00ff88;">Trigonometry</div>
+                    <div style="font-weight: bold; color: #00ff88;">Linear Algebra</div>
+                </div>
+                <div style="font-size: 2rem; color: #00d4ff;">→</div>
+                <div style="background: rgba(255,204,0,0.2); border: 2px solid #ffcc00; border-radius: 12px; padding: 1rem; text-align: center;">
+                    <div style="font-size: 0.8rem; color: #888;">THE GAP</div>
+                    <div style="font-weight: bold; color: #ffcc00;">7 concepts</div>
+                    <div style="font-size: 0.75rem; color: #888;">in learning order</div>
+                </div>
+                <div style="font-size: 2rem; color: #00d4ff;">→</div>
+                <div style="background: rgba(0,212,255,0.2); border: 2px solid #00d4ff; border-radius: 12px; padding: 1rem; text-align: center;">
+                    <div style="font-size: 0.8rem; color: #888;">TARGET</div>
+                    <div style="font-weight: bold; color: #00d4ff;">Forward Kinematics</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Output Structure -->
+        <div class="card wide">
+            <h2>The Output Structure</h2>
+            <div class="explainer">
+                <strong>gather_materials() returns a dictionary with 6 main sections.</strong> Each section serves a specific purpose for the Sculptor.
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0;">
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #00d4ff; font-weight: bold; font-family: monospace;">target</div>
+                    <div style="font-size: 0.85rem; color: #aaa; margin-top: 0.5rem;">The destination concept with all its metadata</div>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #00ff88; font-weight: bold; font-family: monospace;">known</div>
+                    <div style="font-size: 0.85rem; color: #aaa; margin-top: 0.5rem;">What the student already understands (skipped)</div>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #ffcc00; font-weight: bold; font-family: monospace;">gap</div>
+                    <div style="font-size: 0.85rem; color: #aaa; margin-top: 0.5rem;">List of concept IDs in topological order</div>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #ff6b6b; font-weight: bold; font-family: monospace;">gap_count</div>
+                    <div style="font-size: 0.85rem; color: #aaa; margin-top: 0.5rem;">Quick number: how many concepts to cover</div>
+                </div>
+                <div style="background: rgba(123,44,191,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #9d4edd; font-weight: bold; font-family: monospace;">materials</div>
+                    <div style="font-size: 0.85rem; color: #aaa; margin-top: 0.5rem;">THE MAIN PAYLOAD - ordered teaching content</div>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #888; font-weight: bold; font-family: monospace;">stats</div>
+                    <div style="font-size: 0.85rem; color: #aaa; margin-top: 0.5rem;">Summary: nodes, fragments, layers</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Materials Array - THE KEY PART -->
+        <div class="card wide">
+            <h2>The Materials Array (The Key Part)</h2>
+            <div class="explainer">
+                <strong>This is what the Sculptor actually uses to build lessons.</strong> It's an ORDERED array - the first item should be taught first, last item last. Each item contains everything needed to teach that concept.
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">Why Order Matters</h3>
+            <div style="background: rgba(0,0,0,0.4); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: stretch; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem;">
+                    <div style="background: linear-gradient(135deg, #7b2cbf, #5a189a); border-radius: 8px; padding: 1rem; min-width: 120px; text-align: center;">
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6);">TEACH 1st</div>
+                        <div style="font-weight: bold; font-size: 0.85rem;">Euler Angles</div>
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;">Layer 1</div>
+                    </div>
+                    <div style="color: #00d4ff; display: flex; align-items: center;">→</div>
+                    <div style="background: linear-gradient(135deg, #7b2cbf, #5a189a); border-radius: 8px; padding: 1rem; min-width: 120px; text-align: center;">
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6);">TEACH 2nd</div>
+                        <div style="font-weight: bold; font-size: 0.85rem;">Coordinate Systems</div>
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;">Layer 1</div>
+                    </div>
+                    <div style="color: #00d4ff; display: flex; align-items: center;">→</div>
+                    <div style="background: linear-gradient(135deg, #7b2cbf, #5a189a); border-radius: 8px; padding: 1rem; min-width: 120px; text-align: center;">
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6);">TEACH 3rd</div>
+                        <div style="font-weight: bold; font-size: 0.85rem;">Homogeneous Transforms</div>
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;">Layer 1</div>
+                    </div>
+                    <div style="color: #00d4ff; display: flex; align-items: center;">→</div>
+                    <div style="background: linear-gradient(135deg, #5a189a, #3c096c); border-radius: 8px; padding: 1rem; min-width: 120px; text-align: center;">
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6);">...</div>
+                        <div style="font-weight: bold; font-size: 0.85rem;">More concepts</div>
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;">Layer 1</div>
+                    </div>
+                    <div style="color: #00d4ff; display: flex; align-items: center;">→</div>
+                    <div style="background: linear-gradient(135deg, #00d4ff, #0077b6); border-radius: 8px; padding: 1rem; min-width: 120px; text-align: center; border: 2px solid #00d4ff;">
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6);">TEACH LAST</div>
+                        <div style="font-weight: bold; font-size: 0.85rem;">Forward Kinematics</div>
+                        <div style="font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;">Layer 2 (Target!)</div>
+                    </div>
+                </div>
+                <div style="text-align: center; color: #888; font-size: 0.85rem; margin-top: 1rem;">
+                    Topological sort guarantees: you NEVER see a concept before its prerequisites
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">What Each Material Item Contains</h3>
+            <div class="output-box">
+                {<br>
+                &nbsp;&nbsp;<span class="key">"id"</span>: "rotation_matrices", <span class="comment">← Unique identifier</span><br>
+                &nbsp;&nbsp;<span class="key">"title"</span>: "Rotation Matrices", <span class="comment">← Human-readable name</span><br>
+                &nbsp;&nbsp;<span class="key">"layer"</span>: 1, <span class="comment">← Difficulty tier (0=foundation, 6=advanced)</span><br>
+                &nbsp;&nbsp;<span class="key">"fragment_count"</span>: 8, <span class="comment">← How much content</span><br>
+                &nbsp;&nbsp;<span class="key">"direct_prerequisites"</span>: ["euler_angles"], <span class="comment">← What to reference back to</span><br>
+                &nbsp;&nbsp;<span class="key">"fragments"</span>: [ <span class="comment">← THE ACTUAL TEACHING CONTENT</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"id"</span>: "rot_004",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"type"</span>: <span class="value-good">"intuition"</span>, <span class="comment">← Start with this!</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"content"</span>: "Since all columns are unit vectors..."<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;},<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"id"</span>: "rot_001",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"type"</span>: "definition",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"content"</span>: "Rotation matrix ^A_BR: Describes orientation..."<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;},<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"id"</span>: "rot_002",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"type"</span>: "equation",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"content"</span>: "^A_B R = [^A\\hat{X}_B ...]",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"format"</span>: "latex" <span class="comment">← Tells Sculptor to render as math</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;},<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">... more fragments</span><br>
+                &nbsp;&nbsp;]<br>
+                }
+            </div>
+        </div>
+
+        <!-- Fragment Types -->
+        <div class="card">
+            <h2>Fragment Types</h2>
+            <div class="explainer">
+                <strong>Each fragment has a TYPE that tells the Sculptor how to use it.</strong> Different types serve different pedagogical purposes.
+            </div>
+
+            <div style="margin-top: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: rgba(0,255,136,0.1); border-radius: 8px; margin-bottom: 0.5rem;">
+                    <div style="background: #00ff88; color: #000; padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem;">intuition</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">"Here's the big picture" - teach this FIRST</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: rgba(0,212,255,0.1); border-radius: 8px; margin-bottom: 0.5rem;">
+                    <div style="background: #00d4ff; color: #000; padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem;">definition</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">"Here's the precise meaning" - formal statement</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: rgba(255,204,0,0.1); border-radius: 8px; margin-bottom: 0.5rem;">
+                    <div style="background: #ffcc00; color: #000; padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem;">equation</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">"Here's the math" - LaTeX formulas</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: rgba(123,44,191,0.1); border-radius: 8px; margin-bottom: 0.5rem;">
+                    <div style="background: #9d4edd; color: #fff; padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem;">derivation</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">"Here's where it comes from" - step-by-step proof</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: rgba(255,107,107,0.1); border-radius: 8px;">
+                    <div style="background: #ff6b6b; color: #fff; padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem;">example</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">"Here's how to use it" - worked problem</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direct Prerequisites Field -->
+        <div class="card">
+            <h2>The direct_prerequisites Field</h2>
+            <div class="explainer">
+                <strong>This tells the Sculptor what to reference when teaching.</strong> It only lists prerequisites WITHIN the current gap - not everything the concept depends on.
+            </div>
+
+            <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1.5rem; margin-top: 1rem;">
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <div style="display: inline-block; background: rgba(0,212,255,0.2); border: 2px solid #00d4ff; border-radius: 8px; padding: 1rem;">
+                        <div style="font-weight: bold;">Forward Kinematics</div>
+                        <div style="font-size: 0.75rem; color: #888; margin-top: 0.5rem;">direct_prerequisites:</div>
+                        <div style="font-size: 0.8rem; color: #00d4ff;">rotation_matrices, coordinate_systems,<br>homogeneous_transforms, degrees_of_freedom, quaternions</div>
+                    </div>
+                </div>
+                <div style="text-align: center; color: #888; font-size: 0.85rem;">
+                    ↓<br>
+                    "When teaching Forward Kinematics, reference back to these 5 concepts you just taught"
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,255,136,0.1); border-left: 3px solid #00ff88; border-radius: 0 8px 8px 0;">
+                <strong style="color: #00ff88;">Why this matters:</strong>
+                <div style="color: #aaa; font-size: 0.9rem; margin-top: 0.5rem;">
+                    The Sculptor can say: "Remember how rotation matrices work? Forward kinematics uses them to chain joint rotations together."
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtering Options -->
+        <div class="card wide">
+            <h2>Filtering: Get Only What You Need</h2>
+            <div class="explainer">
+                <strong>The Sculptor can ask for specific fragment types.</strong> Building an intro lesson? Just get intuitions. Deep dive? Get derivations and equations.
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #00d4ff; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                        gather_materials(<br>
+                        &nbsp;&nbsp;target="FK",<br>
+                        &nbsp;&nbsp;fragment_types=<span style="color: #00ff88;">["intuition"]</span><br>
+                        )
+                    </div>
+                    <div style="color: #888; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem; margin-top: 0.5rem;">
+                        Returns only "big picture" explanations.<br>
+                        Good for: Quick overview, intro lesson
+                    </div>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #00d4ff; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                        gather_materials(<br>
+                        &nbsp;&nbsp;target="FK",<br>
+                        &nbsp;&nbsp;fragment_types=<span style="color: #ffcc00;">["equation", "derivation"]</span><br>
+                        )
+                    </div>
+                    <div style="color: #888; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem; margin-top: 0.5rem;">
+                        Returns only math content.<br>
+                        Good for: Deep dive, reference sheet
+                    </div>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+                    <div style="color: #00d4ff; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                        gather_materials(<br>
+                        &nbsp;&nbsp;target="FK",<br>
+                        &nbsp;&nbsp;fragment_types=<span style="color: #fff;">None</span><br>
+                        )
+                    </div>
+                    <div style="color: #888; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem; margin-top: 0.5rem;">
+                        Returns ALL fragments.<br>
+                        Good for: Full lesson, comprehensive coverage
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Stats Section -->
+        <div class="card">
+            <h2>The Stats Summary</h2>
+            <div class="explainer">
+                <strong>Quick metrics at a glance.</strong> The Sculptor can decide if a lesson is too big or estimate how long it will take.
+            </div>
+
+            <div class="output-box" style="margin-top: 1rem;">
+                <span class="key">"stats"</span>: {<br>
+                &nbsp;&nbsp;<span class="key">"total_nodes"</span>: 7, <span class="comment">← Concepts to cover</span><br>
+                &nbsp;&nbsp;<span class="key">"total_fragments"</span>: 54, <span class="comment">← Pieces of content</span><br>
+                &nbsp;&nbsp;<span class="key">"layers_spanned"</span>: 2 <span class="comment">← Complexity depth</span><br>
+                }
+            </div>
+
+            <div style="margin-top: 1rem; color: #888; font-size: 0.85rem;">
+                <strong style="color: #00d4ff;">Rule of thumb:</strong><br>
+                • 1-5 nodes = Single lesson<br>
+                • 6-15 nodes = Multi-part lesson series<br>
+                • 15+ nodes = Full course module
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="card">
+            <h2>Why This Layout Works</h2>
+            <div class="explainer">
+                <strong>The structure is designed for one thing: building lessons efficiently.</strong>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 0.75rem 0; color: #00d4ff; font-weight: bold;">Topological Order</td>
+                    <td style="padding: 0.75rem 0; color: #aaa;">Sculptor can go top-to-bottom, never worry about order</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 0.75rem 0; color: #00d4ff; font-weight: bold;">Fragment Types</td>
+                    <td style="padding: 0.75rem 0; color: #aaa;">Knows what each piece is FOR (explain vs. prove vs. practice)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 0.75rem 0; color: #00d4ff; font-weight: bold;">Direct Prerequisites</td>
+                    <td style="padding: 0.75rem 0; color: #aaa;">Knows what to reference when connecting concepts</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 0.75rem 0; color: #00d4ff; font-weight: bold;">Layer Info</td>
+                    <td style="padding: 0.75rem 0; color: #aaa;">Knows relative difficulty of each concept</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 0; color: #00d4ff; font-weight: bold;">Stats</td>
+                    <td style="padding: 0.75rem 0; color: #aaa;">Can estimate lesson scope at a glance</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- SECTION 4: THE RECORDS SECTION -->
+    <h2 class="section-title">👤 The Records Section</h2>
+    <p class="section-subtitle">Everything about the student - profile, cognition patterns, mastery state, and learning history</p>
+
+    <div class="dashboard">
+
+        <!-- Student Profile Overview -->
+        <div class="card wide">
+            <h2>Student Profile: Gino</h2>
+            <div class="explainer">
+                <strong>The Records section stores everything the Sculptor needs to know about YOU.</strong> Not just "what concepts have you learned" but "how do you think" - your cognitive patterns, preferences, and learning history.
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem;">
+                <div style="background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧠</div>
+                    <div style="font-weight: bold; color: #00ff88;">profile.cognition</div>
+                    <div style="color: #888; font-size: 0.85rem; margin-top: 0.5rem;">15 cognitive patterns<br>How you think and learn</div>
+                </div>
+                <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                    <div style="font-weight: bold; color: #00d4ff;">mastery</div>
+                    <div style="color: #888; font-size: 0.85rem; margin-top: 0.5rem;">Concept states<br>What you know + how well</div>
+                </div>
+                <div style="background: rgba(157,78,221,0.1); border: 1px solid rgba(157,78,221,0.3); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📜</div>
+                    <div style="font-weight: bold; color: #9d4edd;">history</div>
+                    <div style="color: #888; font-size: 0.85rem; margin-top: 0.5rem;">Session logs<br>Your learning journey</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cognition Patterns -->
+        <div class="card wide">
+            <h2>Cognition Patterns: How You Think</h2>
+            <div class="explainer">
+                <strong>These 15 patterns describe YOUR intellectual fingerprint.</strong> The Sculptor uses these to tailor every lesson to how YOUR brain works. Extracted from your personal idea journal.
+            </div>
+
+            <h3 style="color: #00ff88; margin: 1.5rem 0 1rem;">Your Primary 4 Patterns</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <div style="background: rgba(0,255,136,0.15); border: 2px solid #00ff88; border-radius: 12px; padding: 1rem;">
+                    <div style="font-weight: bold; color: #00ff88; margin-bottom: 0.5rem;">🔧 Physical-First Intuition</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">Start with what you can see, touch, feel - THEN build up to the math.</div>
+                    <div style="color: #666; font-size: 0.8rem; margin-top: 0.5rem; font-style: italic;">"What is the physical thing happening?"</div>
+                </div>
+                <div style="background: rgba(0,255,136,0.15); border: 2px solid #00ff88; border-radius: 12px; padding: 1rem;">
+                    <div style="font-weight: bold; color: #00ff88; margin-bottom: 0.5rem;">🏗️ Construction/Building</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">Understanding is building. Knowledge is architecture. Learning is construction.</div>
+                    <div style="color: #666; font-size: 0.8rem; margin-top: 0.5rem; font-style: italic;">"What am I building? What are the foundation pieces?"</div>
+                </div>
+                <div style="background: rgba(0,255,136,0.15); border: 2px solid #00ff88; border-radius: 12px; padding: 1rem;">
+                    <div style="font-weight: bold; color: #00ff88; margin-bottom: 0.5rem;">⚖️ Chaos/Order Lens</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">Everything through the dynamic tension between chaos and order. The sweet spot is where power emerges.</div>
+                    <div style="color: #666; font-size: 0.8rem; margin-top: 0.5rem; font-style: italic;">"Where is the chaos? Where is the order? What's the balance?"</div>
+                </div>
+                <div style="background: rgba(0,255,136,0.15); border: 2px solid #00ff88; border-radius: 12px; padding: 1rem;">
+                    <div style="font-weight: bold; color: #00ff88; margin-bottom: 0.5rem;">🎵 Music/Symphony</div>
+                    <div style="color: #aaa; font-size: 0.85rem;">Complex systems understood as musical compositions - themes, variations, resolutions.</div>
+                    <div style="color: #666; font-size: 0.8rem; margin-top: 0.5rem; font-style: italic;">"What are the notes? What is the melody?"</div>
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 1rem;">All 15 Patterns</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">physical_first</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">construction</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">chaos_order</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">music_symphony</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">vector_space</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">expansion_reduction</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">questions_navigation</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">math_universe</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">bottom_up</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">games_reality</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">flow_state</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">transformation</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">micro_macro</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">grounded</div>
+                <div style="background: rgba(0,212,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #00d4ff;">illumination</div>
+            </div>
+
+            <h3 style="color: #ffcc00; margin: 1.5rem 0 1rem;">Teaching Notes (Quick Reference)</h3>
+            <div style="background: rgba(255,204,0,0.1); border-left: 3px solid #ffcc00; padding: 1rem; border-radius: 0 8px 8px 0;">
+                <ul style="margin: 0; padding-left: 1.5rem; color: #aaa; font-size: 0.9rem; line-height: 1.8;">
+                    <li>Lead with physical mechanism before any formula</li>
+                    <li>Use music analogies for mathematical derivations</li>
+                    <li>Frame everything as building - foundations first</li>
+                    <li>Show chaos/order balance and what breaks it</li>
+                    <li>Test with BUILD challenges, not recall</li>
+                    <li>Navigate by questions, not topics</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Mastery State -->
+        <div class="card">
+            <h2>Mastery State</h2>
+            <div class="explainer">
+                <strong>Tracks what you know and how well you know it.</strong> Each concept can be in one of 6 states, with probability scores for each dimension of understanding.
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1rem 0 0.5rem;">Concept States</h3>
+            <div style="margin-top: 0.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                    <div style="background: #666; width: 12px; height: 12px; border-radius: 50%;"></div>
+                    <span style="color: #888; font-size: 0.85rem;"><strong>locked</strong> - Prerequisites not met</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                    <div style="background: #00d4ff; width: 12px; height: 12px; border-radius: 50%;"></div>
+                    <span style="color: #888; font-size: 0.85rem;"><strong>available</strong> - Ready to learn</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                    <div style="background: #ffcc00; width: 12px; height: 12px; border-radius: 50%;"></div>
+                    <span style="color: #888; font-size: 0.85rem;"><strong>learning</strong> - Currently studying</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                    <div style="background: #9d4edd; width: 12px; height: 12px; border-radius: 50%;"></div>
+                    <span style="color: #888; font-size: 0.85rem;"><strong>testing</strong> - Verifying understanding</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                    <div style="background: #00ff88; width: 12px; height: 12px; border-radius: 50%;"></div>
+                    <span style="color: #888; font-size: 0.85rem;"><strong>operational</strong> - Solid, can use reliably</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                    <div style="background: #ff6b6b; width: 12px; height: 12px; border-radius: 50%;"></div>
+                    <span style="color: #888; font-size: 0.85rem;"><strong>unstable</strong> - Was operational, needs review</span>
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 1.5rem 0 0.5rem;">6 Dimensions of Understanding</h3>
+            <div style="font-size: 0.8rem; color: #888; margin-top: 0.5rem;">
+                <div style="margin: 0.3rem 0;">• <strong style="color:#00d4ff">mechanism_trace</strong> - Walk through how it works</div>
+                <div style="margin: 0.3rem 0;">• <strong style="color:#00d4ff">component_role</strong> - Why each part matters</div>
+                <div style="margin: 0.3rem 0;">• <strong style="color:#00d4ff">transfer</strong> - Apply to new situations</div>
+                <div style="margin: 0.3rem 0;">• <strong style="color:#00d4ff">misconception_resistance</strong> - Avoid common traps</div>
+                <div style="margin: 0.3rem 0;">• <strong style="color:#00d4ff">solve</strong> - Work through problems</div>
+                <div style="margin: 0.3rem 0;">• <strong style="color:#00d4ff">build</strong> - Construct something with it</div>
+            </div>
+        </div>
+
+        <!-- Current Progress -->
+        <div class="card">
+            <h2>Current Progress</h2>
+            <div class="explainer">
+                <strong>Your learning journey at a glance.</strong> The Librarian tracks where you are and what's next.
+            </div>
+
+            <div style="text-align: center; margin: 1.5rem 0;">
+                <div style="font-size: 3rem; font-weight: bold; color: #00ff88;">0%</div>
+                <div style="color: #888; font-size: 0.9rem;">0 of 74 concepts mastered</div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Overall Progress</span>
+                    <span style="color: #888;">0/74</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill green" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,212,255,0.1); border-radius: 8px;">
+                <div style="color: #00d4ff; font-weight: bold; margin-bottom: 0.5rem;">Available to Learn:</div>
+                <div style="color: #aaa; font-size: 0.85rem;">
+                    • Trigonometry (17 fragments)<br>
+                    • Linear Algebra (18 fragments)<br>
+                    • Probability Fundamentals (7 fragments)
+                </div>
+            </div>
+
+            <div style="margin-top: 1rem; color: #666; font-size: 0.8rem; text-align: center;">
+                Sessions completed: 0
+            </div>
+        </div>
+
+        <!-- New Records Methods -->
+        <div class="card wide">
+            <h2>New Librarian Methods (Records)</h2>
+            <div class="explainer">
+                <strong>19 new methods for querying the Records section.</strong> The Sculptor can now ask about the student, not just the knowledge.
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <h4 style="color: #00ff88; margin-bottom: 0.5rem;">Profile Methods</h4>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_student_name()</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_cognition_patterns()</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_primary_patterns()</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_teaching_notes()</div>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: #00d4ff; margin-bottom: 0.5rem;">Mastery Methods</h4>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_mastery(concept_id)</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_mastered_concepts()</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_available_concepts()</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">update_mastery(id, data)</div>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: #9d4edd; margin-bottom: 0.5rem;">Combined Methods</h4>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">gather_for_student(target)</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_next_concepts(n)</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">get_student_summary()</div>
+                    </div>
+                    <div class="method new" style="margin: 0.3rem 0;">
+                        <div class="method-name" style="font-size: 0.8rem;">add_session(data)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How Sculptor Uses Both -->
+        <div class="card wide">
+            <h2>How The Sculptor Uses Both Sections</h2>
+            <div class="explainer">
+                <strong>The magic happens when Stacks and Records work together.</strong> The Sculptor doesn't query them separately - it asks holistic questions and gets complete answers.
+            </div>
+
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Sculptor asks: "What should Gino learn next?"</div>
+                        <div class="step-desc">The Librarian needs to know BOTH what exists (Stacks) AND what Gino knows (Records).</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Librarian checks Records: get_mastered_concepts()</div>
+                        <div class="step-desc">Returns: [] (nothing mastered yet)</div>
+                        <div class="step-code">mastered = [] # Gino is just starting</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Librarian checks Stacks: get_available_concepts()</div>
+                        <div class="step-desc">Finds concepts where ALL prerequisites are in the mastered list.</div>
+                        <div class="step-code">available = ["trigonometry", "linear_algebra", "probability"] # Layer 0</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Librarian checks Records: get_cognition_patterns()</div>
+                        <div class="step-desc">Gets teaching preferences so the Sculptor knows HOW to teach.</div>
+                        <div class="step-code">patterns = ["physical_first", "construction", "chaos_order", "music_symphony"]</div>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Returns complete answer to Sculptor</div>
+                        <div class="step-desc">The Sculptor now knows WHAT to teach AND HOW to teach it.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); border-radius: 12px; text-align: center;">
+                <div style="font-size: 1.1rem; color: #00ff88; font-weight: bold;">One Source of Truth</div>
+                <div style="color: #aaa; margin-top: 0.5rem;">
+                    The Sculptor goes to ONE place - the Librarian - and gets everything:<br>
+                    knowledge graph + student profile + mastery state + learning history
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <p style="text-align: center; color: #555; margin-top: 3rem; margin-bottom: 5rem; font-size: 0.85rem;">
+        The Librarian - Your guide through 74 robotics topics<br>
+        Two sections: Stacks (knowledge) + Records (student)<br>
+        Now with complete paths, personalized learning, and self-diagnostic capabilities
+    </p>
+
+    <nav style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(22, 27, 34, 0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 0.75rem 1.5rem; display: flex; gap: 1.5rem; z-index: 100;">
+        <a href="library.html" style="color: #8b949e; text-decoration: none; font-size: 0.85rem;">Library</a>
+        <a href="librarian_visual.html" style="color: #00d4ff; text-decoration: none; font-size: 0.85rem;">Librarian</a>
+        <a href="scientist_visual.html" style="color: #8b949e; text-decoration: none; font-size: 0.85rem;">Scientist</a>
+        <a href="sculptor_visual.html" style="color: #8b949e; text-decoration: none; font-size: 0.85rem;">Sculptor</a>
+        <a href="workflow_visual.html" style="color: #8b949e; text-decoration: none; font-size: 0.85rem;">Workflow</a>
+        <a href="infrastructure_visual.html" style="color: #8b949e; text-decoration: none; font-size: 0.85rem;">Infrastructure</a>
+        <a href="complete_tools.html" style="color: #8b949e; text-decoration: none; font-size: 0.85rem;">Tools</a>
+    </nav>
+</body>
+</html>

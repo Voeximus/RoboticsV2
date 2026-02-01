@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Workflow - Hat Selection & File Communication</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Section styling */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            color: #f093fb;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(240, 147, 251, 0.3);
+        }
+
+        /* File ecosystem */
+        .file-ecosystem {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .file-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .file-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+        .file-icon {
+            font-size: 1.2rem;
+        }
+        .file-path {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #888;
+            background: rgba(0,0,0,0.3);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+        .file-desc {
+            font-size: 0.85rem;
+            color: #aaa;
+            line-height: 1.5;
+        }
+        .file-card.read { border-left: 3px solid #4ecdc4; }
+        .file-card.write { border-left: 3px solid #f5576c; }
+        .file-card.both { border-left: 3px solid #f093fb; }
+        .file-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            margin-left: auto;
+        }
+        .file-card.read .file-label { background: rgba(78, 205, 196, 0.2); color: #4ecdc4; }
+        .file-card.write .file-label { background: rgba(245, 87, 108, 0.2); color: #f5576c; }
+        .file-card.both .file-label { background: rgba(240, 147, 251, 0.2); color: #f093fb; }
+
+        /* Central diagram */
+        .central-diagram {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .claude-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .claude-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 1.5rem 3rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+        .claude-box h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .claude-box p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        .arrows-down {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 1.5rem 0;
+        }
+        .arrow-branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .arrow-line {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(180deg, #667eea, transparent);
+        }
+
+        /* Hats row */
+        .hats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .hat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .hat-card:hover {
+            transform: translateY(-5px);
+        }
+        .hat-card.sculptor {
+            border-color: rgba(245, 87, 108, 0.5);
+        }
+        .hat-card.scientist {
+            border-color: rgba(78, 205, 196, 0.5);
+        }
+        .hat-card.support {
+            border-color: rgba(240, 147, 251, 0.5);
+        }
+        .hat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .hat-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .hat-card.sculptor h3 { color: #f5576c; }
+        .hat-card.scientist h3 { color: #4ecdc4; }
+        .hat-card.support h3 { color: #f093fb; }
+        .hat-desc {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+        .hat-triggers {
+            text-align: left;
+            font-size: 0.75rem;
+        }
+        .hat-triggers strong {
+            color: #aaa;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .trigger-item {
+            padding: 0.3rem 0;
+            color: #888;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .trigger-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Scenario section */
+        .scenarios {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .scenario {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .scenario-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .scenario.new-learning .scenario-header { background: rgba(245, 87, 108, 0.15); }
+        .scenario.completion .scenario-header { background: rgba(78, 205, 196, 0.15); }
+        .scenario.help .scenario-header { background: rgba(240, 147, 251, 0.15); }
+        .scenario.review .scenario-header { background: rgba(255, 193, 7, 0.15); }
+        .scenario.gap .scenario-header { background: rgba(255, 107, 107, 0.15); }
+
+        .scenario-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .scenario.new-learning .scenario-number { background: #f5576c; }
+        .scenario.completion .scenario-number { background: #4ecdc4; }
+        .scenario.help .scenario-number { background: #f093fb; }
+        .scenario.review .scenario-number { background: #ffc107; color: #1a1a2e; }
+        .scenario.gap .scenario-number { background: #ff6b6b; }
+
+        .scenario-title {
+            font-size: 1.1rem;
+        }
+        .scenario-body {
+            padding: 1.5rem;
+        }
+
+        /* Flow steps */
+        .flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .flow-step {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 1rem;
+            position: relative;
+        }
+        .flow-step:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 40px;
+            bottom: -10px;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+        }
+        .step-actor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 0.5rem;
+        }
+        .actor-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+        .actor-icon.user { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .actor-icon.claude { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .actor-icon.file { background: rgba(255,255,255,0.1); }
+        .actor-icon.hub { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+        .actor-name {
+            font-size: 0.65rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .step-content {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .step-action {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+        }
+        .step-detail {
+            font-size: 0.75rem;
+            color: #888;
+            font-family: monospace;
+            background: rgba(0,0,0,0.3);
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        .step-detail.reads { border-left: 2px solid #4ecdc4; }
+        .step-detail.writes { border-left: 2px solid #f5576c; }
+        .step-detail.creates { border-left: 2px solid #f093fb; }
+        .step-detail.infers { border-left: 2px solid #ffc107; }
+
+        /* Hat badge */
+        .hat-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 0.5rem;
+        }
+        .hat-badge.sculptor { background: rgba(245, 87, 108, 0.2); color: #f5576c; }
+        .hat-badge.scientist { background: rgba(78, 205, 196, 0.2); color: #4ecdc4; }
+        .hat-badge.support { background: rgba(240, 147, 251, 0.2); color: #f093fb; }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+        .legend-color.read { background: #4ecdc4; }
+        .legend-color.write { background: #f5576c; }
+        .legend-color.infer { background: #ffc107; }
+
+        /* State + Context box */
+        .state-context {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .state-context h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .context-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+        .context-box {
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .context-box h4 {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+        .context-item {
+            font-size: 0.85rem;
+            padding: 0.3rem 0;
+            color: #aaa;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(22, 27, 34, 0.95);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            z-index: 100;
+        }
+        .nav a {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: #f093fb;
+        }
+        .nav a.active {
+            color: #f093fb;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .hats-row {
+                grid-template-columns: 1fr;
+            }
+            .context-grid {
+                grid-template-columns: 1fr;
+            }
+            .file-ecosystem {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>System Workflow</h1>
+    <p class="subtitle">How Claude wears different hats based on State + Context</p>
+
+    <!-- Section 1: File Ecosystem -->
+    <div class="section">
+        <h2 class="section-title">The File Ecosystem</h2>
+        <p style="color: #888; margin-bottom: 1.5rem;">These files form the communication layer. Claude reads state, acts, then writes results.</p>
+
+        <div class="file-ecosystem">
+            <div class="file-card both">
+                <h3>
+                    <span class="file-icon">📊</span>
+                    student.json
+                    <span class="file-label">Single Source of Truth</span>
+                </h3>
+                <span class="file-path">librarian/records/student.json</span>
+                <p class="file-desc">
+                    <strong>ALL student data:</strong> mastery states, dimension scores, active gaps, due reviews, cognition patterns, gate responses, session history.
+                    <strong>Data flow:</strong> Hub → sync.js → save_server.py → Librarian → student.json
+                </p>
+            </div>
+
+            <div class="file-card read">
+                <h3>
+                    <span class="file-icon">📚</span>
+                    library.json
+                    <span class="file-label">Claude Reads</span>
+                </h3>
+                <span class="file-path">librarian/core/library.json</span>
+                <p class="file-desc">
+                    Knowledge graph: 74 concepts, prerequisites, 468 fragments.
+                    <strong>Claude reads this to know what can be taught.</strong>
+                </p>
+            </div>
+
+            <div class="file-card write">
+                <h3>
+                    <span class="file-icon">📝</span>
+                    {lesson}.html
+                    <span class="file-label">Claude Creates</span>
+                </h3>
+                <span class="file-path">lessons/{concept_id}.html</span>
+                <p class="file-desc">
+                    Beautiful lesson artifacts with phases, visualizations, gates.
+                    <strong>Sculptor creates these.</strong>
+                </p>
+            </div>
+
+            <div class="file-card both">
+                <h3>
+                    <span class="file-icon">🔄</span>
+                    manifest.json
+                    <span class="file-label">Read + Write</span>
+                </h3>
+                <span class="file-path">lessons/data/manifest.json</span>
+                <p class="file-desc">
+                    Index of available lessons, metadata.
+                    <strong>Updated when lessons are created.</strong>
+                </p>
+            </div>
+
+            <div class="file-card read">
+                <h3>
+                    <span class="file-icon">📜</span>
+                    COMMISSION.md
+                    <span class="file-label">Claude Reads</span>
+                </h3>
+                <span class="file-path">COMMISSION.md</span>
+                <p class="file-desc">
+                    Static rules for lesson structure, gates, visualizations.
+                    <strong>Sculptor follows these constraints.</strong>
+                </p>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color read"></div>
+                Claude reads (input)
+            </div>
+            <div class="legend-item">
+                <div class="legend-color write"></div>
+                Claude writes (output)
+            </div>
+            <div class="legend-item">
+                <div class="legend-color infer"></div>
+                Claude infers (decision)
+            </div>
+        </div>
+
+        <!-- Key Principle -->
+        <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(68, 160, 141, 0.1)); border: 1px solid rgba(78, 205, 196, 0.3); border-radius: 12px;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+                <span style="font-size: 1.5rem;">🔑</span>
+                <span style="font-size: 1.1rem; color: #4ecdc4; font-weight: bold;">Key Principle: Gate Data Flow</span>
+            </div>
+            <div style="color: #aaa; line-height: 1.6;">
+                <strong style="color: #e0e0e0;">Student NEVER types gate responses to Claude.</strong><br>
+                The Hub (browser) captures gate answers → sync.js → save_server.py → Librarian → student.json.<br>
+                At lesson completion, student clicks <strong style="color: #4ecdc4;">Complete</strong> → <strong style="color: #f093fb;">Protocol Message</strong> copied to clipboard → pastes to Claude.
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Central Diagram -->
+    <div class="section">
+        <h2 class="section-title">Hat Selection</h2>
+
+        <div class="central-diagram">
+            <div class="claude-center">
+                <div class="claude-box">
+                    <h2>CLAUDE</h2>
+                    <p>Reads State + Hears Context → Wears Hat</p>
+                </div>
+            </div>
+
+            <div class="state-context">
+                <h3>At Session Start, Claude Reads:</h3>
+                <div class="context-grid">
+                    <div class="context-box">
+                        <h4>From student.json</h4>
+                        <div class="context-item">• Mastery states per concept</div>
+                        <div class="context-item">• Active gaps</div>
+                        <div class="context-item">• Due reviews</div>
+                        <div class="context-item">• Dimension scores</div>
+                    </div>
+                    <div class="context-box">
+                        <h4>From student.json (via Librarian)</h4>
+                        <div class="context-item">• Lessons in progress</div>
+                        <div class="context-item">• Gate responses (from Hub)</div>
+                        <div class="context-item">• Session history</div>
+                    </div>
+                    <div class="context-box">
+                        <h4>From User Message</h4>
+                        <div class="context-item">• "What's next?"</div>
+                        <div class="context-item">• SCIENTIST PROTOCOL (from clipboard)</div>
+                        <div class="context-item">• "I don't understand..."</div>
+                        <div class="context-item">• "Show my progress"</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hats-row">
+                <div class="hat-card sculptor">
+                    <div class="hat-icon">🎨</div>
+                    <h3>Sculptor</h3>
+                    <p class="hat-desc">Creates content: lessons, reviews, remediation</p>
+                    <div class="hat-triggers">
+                        <strong>Triggered when CREATION needed:</strong>
+                        <div class="trigger-item">New lesson requested</div>
+                        <div class="trigger-item">Review is due (creates probe)</div>
+                        <div class="trigger-item">Gap needs remediation lesson</div>
+                        <div class="trigger-item">"I want to learn X"</div>
+                    </div>
+                </div>
+
+                <div class="hat-card scientist">
+                    <div class="hat-icon">🔬</div>
+                    <h3>Scientist</h3>
+                    <p class="hat-desc">Analyzes after student completes anything</p>
+                    <div class="hat-triggers">
+                        <strong>Triggered by PROTOCOL MESSAGE:</strong>
+                        <div class="trigger-item">"SCIENTIST PROTOCOL — LESSON COMPLETE"</div>
+                        <div class="trigger-item">Includes session ID, file paths, checklist</div>
+                        <div class="trigger-item">Must confirm: dimensions, gaps, persist</div>
+                        <div class="trigger-item">Anti-drift: explicit CONFIRM block</div>
+                    </div>
+                </div>
+
+                <div class="hat-card support">
+                    <div class="hat-icon">💡</div>
+                    <h3>Support</h3>
+                    <p class="hat-desc">Helps when stuck, answers questions</p>
+                    <div class="hat-triggers">
+                        <strong>Triggered by:</strong>
+                        <div class="trigger-item">"I don't understand X"</div>
+                        <div class="trigger-item">"Why does Y work?"</div>
+                        <div class="trigger-item">"I'm stuck on the gate"</div>
+                        <div class="trigger-item">Lesson in progress + question</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Scenarios -->
+    <div class="section">
+        <h2 class="section-title">Workflow Scenarios</h2>
+
+        <div class="scenarios">
+            <!-- Scenario 1: New Learning -->
+            <div class="scenario new-learning">
+                <div class="scenario-header">
+                    <div class="scenario-number">1</div>
+                    <div class="scenario-title">Student Wants to Learn Something New</div>
+                </div>
+                <div class="scenario-body">
+                    <div class="flow">
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon user">👤</div>
+                                <span class="actor-name">User</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">"What's next? I'm ready to learn."</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon file">📁</div>
+                                <span class="actor-name">Files</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Claude reads state files</div>
+                                <div class="step-detail reads">
+                                    student.json → no reviews due, no active gaps, no lessons in progress<br>
+                                    library.json → available concepts: [rotation_matrices, ...]
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🤖</div>
+                                <span class="actor-name">Claude</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Infers: learning request + nothing blocking <span class="hat-badge sculptor">Sculptor</span></div>
+                                <div class="step-detail infers">
+                                    State: clear<br>
+                                    Context: "ready to learn"<br>
+                                    Decision: wear Sculptor hat, create new lesson
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🎨</div>
+                                <span class="actor-name">Sculptor</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Creates lesson artifact</div>
+                                <div class="step-detail creates">
+                                    Reads: COMMISSION.md (rules), library.json (fragments)<br>
+                                    Creates: lessons/rotation_matrices.html<br>
+                                    Updates: manifest.json, student.json (via Librarian)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon hub">🌐</div>
+                                <span class="actor-name">Hub</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Student opens lesson in browser</div>
+                                <div class="step-detail">
+                                    Beautiful HTML with phases, visualizations, gates<br>
+                                    Student works through at own pace
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario 2: Lesson Completion -->
+            <div class="scenario completion">
+                <div class="scenario-header">
+                    <div class="scenario-number">2</div>
+                    <div class="scenario-title">Student Completes a Lesson</div>
+                </div>
+                <div class="scenario-body">
+                    <div class="flow">
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon hub">🌐</div>
+                                <span class="actor-name">Hub</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Student answers gates IN the lesson UI</div>
+                                <div class="step-detail writes">
+                                    Gate responses saved via sync.js → save_server.py → Librarian → student.json<br>
+                                    Student never types responses to Claude
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon hub">🌐</div>
+                                <span class="actor-name">Hub</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Student clicks Complete → Protocol Message copied to clipboard</div>
+                                <div class="step-detail">
+                                    gates.js generates structured protocol message with session ID, paths, checklist<br>
+                                    Button turns green "Copied!" - sync.js triggers final sync
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon user">👤</div>
+                                <span class="actor-name">User</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Pastes: "SCIENTIST PROTOCOL — LESSON COMPLETE..."</div>
+                                <div class="step-detail">
+                                    Protocol tells Claude: what to read, what to execute, what to confirm<br>
+                                    Includes explicit CONFIRM checklist to prevent drift
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🤖</div>
+                                <span class="actor-name">Claude</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Receives protocol → reads files as instructed <span class="hat-badge scientist">Scientist</span></div>
+                                <div class="step-detail reads">
+                                    student.json → session with gate_responses<br>
+                                    lesson HTML → gate rubrics from metadata
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🔬</div>
+                                <span class="actor-name">Scientist</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Analyzes responses via Librarian, scores dimensions</div>
+                                <div class="step-detail creates">
+                                    Observer: reads gate responses via Librarian<br>
+                                    Scorer: mechanism_trace=0.85, component_role=0.70...<br>
+                                    Tracker: state → TESTING (not all dims ≥ 0.80)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon file">📁</div>
+                                <span class="actor-name">Files</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Scientist updates records via Librarian</div>
+                                <div class="step-detail writes">
+                                    student.json → mastery.rotation_matrices updated<br>
+                                    student.json → history.sessions.push(session)<br>
+                                    student.json → lesson marked complete
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario 3: Student Needs Help -->
+            <div class="scenario help">
+                <div class="scenario-header">
+                    <div class="scenario-number">3</div>
+                    <div class="scenario-title">Student Gets Stuck</div>
+                </div>
+                <div class="scenario-body">
+                    <div class="flow">
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon user">👤</div>
+                                <span class="actor-name">User</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">"I don't understand why the rotation matrix has to be orthogonal"</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon file">📁</div>
+                                <span class="actor-name">Files</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Claude reads context via Librarian</div>
+                                <div class="step-detail reads">
+                                    student.json → rotation_matrices lesson in progress<br>
+                                    student.json → cognition patterns (physical-first, music...)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🤖</div>
+                                <span class="actor-name">Claude</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Infers: question during active lesson <span class="hat-badge support">Support</span></div>
+                                <div class="step-detail infers">
+                                    State: lesson in progress<br>
+                                    Context: "I don't understand..."<br>
+                                    Decision: wear Support hat, explain using student's patterns
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">💡</div>
+                                <span class="actor-name">Support</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Explains using physical-first, building metaphors</div>
+                                <div class="step-detail">
+                                    "Think of orthogonal as 'length-preserving'...<br>
+                                    When you rotate a ruler, it doesn't stretch..."<br>
+                                    (tailored to student's cognition patterns)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario 4: Review Due -->
+            <div class="scenario review">
+                <div class="scenario-header">
+                    <div class="scenario-number">4</div>
+                    <div class="scenario-title">Review is Due</div>
+                </div>
+                <div class="scenario-body">
+                    <div class="flow">
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon user">👤</div>
+                                <span class="actor-name">User</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">"What's next?"</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon file">📁</div>
+                                <span class="actor-name">Files</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Claude reads state files</div>
+                                <div class="step-detail reads">
+                                    student.json → retention.trigonometry.next_review = "2026-01-28"<br>
+                                    Today = 2026-01-30 → OVERDUE
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🤖</div>
+                                <span class="actor-name">Claude</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Infers: review due = creation needed <span class="hat-badge sculptor">Sculptor</span></div>
+                                <div class="step-detail infers">
+                                    State: review overdue<br>
+                                    Context: "what's next"<br>
+                                    Decision: Sculptor hat - create review probe
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🎨</div>
+                                <span class="actor-name">Sculptor</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Creates review probe (mini-lesson with targeted gates)</div>
+                                <div class="step-detail creates">
+                                    Creates: lessons/reviews/trig_review_001.html<br>
+                                    Targets weakest dimensions from last session<br>
+                                    "Before new material, let's check on trigonometry..."
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon hub">🌐</div>
+                                <span class="actor-name">Hub</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Student takes review, gate responses saved via Librarian</div>
+                                <div class="step-detail writes">
+                                    student.json → review responses saved via sync.js → save_server.py → Librarian
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon user">👤</div>
+                                <span class="actor-name">User</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">"I finished the review."</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🔬</div>
+                                <span class="actor-name">Scientist</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Analyzes review results via Librarian <span class="hat-badge scientist">Scientist</span></div>
+                                <div class="step-detail">
+                                    Reads gate responses from student.json via Librarian<br>
+                                    Scores dimensions → Updates retention schedule<br>
+                                    Success/Partial/Fail → Adjusts interval + ease
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario 5: Gap Detected -->
+            <div class="scenario gap">
+                <div class="scenario-header">
+                    <div class="scenario-number">5</div>
+                    <div class="scenario-title">Gap Detected, Remediation Needed</div>
+                </div>
+                <div class="scenario-body">
+                    <div class="flow">
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon user">👤</div>
+                                <span class="actor-name">User</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">"What's next?"</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon file">📁</div>
+                                <span class="actor-name">Files</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Claude reads state files</div>
+                                <div class="step-detail reads">
+                                    student.json → gaps.active = [{<br>
+                                    &nbsp;&nbsp;concept: "rotation_matrices",<br>
+                                    &nbsp;&nbsp;root_gap: "trigonometry",<br>
+                                    &nbsp;&nbsp;gap_type: "MISSING_PREREQUISITE"<br>
+                                    }]
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🤖</div>
+                                <span class="actor-name">Claude</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Infers: active gap needs remediation <span class="hat-badge sculptor">Sculptor</span></div>
+                                <div class="step-detail infers">
+                                    State: active gap exists<br>
+                                    Context: "what's next"<br>
+                                    Decision: Sculptor hat, but create REMEDIATION lesson for root gap
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-actor">
+                                <div class="actor-icon claude">🎨</div>
+                                <span class="actor-name">Sculptor</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-action">Creates targeted remediation lesson</div>
+                                <div class="step-detail creates">
+                                    "Before we continue with rotation matrices,<br>
+                                    let's strengthen your trig foundation..."<br>
+                                    Creates: lessons/trig_remediation.html<br>
+                                    (focused on the specific weakness)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="library.html">Library</a>
+        <a href="librarian_visual.html">Librarian</a>
+        <a href="scientist_visual.html">Scientist</a>
+        <a href="sculptor_visual.html">Sculptor</a>
+        <a href="workflow_visual.html" class="active">Workflow</a>
+        <a href="infrastructure_visual.html">Infrastructure</a>
+        <a href="complete_tools.html">Tools</a>
+    </nav>
+</body>
+</html>

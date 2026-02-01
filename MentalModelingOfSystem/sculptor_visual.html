@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sculptor - Creation System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #f5576c, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Section styling */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            color: #f5576c;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(245, 87, 108, 0.3);
+        }
+
+        /* Role box */
+        .role-box {
+            background: linear-gradient(135deg, rgba(245, 87, 108, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+            border: 1px solid rgba(245, 87, 108, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .role-box h2 {
+            color: #f5576c;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .role-box h2::before {
+            content: '🎨';
+            font-size: 1.5rem;
+        }
+        .role-equation {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #f093fb;
+            margin: 1.5rem 0;
+            font-family: monospace;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+
+        /* Trigger cards */
+        .triggers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .trigger-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .trigger-card.new-lesson { border-top: 3px solid #4ecdc4; }
+        .trigger-card.review { border-top: 3px solid #ffc107; }
+        .trigger-card.remediation { border-top: 3px solid #ff6b6b; }
+        .trigger-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .trigger-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .trigger-card.new-lesson h3 { color: #4ecdc4; }
+        .trigger-card.review h3 { color: #ffc107; }
+        .trigger-card.remediation h3 { color: #ff6b6b; }
+        .trigger-desc {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Input section */
+        .inputs-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .input-group {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .input-group h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .input-group.stacks h3 { color: #4ecdc4; }
+        .input-group.records h3 { color: #f093fb; }
+        .input-group.commission h3 { color: #ffc107; }
+        .input-group.context h3 { color: #ff6b6b; }
+
+        .query-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0.75rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        .query-name {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #e0e0e0;
+        }
+        .query-returns {
+            font-size: 0.75rem;
+            color: #888;
+            text-align: right;
+            max-width: 50%;
+        }
+
+        /* Central flow diagram */
+        .flow-diagram {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .flow-horizontal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .flow-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            min-width: 120px;
+        }
+        .flow-box.input {
+            border-color: rgba(78, 205, 196, 0.5);
+        }
+        .flow-box.sculptor {
+            background: linear-gradient(135deg, rgba(245, 87, 108, 0.2), rgba(240, 147, 251, 0.2));
+            border-color: rgba(245, 87, 108, 0.5);
+            padding: 1.5rem 2rem;
+        }
+        .flow-box.output {
+            border-color: rgba(78, 205, 196, 0.5);
+        }
+        .flow-box h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .flow-box.input h4 { color: #4ecdc4; }
+        .flow-box.sculptor h4 { color: #f5576c; font-size: 1.1rem; }
+        .flow-box.output h4 { color: #4ecdc4; }
+        .flow-box p {
+            font-size: 0.75rem;
+            color: #888;
+        }
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: #f5576c;
+        }
+
+        /* Decision logic */
+        .decisions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .decision-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .decision-card h3 {
+            color: #f093fb;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .decision-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+        }
+        .decision-item:last-child {
+            border-bottom: none;
+        }
+        .decision-question {
+            color: #aaa;
+            margin-bottom: 0.25rem;
+        }
+        .decision-answer {
+            color: #e0e0e0;
+            padding-left: 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Output structure */
+        .output-structure {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        .phase-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .phase-box {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .phase-box.hook { background: rgba(78, 205, 196, 0.2); color: #4ecdc4; }
+        .phase-box.mechanism { background: rgba(102, 126, 234, 0.2); color: #667eea; }
+        .phase-box.formalize { background: rgba(240, 147, 251, 0.2); color: #f093fb; }
+        .phase-box.visualize { background: rgba(245, 87, 108, 0.2); color: #f5576c; }
+        .phase-box.gate { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
+        .phase-box.connect { background: rgba(63, 185, 80, 0.2); color: #3fb950; }
+        .phase-arrow {
+            color: #555;
+        }
+
+        /* Artifact cards */
+        .artifacts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .artifact-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .artifact-card h4 {
+            color: #f5576c;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .artifact-preview {
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: #888;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        .artifact-preview .tag { color: #f5576c; }
+        .artifact-preview .attr { color: #4ecdc4; }
+        .artifact-preview .value { color: #ffc107; }
+        .artifact-preview .comment { color: #555; }
+
+        /* Commission contract preview */
+        .commission-preview {
+            background: rgba(255, 193, 7, 0.05);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        .commission-preview h3 {
+            color: #ffc107;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .rule-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .rule-item {
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .rule-item h4 {
+            font-size: 0.8rem;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+        .rule-item p {
+            font-size: 0.75rem;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* Example creation */
+        .example-section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .example-section h3 {
+            color: #4ecdc4;
+            margin-bottom: 1.5rem;
+        }
+        .example-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .example-step {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+        .step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .step-content {
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .step-content h4 {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .step-content p {
+            font-size: 0.8rem;
+            color: #888;
+            line-height: 1.5;
+        }
+        .step-content code {
+            display: block;
+            background: rgba(0,0,0,0.3);
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: #4ecdc4;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(22, 27, 34, 0.95);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            z-index: 100;
+        }
+        .nav a {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: #f5576c;
+        }
+        .nav a.active {
+            color: #f5576c;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .inputs-container,
+            .decisions-grid,
+            .artifacts-grid,
+            .rule-grid {
+                grid-template-columns: 1fr;
+            }
+            .triggers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>The Sculptor</h1>
+    <p class="subtitle">Creation System - Designs AND Builds Beautiful Learning Artifacts</p>
+
+    <!-- What is the Sculptor -->
+    <div class="section">
+        <div class="role-box">
+            <h2>What is the Sculptor?</h2>
+            <p style="color: #ccc; line-height: 1.7; margin-bottom: 1rem;">
+                The Sculptor creates beautiful, pedagogically sound lesson artifacts. Unlike an architect who only designs,
+                the Sculptor (like Michelangelo) both designs AND creates the final work.
+            </p>
+            <p style="color: #888; line-height: 1.6; font-size: 0.9rem;">
+                The Sculptor is <strong style="color: #f5576c;">Claude wearing a creative hat</strong>.
+                It reads the Commission Contract (rules), consults the Librarian (content + student data),
+                and produces HTML lessons that teach through beauty, clarity, and precision.
+            </p>
+            <div class="role-equation">
+                SCULPTOR = Commission Rules + Librarian Data + Creative Intelligence → Beautiful Lesson
+            </div>
+        </div>
+
+        <!-- When is Sculptor triggered -->
+        <h3 style="color: #f093fb; margin-bottom: 1rem;">When is the Sculptor Triggered?</h3>
+        <div class="triggers-grid">
+            <div class="trigger-card new-lesson">
+                <div class="trigger-icon">📚</div>
+                <h3>New Lesson</h3>
+                <p class="trigger-desc">Student ready to learn new concept. No blocking gaps or reviews.</p>
+            </div>
+            <div class="trigger-card review">
+                <div class="trigger-icon">🔄</div>
+                <h3>Review Probe</h3>
+                <p class="trigger-desc">Retention review is due. Creates targeted mini-assessment.</p>
+            </div>
+            <div class="trigger-card remediation">
+                <div class="trigger-icon">🔧</div>
+                <h3>Remediation</h3>
+                <p class="trigger-desc">Gap detected. Creates focused lesson on root cause.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Central Flow -->
+    <div class="section">
+        <h2 class="section-title">Creation Flow</h2>
+        <div class="flow-diagram">
+            <div class="flow-horizontal">
+                <div class="flow-box input">
+                    <h4>📜 Commission</h4>
+                    <p>Rules & constraints</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box input">
+                    <h4>📚 Librarian</h4>
+                    <p>Content & student</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box sculptor">
+                    <h4>🎨 SCULPTOR</h4>
+                    <p>Decides + Creates</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box output">
+                    <h4>📄 Lesson HTML</h4>
+                    <p>Beautiful artifact</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box output">
+                    <h4>🌐 Hub</h4>
+                    <p>Student experiences</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inputs -->
+    <div class="section">
+        <h2 class="section-title">Inputs - What the Sculptor Reads</h2>
+        <div class="inputs-container">
+            <div class="input-group stacks">
+                <h3><span>📚</span> From Librarian (Stacks)</h3>
+                <div class="query-item">
+                    <span class="query-name">get_node(concept_id)</span>
+                    <span class="query-returns">Target concept + fragments</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">get_all_prerequisites(id)</span>
+                    <span class="query-returns">What's assumed known</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">gather_materials(target, known)</span>
+                    <span class="query-returns">Ordered path + all fragments</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">get_fragments_by_type(id, type)</span>
+                    <span class="query-returns">Intuitions, equations, etc.</span>
+                </div>
+            </div>
+
+            <div class="input-group records">
+                <h3><span>👤</span> From Librarian (Records)</h3>
+                <div class="query-item">
+                    <span class="query-name">get_cognition_patterns()</span>
+                    <span class="query-returns">physical_first, music_symphony...</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">get_teaching_notes()</span>
+                    <span class="query-returns">Specific guidance</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">get_mastery_state(id)</span>
+                    <span class="query-returns">Current state + dimensions</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">get_blocking_dimensions(id)</span>
+                    <span class="query-returns">Which dims < 0.80</span>
+                </div>
+            </div>
+
+            <div class="input-group commission">
+                <h3><span>📜</span> From Commission Contract</h3>
+                <div class="query-item">
+                    <span class="query-name">Lesson Structure</span>
+                    <span class="query-returns">Phase order & rules</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">Visualization Rules</span>
+                    <span class="query-returns">2D Canvas, max 5-7 elements</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">Gate Requirements</span>
+                    <span class="query-returns">2-3 types, metadata format</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">Deployment</span>
+                    <span class="query-returns">File paths, naming</span>
+                </div>
+            </div>
+
+            <div class="input-group context">
+                <h3><span>🎯</span> From Context</h3>
+                <div class="query-item">
+                    <span class="query-name">creation_type</span>
+                    <span class="query-returns">"lesson" | "review" | "remediation"</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">target_concept</span>
+                    <span class="query-returns">What to teach</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">target_gap</span>
+                    <span class="query-returns">Gap object (if remediation)</span>
+                </div>
+                <div class="query-item">
+                    <span class="query-name">weak_dimensions</span>
+                    <span class="query-returns">Where to focus gates</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decision Logic -->
+    <div class="section">
+        <h2 class="section-title">Decision Logic - How the Sculptor Decides</h2>
+        <div class="decisions-grid">
+            <div class="decision-card">
+                <h3><span>📝</span> Which Fragments to Use?</h3>
+                <div class="decision-item">
+                    <div class="decision-question">Always include:</div>
+                    <div class="decision-answer">• Intuition fragments (physical grounding)</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">For formalization:</div>
+                    <div class="decision-answer">• Definitions → then Equations → then Derivations</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">For examples:</div>
+                    <div class="decision-answer">• Match student's cognition patterns</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Skip if:</div>
+                    <div class="decision-answer">• Student already has dim ≥ 0.80 for that content type</div>
+                </div>
+            </div>
+
+            <div class="decision-card">
+                <h3><span>🎨</span> What Visualizations?</h3>
+                <div class="decision-item">
+                    <div class="decision-question">Always:</div>
+                    <div class="decision-answer">• 2D Canvas only (no 3D)</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Complexity:</div>
+                    <div class="decision-answer">• Max 5-7 visual elements</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Purpose:</div>
+                    <div class="decision-answer">• Each viz must illuminate ONE concept</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Interactivity:</div>
+                    <div class="decision-answer">• Sliders/inputs that show cause → effect</div>
+                </div>
+            </div>
+
+            <div class="decision-card">
+                <h3><span>🚪</span> Which Gates?</h3>
+                <div class="decision-item">
+                    <div class="decision-question">Quantity:</div>
+                    <div class="decision-answer">• 2-3 gates per lesson</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Types (mix required):</div>
+                    <div class="decision-answer">• ARTICULATE, TRANSFER, BREAK_IT, TRACE</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Targeting:</div>
+                    <div class="decision-answer">• Focus on weak_dimensions from context</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Metadata:</div>
+                    <div class="decision-answer">• Include dimensions_tested + rubric for Scientist</div>
+                </div>
+            </div>
+
+            <div class="decision-card">
+                <h3><span>📏</span> How Deep/Long?</h3>
+                <div class="decision-item">
+                    <div class="decision-question">New lesson:</div>
+                    <div class="decision-answer">• Full phases, all fragments, 2-3 gates</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Review probe:</div>
+                    <div class="decision-answer">• Minimal hook, 1-2 targeted gates only</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">Remediation:</div>
+                    <div class="decision-answer">• Focus on gap type, prerequisite strengthening</div>
+                </div>
+                <div class="decision-item">
+                    <div class="decision-question">General rule:</div>
+                    <div class="decision-answer">• Grouping + Depth → Length (never constrain depth for length)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Output Structure -->
+    <div class="section">
+        <h2 class="section-title">Output - The Lesson Artifact</h2>
+        <div class="output-structure">
+            <h3 style="color: #f093fb; margin-bottom: 1rem;">Lesson Phase Flow</h3>
+            <div class="phase-flow">
+                <div class="phase-box hook">Hook</div>
+                <span class="phase-arrow">→</span>
+                <div class="phase-box mechanism">Mechanism</div>
+                <span class="phase-arrow">→</span>
+                <div class="phase-box formalize">Formalize</div>
+                <span class="phase-arrow">→</span>
+                <div class="phase-box visualize">Visualize</div>
+                <span class="phase-arrow">→</span>
+                <div class="phase-box gate">Gate</div>
+                <span class="phase-arrow">→</span>
+                <div class="phase-box connect">Connect</div>
+            </div>
+
+            <div class="artifacts-grid">
+                <div class="artifact-card">
+                    <h4><span>📄</span> Lesson HTML</h4>
+                    <div class="artifact-preview">
+<span class="tag">&lt;lesson</span> <span class="attr">id</span>=<span class="value">"rotation_matrices"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;phase</span> <span class="attr">name</span>=<span class="value">"hook"</span><span class="tag">&gt;</span>
+    <span class="comment">&lt;!-- Physical scenario --&gt;</span>
+  <span class="tag">&lt;/phase&gt;</span>
+  <span class="tag">&lt;phase</span> <span class="attr">name</span>=<span class="value">"mechanism"</span><span class="tag">&gt;</span>
+    <span class="comment">&lt;!-- How it works --&gt;</span>
+  <span class="tag">&lt;/phase&gt;</span>
+  <span class="tag">&lt;phase</span> <span class="attr">name</span>=<span class="value">"gate"</span><span class="tag">&gt;</span>
+    <span class="comment">&lt;!-- Assessment --&gt;</span>
+  <span class="tag">&lt;/phase&gt;</span>
+<span class="tag">&lt;/lesson&gt;</span>
+                    </div>
+                </div>
+
+                <div class="artifact-card">
+                    <h4><span>🚪</span> Gate with Metadata</h4>
+                    <div class="artifact-preview">
+<span class="tag">&lt;gate</span> <span class="attr">id</span>=<span class="value">"gate_rm_01"</span>
+      <span class="attr">type</span>=<span class="value">"ARTICULATE"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;prompt&gt;</span>Explain why...
+  <span class="tag">&lt;/prompt&gt;</span>
+  <span class="tag">&lt;metadata&gt;</span>
+    <span class="attr">dimensions</span>: [<span class="value">"mechanism_trace"</span>,
+                 <span class="value">"component_role"</span>]
+    <span class="attr">rubric</span>: {...}
+  <span class="tag">&lt;/metadata&gt;</span>
+<span class="tag">&lt;/gate&gt;</span>
+                    </div>
+                </div>
+
+                <div class="artifact-card">
+                    <h4><span>🎨</span> Visualization</h4>
+                    <div class="artifact-preview">
+<span class="tag">&lt;visualization</span> <span class="attr">type</span>=<span class="value">"canvas2d"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;elements&gt;</span>
+    <span class="comment">&lt;!-- Max 5-7 elements --&gt;</span>
+    <span class="tag">&lt;point</span> <span class="attr">id</span>=<span class="value">"A"</span> <span class="tag">/&gt;</span>
+    <span class="tag">&lt;vector</span> <span class="attr">from</span>=<span class="value">"origin"</span> <span class="tag">/&gt;</span>
+    <span class="tag">&lt;arc</span> <span class="attr">angle</span>=<span class="value">"theta"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;/elements&gt;</span>
+  <span class="tag">&lt;controls&gt;</span>
+    <span class="tag">&lt;slider</span> <span class="attr">var</span>=<span class="value">"theta"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;/controls&gt;</span>
+<span class="tag">&lt;/visualization&gt;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commission Contract Preview -->
+            <div class="commission-preview">
+                <h3><span>📜</span> Commission Contract Rules (Summary)</h3>
+                <div class="rule-grid">
+                    <div class="rule-item">
+                        <h4>HOOK Phase</h4>
+                        <p>Start with physical scenario. No math yet. Create curiosity. Ask "what would happen if...?"</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>MECHANISM Phase</h4>
+                        <p>Explain HOW it works. Physical intuition first. Use student's cognition patterns.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>FORMALIZE Phase</h4>
+                        <p>Build math piece by piece. NEVER drop full equation. Definition → Equation → Derivation.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>VISUALIZE Phase</h4>
+                        <p>2D Canvas only. Max 5-7 elements. Each viz illuminates ONE concept. Interactive controls.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>GATE Phase</h4>
+                        <p>2-3 gates, mixed types. Include metadata for Scientist. Test weak dimensions.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>CONNECT Phase</h4>
+                        <p>Link to prerequisites (what enabled this). Link to dependents (what this unlocks).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example Creation -->
+    <div class="section">
+        <h2 class="section-title">Example: Creating a Lesson</h2>
+        <div class="example-section">
+            <h3>Scenario: New lesson for "Rotation Matrices"</h3>
+            <div class="example-flow">
+                <div class="example-step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h4>Read Context</h4>
+                        <p>creation_type = "lesson", target = "rotation_matrices"</p>
+                        <code>weak_dimensions = ["transfer", "solve"] (from previous attempt)</code>
+                    </div>
+                </div>
+
+                <div class="example-step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h4>Query Librarian (Stacks)</h4>
+                        <p>Get concept + fragments for rotation_matrices</p>
+                        <code>→ 8 fragments: 2 intuition, 2 definition, 3 equation, 1 example</code>
+                    </div>
+                </div>
+
+                <div class="example-step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h4>Query Librarian (Records)</h4>
+                        <p>Get student's cognition patterns</p>
+                        <code>→ primary: physical_first, construction, music_symphony</code>
+                    </div>
+                </div>
+
+                <div class="example-step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h4>Read Commission Contract</h4>
+                        <p>Phase structure rules, visualization constraints, gate requirements</p>
+                        <code>→ HOOK → MECHANISM → FORMALIZE → VISUALIZE → GATE → CONNECT</code>
+                    </div>
+                </div>
+
+                <div class="example-step">
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                        <h4>Make Decisions</h4>
+                        <p>
+                            • HOOK: Rotating a robot arm (physical scenario)<br>
+                            • MECHANISM: Use building metaphor (construction pattern)<br>
+                            • VISUALIZE: Interactive 2D rotation with slider<br>
+                            • GATES: TRANSFER + TRACE types (target weak dims)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="example-step">
+                    <div class="step-num">6</div>
+                    <div class="step-content">
+                        <h4>Create Artifact</h4>
+                        <p>Generate beautiful HTML with all phases, styled content, working visualization</p>
+                        <code>→ lessons/rotation_matrices.html<br>→ Update manifest.json</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design Decisions (Resolved) -->
+    <div class="section">
+        <h2 class="section-title">Design Decisions (Resolved)</h2>
+        <div style="background: rgba(63, 185, 80, 0.1); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(63, 185, 80, 0.3);">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <div style="padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                    <h4 style="color: #3fb950; margin-bottom: 0.5rem;">✓ Commission Contract</h4>
+                    <p style="font-size: 0.85rem; color: #888;">COMMISSION.md - Markdown format with detailed phase rules</p>
+                </div>
+                <div style="padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                    <h4 style="color: #3fb950; margin-bottom: 0.5rem;">✓ Lesson HTML Structure</h4>
+                    <p style="font-size: 0.85rem; color: #888;">Stepped layout, Next/Back nav, gates block progress, dark theme, KaTeX</p>
+                </div>
+                <div style="padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                    <h4 style="color: #3fb950; margin-bottom: 0.5rem;">✓ Visualization Generation</h4>
+                    <p style="font-size: 0.85rem; color: #888;">Templated + custom approach, guided prompts, challenges in GATE phase</p>
+                </div>
+                <div style="padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                    <h4 style="color: #3fb950; margin-bottom: 0.5rem;">✓ Gate Response Capture</h4>
+                    <p style="font-size: 0.85rem; color: #888;">localStorage + auto-sync to student.json via local server + Librarian</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 1rem; color: #3fb950; font-size: 0.9rem;">
+                See SCULPTOR.md for full specification
+            </p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="library.html">Library</a>
+        <a href="librarian_visual.html">Librarian</a>
+        <a href="scientist_visual.html">Scientist</a>
+        <a href="sculptor_visual.html" class="active">Sculptor</a>
+        <a href="workflow_visual.html">Workflow</a>
+        <a href="infrastructure_visual.html">Infrastructure</a>
+        <a href="complete_tools.html">Tools</a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSEI - Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #05070b;
+            --bg-secondary: #0a0d12;
+            --bg-tertiary: #0f1318;
+            --accent: #4a9cd5;
+            --accent-glow: rgba(74, 156, 213, 0.3);
+            --accent-dim: rgba(74, 156, 213, 0.12);
+            --text-primary: #e2e0dc;
+            --text-muted: #4a5058;
+            --text-dim: #2a2d32;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ============================================
+           SHARED ELEMENTS
+           ============================================ */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(74, 156, 213, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(74, 156, 213, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            animation: gridReveal 1s ease 0.1s forwards;
+        }
+
+        @keyframes gridReveal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .corner-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(150px);
+            pointer-events: none;
+            opacity: 0;
+            top: -200px;
+            left: -200px;
+            background: var(--accent);
+            animation: glowEntrance 1.5s ease 0.3s forwards, breathe 8s ease-in-out 1.8s infinite;
+            z-index: 0;
+        }
+
+        .corner-glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            opacity: 0;
+            bottom: -150px;
+            right: -150px;
+            background: #7bc0e8;
+            animation: glowEntrance 1.5s ease 0.5s forwards, breathe 10s ease-in-out 2s infinite reverse;
+            z-index: 0;
+        }
+
+        @keyframes glowEntrance {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 0.15; transform: scale(1); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.12; transform: scale(1); }
+            50% { opacity: 0.22; transform: scale(1.15); }
+        }
+
+        /* Constellation stars */
+        .constellation {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent);
+            animation: star-twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes star-twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.3); }
+        }
+
+        .constellation-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.15;
+            transform-origin: left center;
+        }
+
+        /* Knowledge rings - orbiting elements */
+        .knowledge-ring {
+            position: fixed;
+            border: 1px solid rgba(74, 156, 213, 0.12);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .knowledge-ring-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            right: -100px;
+            animation: ring-rotate 60s linear infinite;
+        }
+
+        .knowledge-ring-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            left: -50px;
+            border-style: dashed;
+            animation: ring-rotate 45s linear infinite reverse;
+        }
+
+        @keyframes ring-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Abstract book/scroll shapes - CSS only */
+        .scroll-shape {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+            animation: scroll-float 8s ease-in-out infinite;
+        }
+
+        .scroll-shape::before {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 45px;
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+        }
+
+        .scroll-shape::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 6px;
+            width: 23px;
+            height: 1px;
+            background: var(--accent);
+            box-shadow:
+                0 6px 0 var(--accent),
+                0 12px 0 var(--accent),
+                0 18px 0 var(--accent);
+            opacity: 0.6;
+        }
+
+        .scroll-1 { top: 20%; left: 5%; }
+        .scroll-2 { top: 55%; right: 6%; animation-delay: 2s; transform: rotate(8deg); }
+        .scroll-3 { bottom: 25%; left: 8%; animation-delay: 4s; transform: rotate(-5deg); }
+
+        @keyframes scroll-float {
+            0%, 100% { opacity: 0.1; transform: translateY(0); }
+            50% { opacity: 0.18; transform: translateY(-8px); }
+        }
+
+        /* Data nodes */
+        .data-node {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+            box-shadow: 0 0 15px var(--accent-glow);
+            animation: node-pulse 4s ease-in-out infinite;
+        }
+
+        .data-node::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.5;
+        }
+
+        .node-1 { top: 30%; left: 12%; animation-delay: 0s; }
+        .node-2 { top: 50%; right: 10%; animation-delay: 1s; }
+        .node-3 { bottom: 35%; left: 6%; animation-delay: 2s; }
+        .node-4 { top: 15%; right: 20%; animation-delay: 3s; }
+
+        @keyframes node-pulse {
+            0%, 100% { opacity: 0.12; transform: scale(1); }
+            50% { opacity: 0.25; transform: scale(1.2); }
+        }
+
+        /* Radial scan effect */
+        .radial-scan {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 800px;
+            height: 800px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent 0deg, rgba(74, 156, 213, 0.05) 30deg, transparent 60deg);
+            animation: scan-rotate 20s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes scan-rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: particleEntrance 1s ease forwards, float-particle 20s linear 1s infinite;
+            z-index: 0;
+        }
+
+        @keyframes particleEntrance {
+            from { opacity: 0; transform: scale(0); }
+            to { opacity: 0.3; transform: scale(1); }
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 30px;
+            z-index: 100;
+            background: linear-gradient(to bottom, var(--bg-void) 60%, transparent);
+            opacity: 0;
+            animation: headerReveal 0.8s ease 0.2s forwards;
+        }
+
+        @keyframes headerReveal {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-back {
+            position: absolute;
+            left: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        .header-back:hover {
+            color: #7bc0e8;
+            text-shadow: 0 0 20px var(--accent-glow);
+            transform: translateX(-5px);
+        }
+
+        .header-title {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .header-meta {
+            position: absolute;
+            right: 30px;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           LIBRARY VIEW (Hub with Radial Selector)
+           ============================================ */
+        #library-view {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: opacity 0.5s ease;
+        }
+
+        #library-view.hidden { opacity: 0; pointer-events: none; }
+
+        .radial-container {
+            position: relative;
+            width: 650px;
+            height: 650px;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: containerReveal 1s cubic-bezier(0.23, 1, 0.32, 1) 0.3s forwards;
+        }
+
+        @keyframes containerReveal {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Neon pulsing rings */
+        .neon-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            border: 1px solid rgba(74, 156, 213, 0.15);
+            box-shadow: 0 0 20px rgba(74, 156, 213, 0.08), inset 0 0 20px rgba(74, 156, 213, 0.03);
+            pointer-events: none;
+            animation: ringExpand 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes ringExpand {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .neon-ring.ring-1 {
+            width: 590px;
+            height: 590px;
+            animation: ringExpand 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.5s forwards, neon-pulse 4s ease-in-out 1.3s infinite;
+        }
+
+        .neon-ring.ring-2 {
+            width: 630px;
+            height: 630px;
+            animation: ringExpand 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.7s forwards, neon-pulse 4s ease-in-out 1.5s infinite;
+            border-style: dashed;
+            opacity: 0;
+        }
+
+        @keyframes neon-pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(74, 156, 213, 0.08), inset 0 0 20px rgba(74, 156, 213, 0.03);
+                border-color: rgba(74, 156, 213, 0.15);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(74, 156, 213, 0.15), inset 0 0 25px rgba(74, 156, 213, 0.06);
+                border-color: rgba(74, 156, 213, 0.3);
+            }
+        }
+
+        /* Ring SVG */
+        .ring-svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            pointer-events: none;
+            opacity: 0;
+            animation: ringSvgReveal 0.8s ease 0.6s forwards;
+        }
+
+        @keyframes ringSvgReveal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .ring-base {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 1;
+            stroke-dasharray: 1382;
+            stroke-dashoffset: 1382;
+            animation: ringBaseDraw 1.5s ease 0.8s forwards;
+        }
+
+        @keyframes ringBaseDraw {
+            to { stroke-dashoffset: 0; }
+        }
+        .ring-glow {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 5px var(--accent-glow));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            transform-origin: center;
+            transform: rotate(-90deg);
+        }
+        .ring-glow.visible { opacity: 1; }
+
+        .fuse {
+            fill: #fff;
+            filter: drop-shadow(0 0 8px var(--accent)) drop-shadow(0 0 16px var(--accent));
+            opacity: 0;
+        }
+        .fuse.visible { opacity: 1; }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 2px solid rgba(74, 156, 213, 0.5);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .ripple.active { animation: ripple-expand 1s ease-out forwards; }
+
+        @keyframes ripple-expand {
+            0% { width: 300px; height: 300px; opacity: 0.6; }
+            100% { width: 600px; height: 600px; opacity: 0; }
+        }
+
+        /* Center Hub - Trial A: Inner Glow + Segmented Ring */
+        .hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 35%, #0c1016 0%, #070a0e 60%, var(--bg-void) 100%);
+            border: 1px solid rgba(74, 156, 213, 0.2);
+            box-shadow:
+                inset 0 0 60px rgba(74, 156, 213, 0.08),
+                inset 0 0 120px rgba(74, 156, 213, 0.04),
+                0 0 40px rgba(74, 156, 213, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            transition: all 0.4s ease;
+            z-index: 20;
+            opacity: 0;
+            animation: hubReveal 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.4s forwards;
+        }
+
+        @keyframes hubReveal {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+            60% { transform: translate(-50%, -50%) scale(1.05); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Dashed rotating ring */
+        .hub::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 1px dashed rgba(74, 156, 213, 0.15);
+            animation: hub-ring-rotate 30s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Segmented rotating ring */
+        .hub::after {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            border-top-color: rgba(74, 156, 213, 0.3);
+            border-right-color: rgba(74, 156, 213, 0.15);
+            animation: hub-ring-rotate 15s linear infinite reverse;
+            pointer-events: none;
+        }
+
+        @keyframes hub-ring-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Orbiting dots at cardinal points */
+        .orbit-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent);
+            z-index: 5;
+            opacity: 0;
+            animation: orbitDotReveal 0.5s ease forwards;
+        }
+
+        .orbit-dot:nth-child(1) { top: 8px; left: 50%; transform: translateX(-50%); animation-delay: 1.2s; }
+        .orbit-dot:nth-child(2) { bottom: 8px; left: 50%; transform: translateX(-50%); animation-delay: 1.3s; }
+        .orbit-dot:nth-child(3) { top: 50%; left: 8px; transform: translateY(-50%); animation-delay: 1.4s; }
+        .orbit-dot:nth-child(4) { top: 50%; right: 8px; transform: translateY(-50%); animation-delay: 1.5s; }
+
+        @keyframes orbitDotReveal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .orbit-dot:nth-child(1), .orbit-dot:nth-child(2) {
+            animation: orbitDotReveal 0.5s ease forwards, orbitPulseX 2s ease-in-out 1.6s infinite;
+        }
+
+        .orbit-dot:nth-child(3), .orbit-dot:nth-child(4) {
+            animation: orbitDotReveal 0.5s ease forwards, orbitPulseY 2s ease-in-out 1.6s infinite;
+        }
+
+        .orbit-dot:nth-child(2) { animation-delay: 1.3s, 2.1s; }
+        .orbit-dot:nth-child(3) { animation-delay: 1.4s, 2.2s; }
+        .orbit-dot:nth-child(4) { animation-delay: 1.5s, 2.3s; }
+
+        @keyframes orbitPulseX {
+            0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.5); }
+        }
+
+        @keyframes orbitPulseY {
+            0%, 100% { opacity: 0.5; transform: translateY(-50%) scale(1); }
+            50% { opacity: 1; transform: translateY(-50%) scale(1.5); }
+        }
+
+        /* Hub Icon - Floating Diamond */
+        .hub-icon {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: iconReveal 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.7s forwards, iconFloat 4s ease-in-out 1.5s infinite;
+        }
+
+        @keyframes iconReveal {
+            0% { opacity: 0; transform: scale(0) rotate(-180deg); }
+            60% { transform: scale(1.1) rotate(10deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .icon-diamond-outer {
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--accent);
+            transform: rotate(45deg);
+            border-radius: 4px;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: all 0.4s ease;
+        }
+
+        .icon-diamond-inner {
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(74, 156, 213, 0.4);
+            transform: rotate(45deg);
+            border-radius: 2px;
+            background: var(--accent-dim);
+            transition: all 0.4s ease;
+        }
+
+        .icon-diamond-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent);
+            animation: corePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes corePulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.7; }
+        }
+
+        /* Activated state for layer selection */
+        .hub-icon.activated .icon-diamond-outer {
+            box-shadow: 0 0 30px var(--accent-glow), 0 0 50px rgba(74, 156, 213, 0.15);
+        }
+
+        .hub-icon.activated .icon-diamond-inner {
+            background: rgba(74, 156, 213, 0.15);
+            border-color: rgba(74, 156, 213, 0.6);
+        }
+
+        .hub-icon.animating .icon-diamond-outer {
+            animation: diamondSpin 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes diamondSpin {
+            0% { transform: rotate(45deg) scale(1); }
+            30% { transform: rotate(135deg) scale(1.15); }
+            100% { transform: rotate(405deg) scale(1); }
+        }
+
+        .hub-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            opacity: 0;
+            animation: labelReveal 0.6s ease 0.9s forwards;
+        }
+
+        @keyframes labelReveal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .layer-selector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: selectorReveal 0.6s ease 1s forwards;
+        }
+
+        @keyframes selectorReveal {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .layer-dots { display: flex; gap: 10px; }
+
+        .layer-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid #3a3d42;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            transform: scale(0);
+            animation: dotPop 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .layer-dot:nth-child(1) { animation-delay: 1.1s; }
+        .layer-dot:nth-child(2) { animation-delay: 1.15s; }
+        .layer-dot:nth-child(3) { animation-delay: 1.2s; }
+        .layer-dot:nth-child(4) { animation-delay: 1.25s; }
+        .layer-dot:nth-child(5) { animation-delay: 1.3s; }
+        .layer-dot:nth-child(6) { animation-delay: 1.35s; }
+        .layer-dot:nth-child(7) { animation-delay: 1.4s; }
+
+        @keyframes dotPop {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .layer-dot::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .layer-dot:hover { border-color: var(--accent); }
+        .layer-dot:hover::after { background: rgba(74, 156, 213, 0.5); }
+        .layer-dot.active { border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+        .layer-dot.active::after { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+        /* Layer name display with number */
+        .layer-name {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            margin-top: 4px;
+            text-align: center;
+            height: 18px;
+        }
+
+        .layer-name .layer-num {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .layer-name.visible {
+            opacity: 1;
+        }
+
+        /* Concept Nodes (on ring) */
+        .node {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 35%, #0f1318 0%, #090b0f 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 15;
+        }
+
+        .node::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .node.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .node:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 35px var(--accent-glow);
+            transform: translate(-50%, -50%) scale(1.12);
+        }
+        .node:hover::before { border-color: rgba(74, 156, 213, 0.25); }
+        .node span { font-size: 11px; font-weight: 500; line-height: 1.3; color: #b8b6b2; transition: all 0.3s ease; }
+        .node:hover span { color: #fff; }
+
+        .node.selected { z-index: 50; }
+        .node.flying { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); transform: translate(-50%, -50%) scale(1); }
+        .node.zooming { transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        #library-view.zooming .hub,
+        #library-view.zooming .neon-ring,
+        #library-view.zooming .ring-svg,
+        #library-view.zooming .ripple,
+        #library-view.zooming .node:not(.selected) {
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+
+        /* Light trail */
+        .light-trail {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 45;
+        }
+
+        .trail-line {
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 6px var(--accent-glow)) drop-shadow(0 0 12px var(--accent-glow));
+            fill: none;
+        }
+
+        /* ============================================
+           CONCEPT VIEW (Floating Icons Spine)
+           ============================================ */
+        #concept-view {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #0a0d12 0%, #080a0e 50%, #0a0d12 100%);
+            opacity: 0;
+            pointer-events: none;
+            overflow-y: auto;
+            transition: opacity 0.4s ease;
+            z-index: 200;
+        }
+
+        #concept-view.visible { opacity: 1; pointer-events: auto; }
+
+        /* Concept view background design */
+        .concept-bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(74, 156, 213, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(74, 156, 213, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 201;
+        }
+
+        .concept-bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 201;
+            filter: blur(120px);
+            opacity: 0.12;
+        }
+
+        .concept-bg-glow.top { top: -200px; left: -200px; background: var(--accent); }
+        .concept-bg-glow.bottom { bottom: -200px; right: -200px; background: var(--accent); opacity: 0.08; }
+
+        .concept-bg-line {
+            position: fixed;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, rgba(74, 156, 213, 0.08), transparent);
+            pointer-events: none;
+            z-index: 201;
+        }
+
+        .concept-bg-line.left { left: 15%; }
+        .concept-bg-line.right { right: 15%; }
+
+        .concept-bg-circle {
+            position: fixed;
+            border: 1px solid rgba(74, 156, 213, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 201;
+        }
+
+        .concept-bg-circle.c1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            right: 5%;
+            animation: circle-drift 30s ease-in-out infinite;
+        }
+
+        .concept-bg-circle.c2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            left: 8%;
+            animation: circle-drift 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes circle-drift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -20px); }
+        }
+
+        .concept-bg-dot {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 201;
+            opacity: 0.3;
+            animation: dot-pulse 4s ease-in-out infinite;
+        }
+
+        .concept-bg-dot.d1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .concept-bg-dot.d2 { top: 40%; right: 12%; animation-delay: 1s; }
+        .concept-bg-dot.d3 { bottom: 30%; left: 18%; animation-delay: 2s; }
+        .concept-bg-dot.d4 { bottom: 15%; right: 20%; animation-delay: 3s; }
+
+        @keyframes dot-pulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .concept-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: linear-gradient(180deg, rgba(10, 13, 18, 0.98) 0%, rgba(10, 13, 18, 0.9) 70%, transparent);
+            z-index: 210;
+            border-bottom: 1px solid rgba(74, 156, 213, 0.08);
+        }
+
+        .concept-back {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.3s;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        .concept-back:hover { color: #7bc0e8; text-shadow: 0 0 15px var(--accent-glow); }
+
+        .concept-header-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .concept-header-meta {
+            font-size: 14px;
+            color: #a8a6a2;
+        }
+
+        /* Tower container */
+        .tower-container {
+            position: relative;
+            z-index: 205;
+            padding: 100px 0 150px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .tower-container.shifted { transform: translateX(-220px); }
+
+        /* Central spine */
+        .spine {
+            position: absolute;
+            left: 50%;
+            top: 100px;
+            bottom: 100px;
+            width: 1px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                var(--accent) 10%,
+                var(--accent) 40%,
+                var(--text-muted) 60%,
+                var(--text-dim) 85%,
+                transparent 100%);
+            transform: translateX(-50%) scaleY(0);
+            transform-origin: top center;
+            z-index: 0;
+            opacity: 0;
+        }
+
+        .spine.animate-in { animation: spine-draw 1s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+        @keyframes spine-draw {
+            0% { transform: translateX(-50%) scaleY(0); opacity: 0; }
+            100% { transform: translateX(-50%) scaleY(1); opacity: 1; }
+        }
+
+        /* Fragment node */
+        .fragment-node {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 0;
+            z-index: 3;
+        }
+
+        .fragment-node.animate-in { animation: node-appear 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+        @keyframes node-appear {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Floating icon */
+        .fragment-icon-wrapper {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+
+        .fragment-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--bg-void);
+            border: 2px solid var(--text-muted);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--text-muted);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform: scale(0) rotate(-15deg);
+            position: relative;
+        }
+
+        .fragment-node.animate-in .fragment-icon { transform: scale(1) rotate(0deg); }
+
+        .fragment-icon::before,
+        .fragment-icon::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 22px;
+            border: 1px solid var(--accent);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .fragment-icon::after { inset: -16px; border-radius: 28px; }
+
+        .fragment-node:hover .fragment-icon,
+        .fragment-node.active .fragment-icon {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.15) rotate(0deg);
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .fragment-node:hover .fragment-icon::before,
+        .fragment-node.active .fragment-icon::before { opacity: 0.4; animation: ring-pulse 2s ease-out infinite; }
+        .fragment-node:hover .fragment-icon::after,
+        .fragment-node.active .fragment-icon::after { opacity: 0.2; animation: ring-pulse 2s ease-out infinite 0.3s; }
+
+        @keyframes ring-pulse {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Fragment content */
+        .fragment-content {
+            position: absolute;
+            top: 50%;
+            width: 300px;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .fragment-node:nth-child(odd) .fragment-content {
+            right: calc(50% + 60px);
+            text-align: right;
+            transform: translateY(-50%) translateX(-20px);
+        }
+
+        .fragment-node:nth-child(even) .fragment-content {
+            left: calc(50% + 60px);
+            text-align: left;
+            transform: translateY(-50%) translateX(20px);
+        }
+
+        .fragment-node.animate-in .fragment-content { opacity: 0.4; transform: translateY(-50%) translateX(0); }
+        .fragment-node:hover .fragment-content,
+        .fragment-node.active .fragment-content { opacity: 1; }
+
+        .fragment-type {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .fragment-node:hover .fragment-type { color: var(--accent); }
+
+        .fragment-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+            line-height: 1.2;
+            color: #e8e6e2;
+        }
+
+        .fragment-node:hover .fragment-title,
+        .fragment-node.active .fragment-title { color: var(--accent); }
+
+        .fragment-preview {
+            font-size: 14px;
+            color: #a8a6a2;
+            line-height: 1.7;
+        }
+
+        /* Section dividers */
+        .section-divider {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            padding: 60px 0 30px;
+            text-align: center;
+            opacity: 0;
+            z-index: 3;
+        }
+
+        .section-divider.animate-in { animation: fade-in 0.5s ease forwards; }
+        @keyframes fade-in { to { opacity: 1; } }
+
+        .section-divider span {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            background: var(--bg-void);
+            padding: 0 30px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Connection nodes */
+        .connection-node {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            padding: 25px 40px;
+            margin: 8px 0;
+            cursor: pointer;
+            opacity: 0;
+            z-index: 3;
+        }
+
+        .connection-node.animate-in { animation: node-appear 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+        .connection-icon-wrapper {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+
+        .connection-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-void);
+            border: 2px solid var(--text-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--text-dim);
+            transition: all 0.4s ease;
+            transform: scale(0);
+        }
+
+        .connection-node.animate-in .connection-icon { transform: scale(1); }
+        .connection-node:hover .connection-icon {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.2);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        .connection-node.complete .connection-icon {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg-void);
+        }
+
+        .connection-content {
+            position: absolute;
+            top: 50%;
+            width: 200px;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .connection-node:nth-child(odd) .connection-content {
+            right: calc(50% + 35px);
+            text-align: right;
+            transform: translateY(-50%) translateX(-10px);
+        }
+
+        .connection-node:nth-child(even) .connection-content {
+            left: calc(50% + 35px);
+            text-align: left;
+            transform: translateY(-50%) translateX(10px);
+        }
+
+        .connection-node.animate-in .connection-content { opacity: 0.4; transform: translateY(-50%) translateX(0); }
+        .connection-node:hover .connection-content { opacity: 1; }
+
+        .connection-name { font-size: 15px; font-weight: 500; transition: color 0.3s; }
+        .connection-node:hover .connection-name { color: var(--accent); }
+        .connection-status { font-size: 11px; color: var(--text-dim); }
+        .connection-node.complete .connection-status { color: var(--accent); }
+
+        /* ============================================
+           DETAIL PANEL
+           ============================================ */
+        .detail-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 460px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0e1216 0%, #0c0f14 50%, #0a0d11 100%);
+            border-left: 1px solid rgba(74, 156, 213, 0.18);
+            z-index: 250;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -30px 0 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .detail-panel.active { transform: translateX(0); }
+
+        .detail-header {
+            padding: 35px;
+            border-bottom: 1px solid rgba(74, 156, 213, 0.12);
+            text-align: center;
+            position: relative;
+            background: rgba(74, 156, 213, 0.02);
+        }
+
+        .detail-back {
+            position: absolute;
+            top: 35px;
+            left: 35px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .detail-back:hover { color: var(--accent); }
+
+        .detail-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-dim);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--accent);
+            margin: 0 auto 25px;
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .detail-type {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .detail-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .detail-body {
+            flex: 1;
+            padding: 35px;
+            overflow-y: auto;
+        }
+
+        .detail-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #d8d6d2;
+            opacity: 1;
+        }
+
+        .detail-text strong {
+            color: var(--accent);
+        }
+
+        .detail-section { margin-top: 40px; }
+
+        .detail-section-title {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(74, 156, 213, 0.15);
+        }
+
+        .detail-related { display: flex; flex-direction: column; gap: 10px; }
+
+        .related-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: rgba(74, 156, 213, 0.05);
+            border: 1px solid rgba(74, 156, 213, 0.08);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .related-item:hover {
+            background: rgba(74, 156, 213, 0.12);
+            border-color: rgba(74, 156, 213, 0.2);
+            transform: translateX(8px);
+        }
+
+        .related-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(74, 156, 213, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .related-item:hover .related-dot {
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .related-name {
+            font-size: 14px;
+            color: #b8b6b2;
+            transition: color 0.3s;
+        }
+
+        .related-item:hover .related-name { color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="corner-glow"></div>
+    <div class="corner-glow-2"></div>
+
+    <!-- Knowledge constellation background -->
+    <div class="radial-scan"></div>
+
+    <!-- Constellation pattern -->
+    <div class="constellation" style="top: 15%; left: 8%;">
+        <div class="star" style="top: 0; left: 0; animation-delay: 0s;"></div>
+        <div class="star" style="top: 40px; left: 60px; animation-delay: 0.5s;"></div>
+        <div class="star" style="top: 20px; left: 100px; animation-delay: 1s;"></div>
+        <div class="constellation-line" style="top: 2px; left: 4px; width: 65px; transform: rotate(30deg);"></div>
+        <div class="constellation-line" style="top: 42px; left: 64px; width: 45px; transform: rotate(-25deg);"></div>
+    </div>
+
+    <div class="constellation" style="bottom: 20%; right: 10%;">
+        <div class="star" style="top: 0; left: 50px; animation-delay: 1.5s;"></div>
+        <div class="star" style="top: 50px; left: 0; animation-delay: 2s;"></div>
+        <div class="star" style="top: 60px; left: 80px; animation-delay: 2.5s;"></div>
+        <div class="constellation-line" style="top: 2px; left: 54px; width: 70px; transform: rotate(135deg);"></div>
+        <div class="constellation-line" style="top: 52px; left: 4px; width: 85px; transform: rotate(8deg);"></div>
+    </div>
+
+    <!-- Knowledge rings -->
+    <div class="knowledge-ring knowledge-ring-1"></div>
+    <div class="knowledge-ring knowledge-ring-2"></div>
+
+    <!-- Abstract scroll/document shapes -->
+    <div class="scroll-shape scroll-1"></div>
+    <div class="scroll-shape scroll-2"></div>
+    <div class="scroll-shape scroll-3"></div>
+
+    <!-- Data nodes -->
+    <div class="data-node node-1"></div>
+    <div class="data-node node-2"></div>
+    <div class="data-node node-3"></div>
+    <div class="data-node node-4"></div>
+
+    <!-- Floating particles -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 25%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 8s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 75%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 10s;"></div>
+
+    <!-- Library Header -->
+    <header class="header" id="libraryHeader">
+        <a href="../../courtyard.html" class="header-back">← Courtyard</a>
+        <div class="header-title">Library</div>
+        <div class="header-meta">74 Concepts</div>
+    </header>
+
+    <!-- Library View (Hub) -->
+    <div id="library-view">
+        <div class="radial-container">
+            <div class="neon-ring ring-1"></div>
+            <div class="neon-ring ring-2"></div>
+            <div class="ripple" id="ripple"></div>
+
+            <svg class="ring-svg" viewBox="0 0 500 500">
+                <circle class="ring-base" cx="250" cy="250" r="220" />
+                <circle class="ring-glow" id="ringGlow" cx="250" cy="250" r="220" stroke-dasharray="0 1382" />
+                <circle class="fuse" id="fuse" cx="250" cy="30" r="6" />
+            </svg>
+
+            <svg class="light-trail" id="lightTrail" viewBox="0 0 650 650">
+                <line class="trail-line" id="trailLine" x1="0" y1="0" x2="0" y2="0" />
+            </svg>
+
+            <div class="hub" id="hub">
+                <!-- Orbit dots at cardinal points -->
+                <div class="orbit-dot"></div>
+                <div class="orbit-dot"></div>
+                <div class="orbit-dot"></div>
+                <div class="orbit-dot"></div>
+
+                <!-- Floating Diamond Icon -->
+                <div class="hub-icon" id="hubIcon">
+                    <div class="icon-diamond-outer"></div>
+                    <div class="icon-diamond-inner"></div>
+                    <div class="icon-diamond-core"></div>
+                </div>
+                <div class="hub-label">Select Layer</div>
+                <div class="layer-selector">
+                    <div class="layer-dots" id="layerDots"></div>
+                    <div class="layer-name" id="layerName"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Concept View (Floating Icons Spine) -->
+    <div id="concept-view">
+        <!-- Background design elements -->
+        <div class="concept-bg-grid"></div>
+        <div class="concept-bg-glow top"></div>
+        <div class="concept-bg-glow bottom"></div>
+        <div class="concept-bg-line left"></div>
+        <div class="concept-bg-line right"></div>
+        <div class="concept-bg-circle c1"></div>
+        <div class="concept-bg-circle c2"></div>
+        <div class="concept-bg-dot d1"></div>
+        <div class="concept-bg-dot d2"></div>
+        <div class="concept-bg-dot d3"></div>
+        <div class="concept-bg-dot d4"></div>
+
+        <header class="concept-header">
+            <button class="concept-back" id="conceptBack">← LIBRARY</button>
+            <div class="concept-header-title" id="conceptHeaderTitle">Rotation Matrices</div>
+            <div class="concept-header-meta" id="conceptHeaderMeta">Layer 2 · Representations</div>
+        </header>
+
+        <div class="tower-container" id="towerView">
+            <div class="spine" id="conceptSpine"></div>
+            <div id="conceptTower"></div>
+        </div>
+
+        <!-- Detail Panel -->
+        <div class="detail-panel" id="detailPanel">
+            <div class="detail-header">
+                <div class="detail-back" id="detailBack">← BACK</div>
+                <div class="detail-icon" id="detailIcon">△</div>
+                <div class="detail-type" id="detailType">Definition</div>
+                <div class="detail-title" id="detailTitle">What is a Rotation Matrix?</div>
+            </div>
+            <div class="detail-body">
+                <div class="detail-text" id="detailText"></div>
+                <div class="detail-section">
+                    <div class="detail-section-title">Related Concepts</div>
+                    <div class="detail-related" id="detailRelated"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA
+        // ============================================
+        const LAYERS = {
+            1: { name: "Foundations", concepts: ["Linear Algebra", "Probability", "Coordinate Frames"] },
+            2: { name: "Representations", concepts: ["Rotation Matrices", "Quaternions", "Euler Angles", "Homogeneous Transforms"] },
+            3: { name: "Motion", concepts: ["Forward Kinematics", "Inverse Kinematics", "Jacobian", "Trajectory Generation"] },
+            4: { name: "Perception", concepts: ["Sensor Fusion", "Computer Vision", "SLAM", "Point Clouds"] },
+            5: { name: "Planning", concepts: ["Path Planning", "Motion Planning", "A* Algorithm", "RRT"] },
+            6: { name: "Control", concepts: ["PID Control", "Trajectory Tracking", "Force Control"] },
+            7: { name: "Integration", concepts: ["ROS Integration", "System Architecture"] }
+        };
+
+        const CONCEPT_DATA = {
+            "rotation matrices": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What is a Rotation Matrix?", text: "A rotation matrix is a 3×3 orthogonal matrix with determinant +1 that represents a rotation in 3D space. It preserves lengths and angles while transforming coordinate systems.", related: ["Orthogonal Matrices", "Determinants", "Basis Vectors"] },
+                    { type: "Formula", icon: "∑", title: "Mathematical Properties", text: "<strong style='color: var(--accent);'>R · Rᵀ = I</strong><br>The transpose equals the inverse<br><br><strong style='color: var(--accent);'>det(R) = 1</strong><br>The determinant is always +1", related: ["Matrix Inverse", "Transpose Operations"] },
+                    { type: "Insight", icon: "◇", title: "Geometric Interpretation", text: "Each column represents where a basis vector ends up after rotation.<br><br><strong style='color: var(--accent);'>Column 1:</strong> Where X-axis points<br><strong style='color: var(--accent);'>Column 2:</strong> Where Y-axis points<br><strong style='color: var(--accent);'>Column 3:</strong> Where Z-axis points", related: ["Basis Vectors", "Coordinate Frames", "Axis-Angle"] },
+                    { type: "Example", icon: "⟡", title: "90° Rotation About Z-Axis", text: "Rotating 90° counterclockwise about Z:<br><br><strong style='color: var(--accent);'>Rz(90°) = </strong><br>[ 0  -1   0 ]<br>[ 1   0   0 ]<br>[ 0   0   1 ]<br><br>X-axis → Y-axis, Y-axis → -X-axis", related: ["Axis-Angle", "Elementary Rotations"] },
+                    { type: "Warning", icon: "⚠", title: "Order Matters!", text: "Matrix multiplication is <strong style='color: #c45a5a;'>not commutative</strong>. Rotating X then Y gives different results than Y then X.<br><br>Rₓ · Rᵧ ≠ Rᵧ · Rₓ<br><br>Always apply rotations right-to-left.", related: ["Matrix Multiplication", "Euler Angles"] }
+                ],
+                prereqs: [{ name: "Linear Algebra", status: "Mastered" }, { name: "Coordinate Frames", status: "Mastered" }],
+                unlocks: [{ name: "Euler Angles", status: "Locked" }, { name: "Quaternions", status: "Locked" }, { name: "Homogeneous Transforms", status: "Locked" }]
+            },
+            "quaternions": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What are Quaternions?", text: "Quaternions are a 4D extension of complex numbers that elegantly represent 3D rotations without gimbal lock. They use 4 components (w, x, y, z) to encode rotation.", related: ["Complex Numbers", "Rotation Matrices"] },
+                    { type: "Formula", icon: "∑", title: "Quaternion Form", text: "<strong style='color: var(--accent);'>q = w + xi + yj + zk</strong><br><br>Where i² = j² = k² = ijk = -1<br><br>Unit quaternion: |q| = √(w² + x² + y² + z²) = 1", related: ["Complex Multiplication", "Unit Quaternions"] },
+                    { type: "Insight", icon: "◇", title: "Axis-Angle Connection", text: "A quaternion encodes axis-angle rotation:<br><br><strong style='color: var(--accent);'>w = cos(θ/2)</strong><br><strong style='color: var(--accent);'>[x,y,z] = sin(θ/2) · axis</strong><br><br>The axis is the rotation axis, θ is the angle.", related: ["Axis-Angle", "Rotation Matrices"] },
+                    { type: "Example", icon: "⟡", title: "90° About Z-Axis", text: "θ = 90°, axis = [0, 0, 1]<br><br><strong style='color: var(--accent);'>q = [0.707, 0, 0, 0.707]</strong><br><br>w = cos(45°) = 0.707<br>z = sin(45°) = 0.707", related: ["Elementary Rotations"] }
+                ],
+                prereqs: [{ name: "Rotation Matrices", status: "Required" }],
+                unlocks: [{ name: "SLERP", status: "Locked" }, { name: "Orientation Control", status: "Locked" }]
+            },
+            "euler angles": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What are Euler Angles?", text: "Euler angles represent 3D orientation using three sequential rotations about coordinate axes. Common conventions include ZYX (yaw-pitch-roll) and ZXZ.", related: ["Rotation Matrices", "Gimbal Lock"] },
+                    { type: "Formula", icon: "∑", title: "ZYX Convention", text: "<strong style='color: var(--accent);'>R = Rz(ψ) · Ry(θ) · Rx(φ)</strong><br><br>ψ (psi) = Yaw (heading)<br>θ (theta) = Pitch (elevation)<br>φ (phi) = Roll (bank)", related: ["Aircraft Dynamics", "Rotation Matrices"] },
+                    { type: "Warning", icon: "⚠", title: "Gimbal Lock", text: "When pitch = ±90°, yaw and roll become indistinguishable. The system loses one degree of freedom.<br><br><strong style='color: #c45a5a;'>This is why quaternions are preferred for interpolation.</strong>", related: ["Quaternions", "Singularities"] },
+                    { type: "Insight", icon: "◇", title: "Intuitive but Dangerous", text: "Euler angles are intuitive for humans but problematic for computation:<br><br>✓ Easy to visualize<br>✓ Minimal storage (3 values)<br>✗ Gimbal lock<br>✗ Interpolation artifacts<br>✗ Multiple conventions", related: ["Quaternions", "Rotation Matrices"] }
+                ],
+                prereqs: [{ name: "Rotation Matrices", status: "Required" }, { name: "Trigonometry", status: "Mastered" }],
+                unlocks: [{ name: "Inverse Kinematics", status: "Locked" }, { name: "Motion Capture", status: "Locked" }]
+            },
+            "homogeneous transforms": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What is a Homogeneous Transform?", text: "A 4×4 matrix that combines rotation and translation into a single transformation. It operates in homogeneous coordinates where points have an extra coordinate (usually 1).", related: ["Rotation Matrices", "Translation Vectors"] },
+                    { type: "Formula", icon: "∑", title: "Matrix Structure", text: "<strong style='color: var(--accent);'>T = </strong><br>[ R₃ₓ₃  |  t₃ₓ₁ ]<br>[ 0 0 0 |    1   ]<br><br>R = rotation matrix<br>t = translation vector", related: ["SE(3)", "Rigid Body Motion"] },
+                    { type: "Insight", icon: "◇", title: "Why 4×4?", text: "3×3 matrices can only rotate. Adding a 4th dimension lets us:<br><br>• Combine rotation + translation<br>• Chain multiple transforms<br>• Invert transforms easily<br>• Represent camera projections", related: ["Projective Geometry", "Camera Models"] },
+                    { type: "Example", icon: "⟡", title: "Robot Arm Link", text: "Transform from joint i to joint i+1:<br><br><strong style='color: var(--accent);'>Tᵢ₊₁ = Tᵢ · Aᵢ</strong><br><br>Where Aᵢ is the DH transform for link i.", related: ["DH Parameters", "Forward Kinematics"] }
+                ],
+                prereqs: [{ name: "Rotation Matrices", status: "Required" }, { name: "Linear Algebra", status: "Mastered" }],
+                unlocks: [{ name: "Forward Kinematics", status: "Locked" }, { name: "Camera Calibration", status: "Locked" }]
+            },
+            "forward kinematics": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What is Forward Kinematics?", text: "Given joint angles, compute the end-effector pose. It maps from joint space (θ₁, θ₂, ..., θₙ) to task space (x, y, z, orientation).", related: ["Inverse Kinematics", "Joint Space"] },
+                    { type: "Formula", icon: "∑", title: "Transform Chain", text: "<strong style='color: var(--accent);'>T₀ₙ = A₁ · A₂ · A₃ · ... · Aₙ</strong><br><br>Each Aᵢ is the transform from link i-1 to link i, parameterized by joint angle θᵢ.", related: ["DH Parameters", "Homogeneous Transforms"] },
+                    { type: "Insight", icon: "◇", title: "Always Solvable", text: "Unlike inverse kinematics, forward kinematics always has a unique solution. Given joint angles, there's exactly one end-effector pose.<br><br><strong style='color: var(--accent);'>FK: Easy (multiply matrices)</strong><br><strong style='color: #c45a5a;'>IK: Hard (solve equations)</strong>", related: ["Inverse Kinematics", "Jacobian"] },
+                    { type: "Example", icon: "⟡", title: "2-Link Planar Arm", text: "End-effector position:<br><br><strong style='color: var(--accent);'>x = L₁cos(θ₁) + L₂cos(θ₁+θ₂)</strong><br><strong style='color: var(--accent);'>y = L₁sin(θ₁) + L₂sin(θ₁+θ₂)</strong>", related: ["Planar Robots", "Trigonometry"] }
+                ],
+                prereqs: [{ name: "Homogeneous Transforms", status: "Required" }, { name: "DH Parameters", status: "Required" }],
+                unlocks: [{ name: "Inverse Kinematics", status: "Locked" }, { name: "Jacobian", status: "Locked" }]
+            },
+            "inverse kinematics": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What is Inverse Kinematics?", text: "Given desired end-effector pose, compute joint angles. The inverse problem to forward kinematics—often harder and may have multiple solutions or none.", related: ["Forward Kinematics", "Workspace"] },
+                    { type: "Warning", icon: "⚠", title: "Solution Challenges", text: "<strong style='color: #c45a5a;'>Multiple Solutions:</strong> Elbow up vs elbow down<br><br><strong style='color: #c45a5a;'>No Solution:</strong> Target outside workspace<br><br><strong style='color: #c45a5a;'>Singularities:</strong> Infinite solutions at certain poses", related: ["Singularities", "Workspace Analysis"] },
+                    { type: "Insight", icon: "◇", title: "Solution Methods", text: "<strong style='color: var(--accent);'>Analytical:</strong> Closed-form for simple robots<br><br><strong style='color: var(--accent);'>Numerical:</strong> Jacobian-based iteration<br><br><strong style='color: var(--accent);'>Geometric:</strong> Using triangles and circles", related: ["Jacobian", "Newton-Raphson"] },
+                    { type: "Example", icon: "⟡", title: "2-Link IK Solution", text: "Using law of cosines:<br><br><strong style='color: var(--accent);'>θ₂ = ±acos((x²+y²-L₁²-L₂²)/(2L₁L₂))</strong><br><br>± gives elbow-up and elbow-down solutions.", related: ["Law of Cosines", "Planar Robots"] }
+                ],
+                prereqs: [{ name: "Forward Kinematics", status: "Required" }, { name: "Jacobian", status: "Recommended" }],
+                unlocks: [{ name: "Motion Planning", status: "Locked" }, { name: "Trajectory Generation", status: "Locked" }]
+            },
+            "jacobian": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What is the Jacobian?", text: "A matrix of partial derivatives relating joint velocities to end-effector velocities. It's the key to velocity kinematics and force analysis.", related: ["Partial Derivatives", "Velocity Kinematics"] },
+                    { type: "Formula", icon: "∑", title: "Velocity Relationship", text: "<strong style='color: var(--accent);'>ẋ = J(θ) · θ̇</strong><br><br>ẋ = end-effector velocity (6×1)<br>J = Jacobian matrix (6×n)<br>θ̇ = joint velocities (n×1)", related: ["Matrix Multiplication", "Velocity Vectors"] },
+                    { type: "Insight", icon: "◇", title: "The Swiss Army Knife", text: "The Jacobian enables:<br><br>• Velocity control<br>• Force/torque mapping: τ = Jᵀf<br>• Singularity detection: det(J) = 0<br>• Numerical IK: Δθ = J⁺Δx", related: ["Inverse Kinematics", "Force Control"] },
+                    { type: "Warning", icon: "⚠", title: "Singularities", text: "When det(J) = 0, the robot loses mobility in some direction. Near singularities:<br><br>• Joint velocities → infinity<br>• Control becomes unstable<br>• Solutions become ill-conditioned", related: ["Singularities", "Condition Number"] }
+                ],
+                prereqs: [{ name: "Forward Kinematics", status: "Required" }, { name: "Calculus", status: "Mastered" }],
+                unlocks: [{ name: "Velocity Control", status: "Locked" }, { name: "Force Control", status: "Locked" }]
+            },
+            "linear algebra": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "Linear Algebra in Robotics", text: "The mathematical foundation for representing positions, orientations, and transformations. Vectors and matrices are the language of robotics.", related: ["Vectors", "Matrices", "Transformations"] },
+                    { type: "Formula", icon: "∑", title: "Key Operations", text: "<strong style='color: var(--accent);'>Dot Product:</strong> a·b = |a||b|cos(θ)<br><br><strong style='color: var(--accent);'>Cross Product:</strong> a×b = |a||b|sin(θ)n̂<br><br><strong style='color: var(--accent);'>Matrix Multiply:</strong> (AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ", related: ["Vector Operations", "Matrix Operations"] },
+                    { type: "Insight", icon: "◇", title: "Why It Matters", text: "Everything in robotics uses linear algebra:<br><br>• Positions → Vectors<br>• Rotations → Matrices<br>• Transforms → 4×4 Matrices<br>• Control → Matrix equations<br>• Vision → Projections", related: ["Rotation Matrices", "Homogeneous Transforms"] }
+                ],
+                prereqs: [],
+                unlocks: [{ name: "Rotation Matrices", status: "Unlocked" }, { name: "Coordinate Frames", status: "Unlocked" }]
+            },
+            "coordinate frames": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What is a Coordinate Frame?", text: "A reference system with an origin and three orthogonal axes (X, Y, Z). Robotics uses multiple frames: world, base, tool, camera, etc.", related: ["Right-Hand Rule", "Basis Vectors"] },
+                    { type: "Insight", icon: "◇", title: "Frame Conventions", text: "<strong style='color: var(--accent);'>World Frame:</strong> Fixed, global reference<br><br><strong style='color: var(--accent);'>Base Frame:</strong> Robot's mounting point<br><br><strong style='color: var(--accent);'>Tool Frame:</strong> End-effector<br><br><strong style='color: var(--accent);'>Camera Frame:</strong> Sensor viewpoint", related: ["Transformations", "Calibration"] },
+                    { type: "Warning", icon: "⚠", title: "Convention Confusion", text: "Different fields use different conventions:<br><br>• Robotics: Z-up or Z-forward<br>• Graphics: Y-up<br>• Aviation: NED (North-East-Down)<br><br><strong style='color: #c45a5a;'>Always verify frame conventions!</strong>", related: ["ROS Conventions", "URDF"] }
+                ],
+                prereqs: [{ name: "Linear Algebra", status: "Mastered" }],
+                unlocks: [{ name: "Rotation Matrices", status: "Unlocked" }, { name: "Homogeneous Transforms", status: "Unlocked" }]
+            },
+            "pid control": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What is PID Control?", text: "A feedback control algorithm using Proportional, Integral, and Derivative terms to minimize error between desired and actual states.", related: ["Feedback Control", "Error Signal"] },
+                    { type: "Formula", icon: "∑", title: "PID Equation", text: "<strong style='color: var(--accent);'>u(t) = Kₚe(t) + Kᵢ∫e(τ)dτ + Kᵈ(de/dt)</strong><br><br>Kₚ = Proportional gain<br>Kᵢ = Integral gain<br>Kᵈ = Derivative gain", related: ["Transfer Functions", "Stability"] },
+                    { type: "Insight", icon: "◇", title: "What Each Term Does", text: "<strong style='color: var(--accent);'>P:</strong> Reacts to current error (spring)<br><br><strong style='color: var(--accent);'>I:</strong> Eliminates steady-state error (accumulator)<br><br><strong style='color: var(--accent);'>D:</strong> Dampens oscillations (damper)", related: ["Damping", "Steady-State Error"] },
+                    { type: "Example", icon: "⟡", title: "Tuning Guidelines", text: "<strong style='color: var(--accent);'>Start with P only:</strong> Increase until oscillation<br><br><strong style='color: var(--accent);'>Add D:</strong> Dampen the oscillation<br><br><strong style='color: var(--accent);'>Add I:</strong> Remove steady-state error (use sparingly!)", related: ["Ziegler-Nichols", "Manual Tuning"] }
+                ],
+                prereqs: [{ name: "Calculus", status: "Mastered" }, { name: "Dynamics", status: "Required" }],
+                unlocks: [{ name: "Trajectory Tracking", status: "Locked" }, { name: "Force Control", status: "Locked" }]
+            },
+            "trajectory generation": {
+                fragments: [
+                    { type: "Definition", icon: "△", title: "What is Trajectory Generation?", text: "Creating smooth, time-parameterized paths for robot motion. A trajectory specifies position, velocity, and acceleration at each time instant.", related: ["Path Planning", "Motion Profiles"] },
+                    { type: "Formula", icon: "∑", title: "Polynomial Trajectories", text: "<strong style='color: var(--accent);'>Cubic:</strong> q(t) = a₀ + a₁t + a₂t² + a₃t³<br><br><strong style='color: var(--accent);'>Quintic:</strong> q(t) = a₀ + a₁t + ... + a₅t⁵<br><br>Quintic allows specifying acceleration at endpoints.", related: ["Polynomial Interpolation", "Splines"] },
+                    { type: "Insight", icon: "◇", title: "Smooth Motion Matters", text: "Jerky motion causes:<br><br>• Mechanical wear<br>• Vibrations<br>• Inaccurate tracking<br>• Safety hazards<br><br><strong style='color: var(--accent);'>Minimize jerk (d³q/dt³) for smooth motion.</strong>", related: ["Jerk Limits", "S-Curve Profiles"] }
+                ],
+                prereqs: [{ name: "Inverse Kinematics", status: "Required" }, { name: "Calculus", status: "Mastered" }],
+                unlocks: [{ name: "Trajectory Tracking", status: "Locked" }, { name: "Time-Optimal Control", status: "Locked" }]
+            }
+        };
+
+        // Default fragment data for concepts without specific data
+        const DEFAULT_CONCEPT = {
+            fragments: [{ type: "Info", icon: "◇", title: "Content Coming Soon", text: "This concept is being developed.", related: [] }],
+            prereqs: [],
+            unlocks: []
+        };
+
+        // ============================================
+        // STATE
+        // ============================================
+        let currentLayer = null;
+        let currentConcept = null;
+        let selectedNode = null;
+        let activeFragmentNode = null;
+        let isAnimating = false;
+
+        // ============================================
+        // ELEMENTS
+        // ============================================
+        const libraryView = document.getElementById('library-view');
+        const libraryHeader = document.getElementById('libraryHeader');
+        const layerDots = document.getElementById('layerDots');
+        const ringGlow = document.getElementById('ringGlow');
+        const fuse = document.getElementById('fuse');
+        const ripple = document.getElementById('ripple');
+        const hubIcon = document.getElementById('hubIcon');
+        const layerName = document.getElementById('layerName');
+        const trailLine = document.getElementById('trailLine');
+
+        const conceptView = document.getElementById('concept-view');
+        const conceptBack = document.getElementById('conceptBack');
+        const conceptHeaderTitle = document.getElementById('conceptHeaderTitle');
+        const conceptHeaderMeta = document.getElementById('conceptHeaderMeta');
+        const conceptSpine = document.getElementById('conceptSpine');
+        const conceptTower = document.getElementById('conceptTower');
+        const towerView = document.getElementById('towerView');
+
+        const detailPanel = document.getElementById('detailPanel');
+        const detailBack = document.getElementById('detailBack');
+
+        // Constants
+        const RING_RADIUS = 220;
+        const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+        const CENTER = 250;
+        const NODE_ORBIT = 220;
+        const CONTAINER_CENTER = 325;
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        function init() {
+            // Create layer dots
+            for (let i = 1; i <= 7; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'layer-dot';
+                dot.onclick = () => selectLayer(i);
+                dot.onmouseenter = () => {
+                    layerName.innerHTML = `<span class="layer-num">${i}</span> · ${LAYERS[i].name}`;
+                    layerName.classList.add('visible');
+                };
+                dot.onmouseleave = () => {
+                    if (currentLayer) {
+                        layerName.innerHTML = `<span class="layer-num">${currentLayer}</span> · ${LAYERS[currentLayer].name}`;
+                        layerName.classList.add('visible');
+                    } else {
+                        layerName.classList.remove('visible');
+                    }
+                };
+                layerDots.appendChild(dot);
+            }
+
+            // Event listeners
+            conceptBack.onclick = goBackToLibrary;
+            detailBack.onclick = closeDetailPanel;
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (detailPanel.classList.contains('active')) {
+                        closeDetailPanel();
+                    } else if (conceptView.classList.contains('visible')) {
+                        goBackToLibrary();
+                    }
+                }
+            });
+        }
+
+        // ============================================
+        // LIBRARY VIEW FUNCTIONS
+        // ============================================
+        function triggerIconAnimation() {
+            hubIcon.classList.remove('animating');
+            void hubIcon.offsetWidth;
+            hubIcon.classList.add('animating');
+            hubIcon.classList.add('activated');
+            setTimeout(() => hubIcon.classList.remove('animating'), 800);
+        }
+
+        function triggerRipple() {
+            ripple.classList.remove('active');
+            void ripple.offsetWidth;
+            ripple.classList.add('active');
+        }
+
+        function selectLayer(layerNum) {
+            if (isAnimating || currentLayer === layerNum) return;
+            currentLayer = layerNum;
+
+            triggerRipple();
+            triggerIconAnimation();
+
+            document.querySelectorAll('.layer-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i + 1 === layerNum);
+            });
+
+            // Update layer name display with number
+            layerName.innerHTML = `<span class="layer-num">${layerNum}</span> · ${LAYERS[layerNum].name}`;
+            layerName.classList.add('visible');
+
+            document.querySelectorAll('.node').forEach(n => n.remove());
+            ringGlow.style.strokeDasharray = `0 ${RING_CIRCUMFERENCE}`;
+            ringGlow.classList.remove('visible');
+
+            const concepts = LAYERS[layerNum].concepts;
+            const nodes = [];
+
+            concepts.forEach((name, i) => {
+                const angle = (i / concepts.length) * 2 * Math.PI - Math.PI / 2;
+                const x = CONTAINER_CENTER + NODE_ORBIT * Math.cos(angle);
+                const y = CONTAINER_CENTER + NODE_ORBIT * Math.sin(angle);
+
+                const node = document.createElement('div');
+                node.className = 'node';
+                node.innerHTML = `<span>${name}</span>`;
+                node.style.left = x + 'px';
+                node.style.top = y + 'px';
+                node.dataset.name = name;
+                node.dataset.x = x;
+                node.dataset.y = y;
+                node.onclick = () => zoomInto(node, name);
+
+                document.querySelector('.radial-container').appendChild(node);
+                nodes.push(node);
+            });
+
+            setTimeout(() => {
+                ringGlow.classList.add('visible');
+                animateFuse(nodes);
+            }, 100);
+        }
+
+        function animateFuse(nodes) {
+            fuse.classList.add('visible');
+            const duration = 900 + nodes.length * 100;
+            const start = performance.now();
+
+            function tick(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const angle = t * 2 * Math.PI - Math.PI / 2;
+                fuse.setAttribute('cx', CENTER + RING_RADIUS * Math.cos(angle));
+                fuse.setAttribute('cy', CENTER + RING_RADIUS * Math.sin(angle));
+                ringGlow.style.strokeDasharray = `${t * RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`;
+
+                nodes.forEach((node, i) => {
+                    if (t >= (i + 0.5) / nodes.length && !node.classList.contains('visible')) {
+                        node.classList.add('visible');
+                    }
+                });
+
+                if (t < 1) requestAnimationFrame(tick);
+                else fuse.classList.remove('visible');
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function zoomInto(nodeEl, conceptName) {
+            if (isAnimating) return;
+            isAnimating = true;
+            selectedNode = nodeEl;
+            currentConcept = conceptName;
+
+            const startX = parseFloat(nodeEl.dataset.x);
+            const startY = parseFloat(nodeEl.dataset.y);
+
+            nodeEl.classList.add('selected');
+            libraryView.classList.add('zooming');
+
+            setTimeout(() => {
+                nodeEl.classList.add('flying');
+                nodeEl.style.left = CONTAINER_CENTER + 'px';
+                nodeEl.style.top = CONTAINER_CENTER + 'px';
+                animateLightTrail(startX, startY, CONTAINER_CENTER, CONTAINER_CENTER);
+            }, 300);
+
+            setTimeout(() => {
+                nodeEl.classList.remove('flying');
+                nodeEl.classList.add('zooming');
+                nodeEl.style.transform = 'translate(-50%, -50%) scale(15)';
+                nodeEl.style.opacity = '0';
+            }, 800);
+
+            setTimeout(() => {
+                libraryView.classList.add('hidden');
+                libraryHeader.style.opacity = '0';
+                trailLine.style.opacity = '0';
+                renderConceptView(conceptName);
+                conceptView.classList.add('visible');
+                isAnimating = false;
+            }, 1400);
+        }
+
+        function animateLightTrail(x1, y1, x2, y2) {
+            trailLine.setAttribute('x1', x1);
+            trailLine.setAttribute('y1', y1);
+            trailLine.setAttribute('x2', x2);
+            trailLine.setAttribute('y2', y2);
+
+            const length = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+            trailLine.style.opacity = '1';
+            trailLine.style.strokeDasharray = `${length}`;
+            trailLine.style.strokeDashoffset = `${length}`;
+            trailLine.style.transition = 'none';
+            trailLine.getBoundingClientRect();
+            trailLine.style.transition = 'stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            trailLine.style.strokeDashoffset = '0';
+
+            setTimeout(() => {
+                trailLine.style.transition = 'opacity 0.3s ease';
+                trailLine.style.opacity = '0';
+            }, 450);
+        }
+
+        // ============================================
+        // CONCEPT VIEW FUNCTIONS
+        // ============================================
+        function renderConceptView(conceptName) {
+            const key = conceptName.toLowerCase();
+            const data = CONCEPT_DATA[key] || DEFAULT_CONCEPT;
+            const layerName = LAYERS[currentLayer].name;
+
+            conceptHeaderTitle.textContent = conceptName;
+            conceptHeaderMeta.textContent = `Layer ${currentLayer} · ${layerName}`;
+
+            // Build tower content
+            let html = '';
+
+            // Fragments
+            data.fragments.forEach((f, i) => {
+                html += `
+                    <div class="fragment-node" data-fragment-index="${i}">
+                        <div class="fragment-icon-wrapper">
+                            <div class="fragment-icon">${f.icon}</div>
+                        </div>
+                        <div class="fragment-content">
+                            <div class="fragment-type">Fragment ${String(i + 1).padStart(2, '0')}</div>
+                            <div class="fragment-title">${f.type}</div>
+                            <div class="fragment-preview">${f.title}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Prerequisites
+            if (data.prereqs.length) {
+                html += `<div class="section-divider"><span>Prerequisites</span></div>`;
+                data.prereqs.forEach(p => {
+                    const isComplete = p.status === 'Mastered';
+                    html += `
+                        <div class="connection-node ${isComplete ? 'complete' : ''}">
+                            <div class="connection-icon-wrapper">
+                                <div class="connection-icon">${isComplete ? '✓' : '○'}</div>
+                            </div>
+                            <div class="connection-content">
+                                <div class="connection-name">${p.name}</div>
+                                <div class="connection-status">${p.status}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Unlocks
+            if (data.unlocks.length) {
+                html += `<div class="section-divider"><span>Unlocks</span></div>`;
+                data.unlocks.forEach(u => {
+                    html += `
+                        <div class="connection-node">
+                            <div class="connection-icon-wrapper">
+                                <div class="connection-icon">→</div>
+                            </div>
+                            <div class="connection-content">
+                                <div class="connection-name">${u.name}</div>
+                                <div class="connection-status">${u.status}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            conceptTower.innerHTML = html;
+
+            // Animate entrance
+            setTimeout(() => {
+                conceptSpine.classList.add('animate-in');
+                const allNodes = conceptTower.querySelectorAll('.fragment-node, .connection-node, .section-divider');
+                allNodes.forEach((node, index) => {
+                    setTimeout(() => node.classList.add('animate-in'), 100 + index * 120);
+                });
+
+                // Attach click handlers for fragments
+                conceptTower.querySelectorAll('.fragment-node').forEach(node => {
+                    node.addEventListener('click', () => openFragmentDetail(node, data));
+                });
+            }, 100);
+        }
+
+        function openFragmentDetail(node, conceptData) {
+            const index = parseInt(node.dataset.fragmentIndex);
+            const fragment = conceptData.fragments[index];
+
+            if (activeFragmentNode) activeFragmentNode.classList.remove('active');
+            activeFragmentNode = node;
+            node.classList.add('active');
+
+            document.getElementById('detailIcon').textContent = fragment.icon;
+            document.getElementById('detailType').textContent = fragment.type;
+            document.getElementById('detailTitle').textContent = fragment.title;
+            document.getElementById('detailText').innerHTML = fragment.text;
+
+            document.getElementById('detailRelated').innerHTML = (fragment.related || []).map(r => `
+                <div class="related-item">
+                    <div class="related-dot"></div>
+                    <div class="related-name">${r}</div>
+                </div>
+            `).join('');
+
+            detailPanel.classList.add('active');
+            towerView.classList.add('shifted');
+        }
+
+        function closeDetailPanel() {
+            detailPanel.classList.remove('active');
+            towerView.classList.remove('shifted');
+            if (activeFragmentNode) {
+                activeFragmentNode.classList.remove('active');
+                activeFragmentNode = null;
+            }
+        }
+
+        function goBackToLibrary() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            closeDetailPanel();
+            conceptView.classList.remove('visible');
+            conceptSpine.classList.remove('animate-in');
+
+            setTimeout(() => {
+                libraryView.classList.remove('hidden');
+                libraryHeader.style.opacity = '1';
+                selectedNode.classList.remove('zooming');
+                selectedNode.style.transform = 'translate(-50%, -50%) scale(1)';
+                selectedNode.style.opacity = '';
+
+                setTimeout(() => {
+                    const x = parseFloat(selectedNode.dataset.x);
+                    const y = parseFloat(selectedNode.dataset.y);
+                    animateLightTrail(CONTAINER_CENTER, CONTAINER_CENTER, x, y);
+                    selectedNode.classList.add('flying');
+                    selectedNode.style.left = x + 'px';
+                    selectedNode.style.top = y + 'px';
+
+                    setTimeout(() => {
+                        selectedNode.classList.remove('flying', 'selected');
+                        selectedNode.style.transform = '';
+                        selectedNode.style.opacity = '';
+                        libraryView.classList.remove('zooming');
+                        trailLine.style.opacity = '0';
+                        selectedNode = null;
+                        currentConcept = null;
+                        isAnimating = false;
+                    }, 500);
+                }, 100);
+            }, 300);
+        }
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicle - Dimension Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #08090c;
+            --bg-secondary: #0c0e12;
+            --bg-tertiary: #12151a;
+            --accent: #c4a35a;
+            --accent-glow: rgba(196, 163, 90, 0.3);
+            --accent-dim: rgba(196, 163, 90, 0.12);
+            --text-primary: #f0eeea;
+            --text-secondary: #b8b4ac;
+            --text-muted: #8a857c;
+            --text-dim: #5a5650;
+            --danger: #c45a5a;
+            --success: #5a8c6a;
+            --info: #5a8cc4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Effects */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(196, 163, 90, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(196, 163, 90, 0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            animation: gridPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .corner-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            top: -200px;
+            left: -200px;
+            background: var(--accent);
+            opacity: 0.15;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            animation: glowPulse 6s ease-in-out infinite;
+        }
+
+        .corner-glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            bottom: -150px;
+            right: -150px;
+            background: var(--accent);
+            opacity: 0.12;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            animation: glowPulse 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.12; transform: scale(1); }
+            50% { opacity: 0.22; transform: scale(1.15); }
+        }
+
+        /* Hexagonal pattern - 6 dimensions theme */
+        .hexagon {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.08;
+        }
+
+        .hexagon::before {
+            content: '⬡';
+            font-size: 70px;
+            color: var(--accent);
+            animation: hex-rotate 40s linear infinite;
+            display: block;
+        }
+
+        @keyframes hex-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hexagon-1 { top: 10%; right: 10%; }
+        .hexagon-2 { bottom: 18%; left: 6%; }
+        .hexagon-2::before { animation-duration: 50s; animation-direction: reverse; }
+
+        /* Measurement tick marks */
+        .tick-marks {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        .tick-marks::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--accent) 0px,
+                var(--accent) 2px,
+                transparent 2px,
+                transparent 10px
+            );
+        }
+
+        .tick-1 { top: 20%; left: 5%; transform: rotate(15deg); }
+        .tick-2 { bottom: 30%; right: 8%; transform: rotate(-20deg); }
+        .tick-3 { top: 60%; left: 3%; transform: rotate(45deg); }
+
+        /* Radiating axis lines */
+        .axis-line {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            width: 1px;
+            height: 150px;
+            background: linear-gradient(to bottom, rgba(196, 163, 90, 0.15), transparent);
+            opacity: 0.8;
+        }
+
+        .axis-1 { top: 5%; left: 15%; transform: rotate(30deg); }
+        .axis-2 { top: 10%; left: 25%; transform: rotate(60deg); }
+        .axis-3 { bottom: 10%; right: 15%; transform: rotate(-45deg); }
+
+        /* Gauge circles */
+        .gauge-circle {
+            position: fixed;
+            border: 1px solid rgba(196, 163, 90, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .gauge-1 {
+            width: 180px;
+            height: 180px;
+            top: 5%;
+            left: 3%;
+            border-style: dashed;
+            animation: gauge-pulse 6s ease-in-out infinite;
+        }
+
+        .gauge-2 {
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            right: 5%;
+            animation: gauge-pulse 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes gauge-pulse {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.25; transform: scale(1.05); }
+        }
+
+        /* Dimension labels floating */
+        .dim-label {
+            position: fixed;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--accent);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+            text-transform: uppercase;
+            animation: label-fade 10s ease-in-out infinite;
+        }
+
+        .dim-label-1 { top: 15%; left: 8%; }
+        .dim-label-2 { top: 45%; right: 5%; animation-delay: 3s; }
+        .dim-label-3 { bottom: 25%; left: 4%; animation-delay: 6s; }
+
+        @keyframes label-fade {
+            0%, 100% { opacity: 0.08; }
+            50% { opacity: 0.18; }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.5;
+            box-shadow: 0 0 6px var(--accent);
+            animation: particleFloat 20s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            background: linear-gradient(to bottom, var(--bg-void) 60%, transparent);
+            z-index: 100;
+        }
+
+        .header-back {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeSlideIn 0.6s ease forwards;
+        }
+
+        .header-back:hover {
+            text-shadow: 0 0 20px var(--accent-glow);
+            transform: translateX(-5px);
+        }
+
+        .header-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            opacity: 0;
+            animation: fadeSlideDown 0.8s ease 0.2s forwards;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--accent);
+            text-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .header-subtitle {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* View Tabs */
+        .view-tabs {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            opacity: 0;
+            animation: fadeSlideIn 0.6s ease 0.4s forwards;
+        }
+
+        .view-tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--text-dim);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .view-tab:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        .view-tab.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .view-tab-icon {
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+
+        .view-tab:hover .view-tab-icon {
+            transform: scale(1.2);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        /* Left: Radar + Dimensions */
+        .profile-section {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.4s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Radar chart */
+        .radar-container {
+            width: 380px;
+            height: 380px;
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .radar-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .radar-ring {
+            fill: none;
+            stroke: var(--text-dim);
+            stroke-width: 1;
+            opacity: 0;
+            animation: ringFadeIn 0.8s ease forwards;
+        }
+
+        .radar-ring:nth-child(1) { animation-delay: 0.5s; }
+        .radar-ring:nth-child(2) { animation-delay: 0.6s; }
+        .radar-ring:nth-child(3) { animation-delay: 0.7s; }
+        .radar-ring:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes ringFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .radar-axis {
+            stroke: var(--text-dim);
+            stroke-width: 1;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: axisReveal 0.8s ease 0.9s forwards;
+        }
+
+        @keyframes axisReveal {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .radar-shape {
+            fill: var(--accent);
+            fill-opacity: 0;
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            filter: drop-shadow(0 0 15px var(--accent-glow));
+            animation: shapeReveal 1.5s ease 1.2s forwards;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .radar-shape.morphing {
+            stroke-dasharray: none;
+            stroke-dashoffset: 0;
+        }
+
+        @keyframes shapeReveal {
+            0% { stroke-dashoffset: 1000; fill-opacity: 0; }
+            70% { fill-opacity: 0; }
+            100% { stroke-dashoffset: 0; fill-opacity: 0.2; }
+        }
+
+        .radar-point {
+            fill: var(--accent);
+            filter: drop-shadow(0 0 6px var(--accent));
+            opacity: 0;
+            transform-origin: center;
+            animation: pointPop 0.4s ease forwards, pointPulse 2s ease-in-out infinite;
+            transition: cx 0.8s cubic-bezier(0.4, 0, 0.2, 1), cy 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .radar-point:nth-child(7) { animation-delay: 1.8s, 2.2s; }
+        .radar-point:nth-child(8) { animation-delay: 1.9s, 2.3s; }
+        .radar-point:nth-child(9) { animation-delay: 2.0s, 2.4s; }
+        .radar-point:nth-child(10) { animation-delay: 2.1s, 2.5s; }
+        .radar-point:nth-child(11) { animation-delay: 2.2s, 2.6s; }
+        .radar-point:nth-child(12) { animation-delay: 2.3s, 2.7s; }
+
+        @keyframes pointPop {
+            0% { opacity: 0; r: 0; }
+            50% { r: 8; }
+            100% { opacity: 1; r: 6; }
+        }
+
+        @keyframes pointPulse {
+            0%, 100% { r: 6; filter: drop-shadow(0 0 6px var(--accent)); }
+            50% { r: 7; filter: drop-shadow(0 0 12px var(--accent)); }
+        }
+
+        .radar-label {
+            font-size: 11px;
+            font-weight: 600;
+            fill: var(--text-secondary);
+            text-anchor: middle;
+            opacity: 0;
+            animation: labelFade 0.5s ease forwards;
+        }
+
+        .radar-label:nth-of-type(1) { animation-delay: 2.4s; }
+        .radar-label:nth-of-type(2) { animation-delay: 2.5s; }
+        .radar-label:nth-of-type(3) { animation-delay: 2.6s; }
+        .radar-label:nth-of-type(4) { animation-delay: 2.7s; }
+        .radar-label:nth-of-type(5) { animation-delay: 2.8s; }
+        .radar-label:nth-of-type(6) { animation-delay: 2.9s; }
+
+        @keyframes labelFade {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .radar-value {
+            font-size: 12px;
+            font-weight: 700;
+            fill: var(--accent);
+            text-anchor: middle;
+            opacity: 0;
+            animation: valuePop 0.4s ease forwards;
+        }
+
+        .radar-value:nth-of-type(1) { animation-delay: 2.5s; }
+        .radar-value:nth-of-type(2) { animation-delay: 2.6s; }
+        .radar-value:nth-of-type(3) { animation-delay: 2.7s; }
+        .radar-value:nth-of-type(4) { animation-delay: 2.8s; }
+        .radar-value:nth-of-type(5) { animation-delay: 2.9s; }
+        .radar-value:nth-of-type(6) { animation-delay: 3.0s; }
+
+        @keyframes valuePop {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Center glow effect */
+        .radar-center-glow {
+            fill: var(--accent);
+            opacity: 0.1;
+            animation: centerPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes centerPulse {
+            0%, 100% { opacity: 0.1; r: 20; }
+            50% { opacity: 0.2; r: 30; }
+        }
+
+        /* Dimension bars */
+        .dimensions-grid {
+            width: 100%;
+            max-width: 550px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .dimension-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: rowSlideIn 0.6s ease forwards;
+        }
+
+        .dimension-row:nth-child(1) { animation-delay: 2.6s; }
+        .dimension-row:nth-child(2) { animation-delay: 2.7s; }
+        .dimension-row:nth-child(3) { animation-delay: 2.8s; }
+        .dimension-row:nth-child(4) { animation-delay: 2.9s; }
+        .dimension-row:nth-child(5) { animation-delay: 3.0s; }
+        .dimension-row:nth-child(6) { animation-delay: 3.1s; }
+
+        @keyframes rowSlideIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .dimension-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            border: 1px solid var(--text-dim);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .dimension-row:hover .dimension-icon {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+            transform: scale(1.1);
+        }
+
+        .dimension-label {
+            width: 130px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .dimension-row:hover .dimension-label {
+            color: var(--text-primary);
+        }
+
+        .dimension-bar {
+            flex: 1;
+            height: 10px;
+            background: var(--bg-tertiary);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--text-dim);
+        }
+
+        .dimension-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #d4b86a);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px var(--accent-glow);
+            position: relative;
+        }
+
+        .dimension-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .dimension-fill.below-threshold {
+            background: linear-gradient(90deg, var(--danger), #d47a7a);
+        }
+
+        .dimension-threshold {
+            position: absolute;
+            top: -4px;
+            bottom: -4px;
+            width: 2px;
+            background: var(--text-primary);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .dimension-threshold::before {
+            content: 'Target';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 8px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .dimension-row:hover .dimension-threshold::before {
+            opacity: 1;
+        }
+
+        .dimension-value {
+            width: 55px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            text-align: right;
+            transition: all 0.3s ease;
+        }
+
+        .dimension-value.below {
+            color: var(--danger);
+        }
+
+        .dimension-row:hover .dimension-value {
+            transform: scale(1.1);
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        /* Right: Concept breakdown */
+        .concepts-panel {
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--accent-dim);
+            padding: 40px 25px;
+            overflow-y: auto;
+            opacity: 0;
+            animation: panelSlideIn 0.8s ease 0.6s forwards;
+        }
+
+        .concepts-panel::-webkit-scrollbar {
+            display: none;
+        }
+
+        @keyframes panelSlideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .panel-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-dim), transparent);
+        }
+
+        .concept-card {
+            background: var(--bg-tertiary);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--accent-dim);
+            transform: translateX(8px);
+        }
+
+        .concept-card:hover::before {
+            opacity: 0.5;
+        }
+
+        .concept-card.selected {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow), inset 0 0 30px var(--accent-dim);
+        }
+
+        .concept-card.selected::before {
+            opacity: 1;
+        }
+
+        .concept-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .concept-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .concept-state {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            animation: statePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes statePulse {
+            0%, 100% { box-shadow: 0 0 0 transparent; }
+            50% { box-shadow: 0 0 10px currentColor; }
+        }
+
+        .concept-state.operational {
+            background: rgba(90, 140, 106, 0.2);
+            color: var(--success);
+        }
+
+        .concept-state.testing {
+            background: rgba(196, 163, 90, 0.2);
+            color: var(--accent);
+        }
+
+        .concept-state.learning {
+            background: rgba(90, 140, 196, 0.2);
+            color: var(--info);
+        }
+
+        .concept-dims {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .concept-dim {
+            text-align: center;
+            padding: 10px 8px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .concept-card:hover .concept-dim {
+            border-color: var(--text-dim);
+        }
+
+        .concept-dim-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .concept-dim-value.low {
+            color: var(--danger);
+        }
+
+        .concept-card:hover .concept-dim-value {
+            transform: scale(1.1);
+        }
+
+        .concept-dim-label {
+            font-size: 8px;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* Insight box */
+        .insight-box {
+            background: var(--bg-tertiary);
+            border-left: 3px solid var(--accent);
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 0 10px 10px 0;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: insightReveal 0.8s ease 1s forwards;
+        }
+
+        @keyframes insightReveal {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .insight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+            animation: insightGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes insightGlow {
+            0%, 100% { box-shadow: 0 0 10px var(--accent); }
+            50% { box-shadow: 0 0 25px var(--accent); }
+        }
+
+        .insight-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .insight-title {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .insight-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .insight-text strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Trial Label */
+        .trial-label {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 1s ease 3s forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .concepts-panel {
+                border-left: none;
+                border-top: 1px solid var(--accent-dim);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="corner-glow"></div>
+    <div class="corner-glow-2"></div>
+
+    <!-- Hexagonal patterns -->
+    <div class="hexagon hexagon-1"></div>
+    <div class="hexagon hexagon-2"></div>
+
+    <!-- Gauge circles -->
+    <div class="gauge-circle gauge-1"></div>
+    <div class="gauge-circle gauge-2"></div>
+
+    <!-- Radiating axes -->
+    <div class="axis-line axis-1"></div>
+    <div class="axis-line axis-2"></div>
+
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <header class="header">
+        <a href="../../../courtyard.html" class="header-back">← COURTYARD</a>
+        <div class="header-center">
+            <div class="header-title">Chronicle</div>
+            <div class="header-subtitle">Your Dimension Profile</div>
+        </div>
+        <div class="view-tabs">
+            <a href="../index.html" class="view-tab">
+                <span class="view-tab-icon">◉</span>
+                <span>Timeline</span>
+            </a>
+            <a href="dimensions.html" class="view-tab active">
+                <span class="view-tab-icon">◈</span>
+                <span>Dimensions</span>
+            </a>
+            <a href="layers.html" class="view-tab">
+                <span class="view-tab-icon">▤</span>
+                <span>Layers</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="profile-section">
+            <!-- Radar Chart -->
+            <div class="radar-container">
+                <svg class="radar-bg" viewBox="0 0 380 380">
+                    <!-- Center glow -->
+                    <circle class="radar-center-glow" cx="190" cy="190" r="20" />
+
+                    <!-- Rings -->
+                    <circle class="radar-ring" cx="190" cy="190" r="150" />
+                    <circle class="radar-ring" cx="190" cy="190" r="112" />
+                    <circle class="radar-ring" cx="190" cy="190" r="75" />
+                    <circle class="radar-ring" cx="190" cy="190" r="37" />
+
+                    <!-- Axes -->
+                    <line class="radar-axis" x1="190" y1="40" x2="190" y2="340" />
+                    <line class="radar-axis" x1="60" y1="115" x2="320" y2="265" />
+                    <line class="radar-axis" x1="60" y1="265" x2="320" y2="115" />
+
+                    <!-- Data shape (hexagon based on scores) -->
+                    <polygon class="radar-shape" id="radarShape" points="
+                        190,52
+                        302,115
+                        295,258
+                        190,310
+                        92,251
+                        85,122
+                    " />
+
+                    <!-- Points -->
+                    <circle class="radar-point" cx="190" cy="52" r="6" />
+                    <circle class="radar-point" cx="302" cy="115" r="6" />
+                    <circle class="radar-point" cx="295" cy="258" r="6" />
+                    <circle class="radar-point" cx="190" cy="310" r="6" />
+                    <circle class="radar-point" cx="92" cy="251" r="6" />
+                    <circle class="radar-point" cx="85" cy="122" r="6" />
+
+                    <!-- Labels -->
+                    <text class="radar-label" x="190" y="22">MECHANISM</text>
+                    <text class="radar-value" x="190" y="70">92%</text>
+
+                    <text class="radar-label" x="340" y="115">COMPONENT</text>
+                    <text class="radar-value" x="288" y="100">85%</text>
+
+                    <text class="radar-label" x="340" y="275">TRANSFER</text>
+                    <text class="radar-value" x="280" y="272">78%</text>
+
+                    <text class="radar-label" x="190" y="365">SOLVE</text>
+                    <text class="radar-value" x="190" y="325">80%</text>
+
+                    <text class="radar-label" x="40" y="275">MISCONCEPTION</text>
+                    <text class="radar-value" x="108" y="266">65%</text>
+
+                    <text class="radar-label" x="40" y="115">BUILD</text>
+                    <text class="radar-value" x="100" y="138">72%</text>
+                </svg>
+            </div>
+
+            <!-- Dimension bars -->
+            <div class="dimensions-grid">
+                <div class="dimension-row" data-value="92">
+                    <div class="dimension-icon">🔬</div>
+                    <div class="dimension-label">Mechanism Trace</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" data-width="92%"></div>
+                        <div class="dimension-threshold" style="left: 80%"></div>
+                    </div>
+                    <div class="dimension-value">92%</div>
+                </div>
+                <div class="dimension-row" data-value="85">
+                    <div class="dimension-icon">🧩</div>
+                    <div class="dimension-label">Component Role</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" data-width="85%"></div>
+                        <div class="dimension-threshold" style="left: 80%"></div>
+                    </div>
+                    <div class="dimension-value">85%</div>
+                </div>
+                <div class="dimension-row" data-value="78">
+                    <div class="dimension-icon">🔄</div>
+                    <div class="dimension-label">Transfer</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill below-threshold" data-width="78%"></div>
+                        <div class="dimension-threshold" style="left: 80%"></div>
+                    </div>
+                    <div class="dimension-value below">78%</div>
+                </div>
+                <div class="dimension-row" data-value="80">
+                    <div class="dimension-icon">🎯</div>
+                    <div class="dimension-label">Solve</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" data-width="80%"></div>
+                        <div class="dimension-threshold" style="left: 80%"></div>
+                    </div>
+                    <div class="dimension-value">80%</div>
+                </div>
+                <div class="dimension-row" data-value="65">
+                    <div class="dimension-icon">🛡️</div>
+                    <div class="dimension-label">Misconception</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill below-threshold" data-width="65%"></div>
+                        <div class="dimension-threshold" style="left: 80%"></div>
+                    </div>
+                    <div class="dimension-value below">65%</div>
+                </div>
+                <div class="dimension-row" data-value="72">
+                    <div class="dimension-icon">🔧</div>
+                    <div class="dimension-label">Build</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill below-threshold" data-width="72%"></div>
+                        <div class="dimension-threshold" style="left: 80%"></div>
+                    </div>
+                    <div class="dimension-value below">72%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Concepts Panel -->
+        <div class="concepts-panel">
+            <div class="panel-title">By Concept</div>
+
+            <div class="concept-card selected" data-concept="rotation_matrices">
+                <div class="concept-header">
+                    <div class="concept-name">Rotation Matrices</div>
+                    <div class="concept-state testing">Testing</div>
+                </div>
+                <div class="concept-dims">
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">88</div>
+                        <div class="concept-dim-label">Mech</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">82</div>
+                        <div class="concept-dim-label">Comp</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value low">75</div>
+                        <div class="concept-dim-label">Trans</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">80</div>
+                        <div class="concept-dim-label">Solve</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value low">68</div>
+                        <div class="concept-dim-label">Misc</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value low">70</div>
+                        <div class="concept-dim-label">Build</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card" data-concept="linear_algebra">
+                <div class="concept-header">
+                    <div class="concept-name">Linear Algebra</div>
+                    <div class="concept-state operational">Operational</div>
+                </div>
+                <div class="concept-dims">
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">95</div>
+                        <div class="concept-dim-label">Mech</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">90</div>
+                        <div class="concept-dim-label">Comp</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">88</div>
+                        <div class="concept-dim-label">Trans</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">85</div>
+                        <div class="concept-dim-label">Solve</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">82</div>
+                        <div class="concept-dim-label">Misc</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">80</div>
+                        <div class="concept-dim-label">Build</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card" data-concept="euler_angles">
+                <div class="concept-header">
+                    <div class="concept-name">Euler Angles</div>
+                    <div class="concept-state learning">Learning</div>
+                </div>
+                <div class="concept-dims">
+                    <div class="concept-dim">
+                        <div class="concept-dim-value">78</div>
+                        <div class="concept-dim-label">Mech</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value low">72</div>
+                        <div class="concept-dim-label">Comp</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value low">65</div>
+                        <div class="concept-dim-label">Trans</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value low">70</div>
+                        <div class="concept-dim-label">Solve</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value low">55</div>
+                        <div class="concept-dim-label">Misc</div>
+                    </div>
+                    <div class="concept-dim">
+                        <div class="concept-dim-value low">60</div>
+                        <div class="concept-dim-label">Build</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-icon">💡</div>
+                <div class="insight-title">Profile Insight</div>
+                <div class="insight-text">
+                    Your <strong>Mechanism Trace</strong> is your strongest dimension - you understand how things work. Focus on <strong>Misconception Resistance</strong> through BREAK IT gates to reach operational mastery faster.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="trial-label">Dimension Profile</div>
+
+    <script>
+        // ============================================
+        // CONCEPT DATA
+        // ============================================
+        const conceptData = {
+            rotation_matrices: {
+                name: "Rotation Matrices",
+                dimensions: { mechanism: 88, component: 82, transfer: 75, solve: 80, misconception: 68, build: 70 }
+            },
+            linear_algebra: {
+                name: "Linear Algebra",
+                dimensions: { mechanism: 95, component: 90, transfer: 88, solve: 85, misconception: 82, build: 80 }
+            },
+            euler_angles: {
+                name: "Euler Angles",
+                dimensions: { mechanism: 78, component: 72, transfer: 65, solve: 70, misconception: 55, build: 60 }
+            },
+            overall: {
+                name: "Overall",
+                dimensions: { mechanism: 92, component: 85, transfer: 78, solve: 80, misconception: 65, build: 72 }
+            }
+        };
+
+        // Radar chart geometry
+        const CENTER = 190;
+        const MAX_RADIUS = 150;
+        const ANGLES = [
+            -Math.PI / 2,           // Top (Mechanism)
+            -Math.PI / 6,           // Top-right (Component)
+            Math.PI / 6,            // Bottom-right (Transfer)
+            Math.PI / 2,            // Bottom (Solve)
+            5 * Math.PI / 6,        // Bottom-left (Misconception)
+            7 * Math.PI / 6         // Top-left (Build)
+        ];
+
+        // ============================================
+        // CALCULATE RADAR POINTS
+        // ============================================
+        function calculateRadarPoints(dims) {
+            const values = [dims.mechanism, dims.component, dims.transfer, dims.solve, dims.misconception, dims.build];
+            const points = values.map((val, i) => {
+                const radius = (val / 100) * MAX_RADIUS;
+                const x = CENTER + radius * Math.cos(ANGLES[i]);
+                const y = CENTER + radius * Math.sin(ANGLES[i]);
+                return { x, y };
+            });
+            return points;
+        }
+
+        function pointsToString(points) {
+            return points.map(p => `${p.x},${p.y}`).join(' ');
+        }
+
+        // ============================================
+        // UPDATE RADAR CHART
+        // ============================================
+        function updateRadar(conceptId) {
+            const data = conceptData[conceptId] || conceptData.overall;
+            const dims = data.dimensions;
+            const points = calculateRadarPoints(dims);
+
+            // Update radar shape
+            const radarShape = document.getElementById('radarShape');
+            radarShape.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            radarShape.setAttribute('points', pointsToString(points));
+
+            // Update radar points (circles)
+            const radarPoints = document.querySelectorAll('.radar-point');
+            points.forEach((p, i) => {
+                radarPoints[i].style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                radarPoints[i].setAttribute('cx', p.x);
+                radarPoints[i].setAttribute('cy', p.y);
+            });
+
+            // Update radar value labels
+            const values = [dims.mechanism, dims.component, dims.transfer, dims.solve, dims.misconception, dims.build];
+            const valueLabels = document.querySelectorAll('.radar-value');
+            valueLabels.forEach((label, i) => {
+                label.textContent = values[i] + '%';
+            });
+
+            // Update dimension bars
+            const dimensionRows = document.querySelectorAll('.dimension-row');
+            const dimKeys = ['mechanism', 'component', 'transfer', 'solve', 'misconception', 'build'];
+
+            dimensionRows.forEach((row, i) => {
+                const val = dims[dimKeys[i]];
+                const fill = row.querySelector('.dimension-fill');
+                const valueEl = row.querySelector('.dimension-value');
+
+                fill.style.width = val + '%';
+                valueEl.textContent = val + '%';
+
+                // Update below-threshold styling
+                if (val < 80) {
+                    fill.classList.add('below-threshold');
+                    valueEl.classList.add('below');
+                } else {
+                    fill.classList.remove('below-threshold');
+                    valueEl.classList.remove('below');
+                }
+            });
+
+            // Update insight text
+            updateInsight(dims);
+        }
+
+        // ============================================
+        // UPDATE INSIGHT TEXT
+        // ============================================
+        function updateInsight(dims) {
+            const dimNames = {
+                mechanism: 'Mechanism Trace',
+                component: 'Component Role',
+                transfer: 'Transfer',
+                solve: 'Solve',
+                misconception: 'Misconception Resistance',
+                build: 'Build'
+            };
+
+            // Find strongest and weakest
+            let strongest = { key: '', value: 0 };
+            let weakest = { key: '', value: 100 };
+
+            for (const [key, value] of Object.entries(dims)) {
+                if (value > strongest.value) strongest = { key, value };
+                if (value < weakest.value) weakest = { key, value };
+            }
+
+            const insightText = document.querySelector('.insight-text');
+            insightText.innerHTML = `
+                Your <strong>${dimNames[strongest.key]}</strong> is your strongest dimension at ${strongest.value}%.
+                Focus on <strong>${dimNames[weakest.key]}</strong> (${weakest.value}%) to accelerate your mastery.
+            `;
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 15) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Animate dimension bars on load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.dimension-fill').forEach(fill => {
+                    fill.style.width = fill.dataset.width;
+                });
+            }, 2800);
+        });
+
+        // Concept card selection with radar update
+        document.querySelectorAll('.concept-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.concept-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+
+                const conceptId = card.dataset.concept;
+                updateRadar(conceptId);
+            });
+        });
+    </script>
+</body>
+</html>

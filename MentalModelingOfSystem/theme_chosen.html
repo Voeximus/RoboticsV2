@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sensei Theme: Final</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-primary: #08090c;
+            --bg-secondary: #0e1014;
+            --bg-tertiary: #14171c;
+            --text-primary: #e2e0dc;
+            --text-secondary: #8a8680;
+            --text-muted: #4a4844;
+            --accent-red: #c41e3a;
+            --accent-red-glow: rgba(196, 30, 58, 0.25);
+            --accent-gold: #c4a35a;
+            --signal-blue: #3a7ca5;
+            --success: #4a8c5a;
+            --border: rgba(196, 30, 58, 0.12);
+            --grid: rgba(196, 30, 58, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 60px 70px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Subtle grid pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        /* Red accent glow */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(ellipse, var(--accent-red-glow) 0%, transparent 70%);
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .theme-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 5px;
+            color: var(--accent-red);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--accent-red);
+        }
+
+        h1 {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-red);
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 45px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2::before {
+            content: '◈';
+            font-size: 14px;
+            color: var(--accent-red);
+        }
+
+        p {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            max-width: 640px;
+        }
+
+        .muted { color: var(--text-muted); }
+
+        /* Status bar */
+        .status-bar {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+            padding: 18px 25px;
+            background: var(--bg-secondary);
+            border-left: 2px solid var(--accent-red);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-icon {
+            font-size: 14px;
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .status-data {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-label {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .status-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        /* Phase container */
+        .phase {
+            background: var(--bg-secondary);
+            padding: 35px;
+            margin: 30px 0;
+            position: relative;
+            border-left: 1px solid var(--accent-red);
+        }
+
+        .phase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -1px;
+            width: 1px;
+            height: 30px;
+            background: var(--accent-gold);
+        }
+
+        .phase-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--accent-red);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .phase-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+
+        /* Math block */
+        .math-block {
+            background: var(--bg-tertiary);
+            padding: 35px 40px;
+            margin: 30px 0;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text-primary);
+            border-left: 2px solid var(--accent-red);
+            position: relative;
+        }
+
+        .math-block::before {
+            content: 'FORMULA';
+            position: absolute;
+            top: 12px;
+            right: 20px;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        /* Gate */
+        .gate {
+            background: var(--bg-secondary);
+            padding: 35px;
+            margin: 30px 0;
+            border-left: 2px solid var(--accent-gold);
+            position: relative;
+        }
+
+        .gate-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .gate-icon {
+            font-size: 16px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .gate-title {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+        }
+
+        .gate-prompt {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            padding: 18px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            color: var(--text-primary);
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-red);
+        }
+
+        textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        button {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 14px 35px;
+            background: var(--accent-red);
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            margin-top: 18px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #a01830;
+            box-shadow: 0 5px 25px var(--accent-red-glow);
+        }
+
+        /* Color swatches */
+        .swatches {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .swatch {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 4px;
+            font-size: 7px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* Viz area */
+        .viz-container {
+            background: var(--bg-secondary);
+            padding: 28px;
+            margin: 30px 0;
+            border-left: 1px solid var(--border);
+        }
+
+        .viz-canvas {
+            background: var(--bg-primary);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            letter-spacing: 3px;
+            border: 1px solid var(--border);
+        }
+
+        .viz-controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 2px;
+            -webkit-appearance: none;
+            background: var(--bg-tertiary);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            min-width: 90px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-label">Lesson Preview</div>
+    <h1>Rotation Matrices</h1>
+    <div class="subtitle">Spatial Orientation</div>
+    <p class="muted">Transform coordinates through angular displacement</p>
+
+    <div class="status-bar">
+        <div class="status-item">
+            <span class="status-icon">◉</span>
+            <div class="status-data">
+                <span class="status-label">Status</span>
+                <span class="status-value">ACTIVE</span>
+            </div>
+        </div>
+        <div class="status-item">
+            <span class="status-icon">▸</span>
+            <div class="status-data">
+                <span class="status-label">Phase</span>
+                <span class="status-value">02 / 06</span>
+            </div>
+        </div>
+        <div class="status-item">
+            <span class="status-icon">◧</span>
+            <div class="status-data">
+                <span class="status-label">Progress</span>
+                <span class="status-value">33%</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="swatches">
+        <div class="swatch" style="background: #08090c; border: 1px solid #1a1a1a;">VOID</div>
+        <div class="swatch" style="background: #0e1014;">NIGHT</div>
+        <div class="swatch" style="background: #e2e0dc; color: #08090c;">PAPER</div>
+        <div class="swatch" style="background: #c41e3a; color: #e2e0dc;">RED</div>
+        <div class="swatch" style="background: #c4a35a; color: #08090c;">GOLD</div>
+        <div class="swatch" style="background: #3a7ca5; color: #e2e0dc;">BLUE</div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-label">Mechanism</div>
+        <h2>How Rotation Works</h2>
+        <p>Imagine holding a point in space and spinning it around an axis. The point traces a circle, but we need a way to calculate exactly where it lands after any angle of rotation.</p>
+        <p>The key insight: rotation preserves distance from the axis. A point 5 units away stays 5 units away — it just moves along a circular arc.</p>
+    </div>
+
+    <div class="math-block">
+        x' = x·cos(θ) − y·sin(θ)
+    </div>
+
+    <div class="viz-container">
+        <div class="viz-canvas">— ORBITAL DISPLAY —</div>
+        <div class="viz-controls">
+            <span class="slider-label">Angle: 45°</span>
+            <input type="range" min="0" max="360" value="45">
+        </div>
+    </div>
+
+    <div class="gate">
+        <div class="gate-header">
+            <span class="gate-icon">?</span>
+            <span class="gate-title">Response Required</span>
+        </div>
+        <div class="gate-prompt">In your own words, explain why cosine and sine appear in the rotation formula. What role does each play?</div>
+        <textarea placeholder="Compose your response..."></textarea>
+        <button>Submit</button>
+    </div>
+</body>
+</html>

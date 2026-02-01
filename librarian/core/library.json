@@ -147,6 +147,79 @@
             "format": "text",
             "file": "trigonometry.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "trig_ratios",
+            "title": "Trigonometric Ratios",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "trig_001",
+              "trig_002",
+              "trig_003",
+              "trig_004",
+              "trig_005",
+              "trig_006",
+              "trig_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "trig_unit_circle",
+            "title": "The Unit Circle",
+            "order": 2,
+            "prerequisites": [
+              "trig_ratios"
+            ],
+            "fragments": [
+              "trig_016",
+              "trig_017"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "transfer"
+            ]
+          },
+          {
+            "id": "trig_inverse",
+            "title": "Inverse Functions",
+            "order": 3,
+            "prerequisites": [
+              "trig_unit_circle"
+            ],
+            "fragments": [
+              "trig_010",
+              "trig_011"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "misconception_resistance"
+            ]
+          },
+          {
+            "id": "trig_advanced",
+            "title": "Identities & Law of Cosines",
+            "order": 4,
+            "prerequisites": [
+              "trig_unit_circle"
+            ],
+            "fragments": [
+              "trig_008",
+              "trig_009",
+              "trig_012",
+              "trig_013",
+              "trig_014",
+              "trig_015"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -287,6 +360,66 @@
             "format": "text",
             "file": "linearalgebra.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "linear_algebra_part1",
+            "title": "Linear Algebra Foundations - Part 1",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "linalg_001",
+              "linalg_002",
+              "linalg_003",
+              "linalg_004",
+              "linalg_005",
+              "linalg_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "linear_algebra_part2",
+            "title": "Linear Algebra Foundations - Part 2",
+            "order": 2,
+            "prerequisites": [
+              "linear_algebra_part1"
+            ],
+            "fragments": [
+              "linalg_007",
+              "linalg_008",
+              "linalg_009",
+              "linalg_010",
+              "linalg_011",
+              "linalg_012"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "mechanism_trace"
+            ]
+          },
+          {
+            "id": "linear_algebra_part3",
+            "title": "Linear Algebra Foundations - Part 3",
+            "order": 3,
+            "prerequisites": [
+              "linear_algebra_part2"
+            ],
+            "fragments": [
+              "linalg_013",
+              "linalg_014",
+              "linalg_015",
+              "linalg_016",
+              "linalg_017",
+              "linalg_018"
+            ],
+            "dimensions_targeted": [
+              "misconception_resistance",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -338,6 +471,40 @@
             "content": "In robotics, PCA is used for dimensionality reduction of sensor data, finding grasp orientations on point clouds, and identifying dominant motion patterns.",
             "format": "text",
             "file": "linearalgebra.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "pca_foundations",
+            "title": "Principal Component Analysis - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "pca_001",
+              "pca_002",
+              "pca_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "pca_application",
+            "title": "Principal Component Analysis - Application",
+            "order": 2,
+            "prerequisites": [
+              "pca_foundations"
+            ],
+            "fragments": [
+              "pca_003",
+              "pca_004",
+              "pca_005"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -396,6 +563,41 @@
             "format": "latex",
             "file": "statistics.tex",
             "location": "eq:conditional"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "probability_basics_foundations",
+            "title": "Probability Fundamentals - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "prob_001",
+              "prob_002",
+              "prob_003",
+              "prob_005",
+              "prob_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "probability_basics_application",
+            "title": "Probability Fundamentals - Application",
+            "order": 2,
+            "prerequisites": [
+              "probability_basics_foundations"
+            ],
+            "fragments": [
+              "prob_004",
+              "prob_007"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -463,6 +665,42 @@
             "file": "statistics.tex",
             "location": "eq:multivariate_gaussian"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "gaussian_distribution_foundations",
+            "title": "Gaussian (Normal) Distribution - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "gauss_001",
+              "gauss_003",
+              "gauss_004",
+              "gauss_005",
+              "gauss_006",
+              "gauss_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "gaussian_distribution_application",
+            "title": "Gaussian (Normal) Distribution - Application",
+            "order": 2,
+            "prerequisites": [
+              "gaussian_distribution_foundations"
+            ],
+            "fragments": [
+              "gauss_002",
+              "gauss_008"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -506,6 +744,39 @@
             "content": "Robot localization: Prior = where we think robot is. Likelihood = how probable the sensor reading is if robot were at each location. Posterior = updated position estimate.",
             "format": "text",
             "file": "statistics.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "bayes_rule_foundations",
+            "title": "Bayes' Rule - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "bayes_001",
+              "bayes_003",
+              "bayes_004"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "bayes_rule_application",
+            "title": "Bayes' Rule - Application",
+            "order": 2,
+            "prerequisites": [
+              "bayes_rule_foundations"
+            ],
+            "fragments": [
+              "bayes_002",
+              "bayes_005"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -551,6 +822,39 @@
             "content": "In robotics: each motion step adds uncertainty. Starting variance σ₀², after n steps variance ≈ nσ². This is why odometry error grows without bound—convolution of motion uncertainties.",
             "format": "text",
             "file": "statistics.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "convolution_foundations",
+            "title": "Convolution of Distributions - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "conv_001",
+              "conv_003",
+              "conv_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "convolution_application",
+            "title": "Convolution of Distributions - Application",
+            "order": 2,
+            "prerequisites": [
+              "convolution_foundations"
+            ],
+            "fragments": [
+              "conv_002",
+              "conv_004"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -617,6 +921,29 @@
             "format": "text",
             "file": "statistics.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "statistical_testing_core",
+            "title": "Statistical Significance",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "stat_001",
+              "stat_002",
+              "stat_003",
+              "stat_004",
+              "stat_005",
+              "stat_006",
+              "stat_007",
+              "stat_008"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -675,6 +1002,28 @@
             "file": "kinematics-coordinatesystems.tex",
             "location": "eq:position_vector"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "coordinate_systems_core",
+            "title": "Coordinate Systems and Frames",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "coord_001",
+              "coord_002",
+              "coord_003",
+              "coord_004",
+              "coord_005",
+              "coord_006",
+              "coord_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -683,6 +1032,13 @@
         "layer": 1,
         "chapter": "Chapter 3.1",
         "pool": [
+          {
+            "id": "rot_004",
+            "type": "intuition",
+            "content": "Since all columns are unit vectors, the rotation matrix is orthonormal. This means R⁻¹ = Rᵀ — inverting a rotation is just transposing the matrix.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
           {
             "id": "rot_001",
             "type": "definition",
@@ -702,13 +1058,6 @@
             "id": "rot_003",
             "type": "derivation",
             "content": "Each column is computed by projecting the corresponding axis onto the reference frame's axes using dot products: ^A\\hat{X}_B = (\\hat{X}_B \\cdot \\hat{X}_A, \\hat{X}_B \\cdot \\hat{Y}_A, \\hat{X}_B \\cdot \\hat{Z}_A)^T",
-            "format": "text",
-            "file": "kinematics-coordinatesystems.tex"
-          },
-          {
-            "id": "rot_004",
-            "type": "intuition",
-            "content": "Since all columns are unit vectors, the rotation matrix is orthonormal. This means R⁻¹ = Rᵀ — inverting a rotation is just transposing the matrix.",
             "format": "text",
             "file": "kinematics-coordinatesystems.tex"
           },
@@ -742,6 +1091,42 @@
             "content": "To transform a point from {B} to {A}: ^AP = ^A_BR · ^BP. The rotation matrix acts as a coordinate transformation operator.",
             "format": "text",
             "file": "kinematics-coordinatesystems.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "rotation_matrices_foundations",
+            "title": "Rotation Matrices - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "rot_004",
+              "rot_001",
+              "rot_008"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "rotation_matrices_application",
+            "title": "Rotation Matrices - Application",
+            "order": 2,
+            "prerequisites": [
+              "rotation_matrices_foundations"
+            ],
+            "fragments": [
+              "rot_002",
+              "rot_003",
+              "rot_005",
+              "rot_006",
+              "rot_007"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -810,6 +1195,42 @@
             "format": "text",
             "file": "kinematics-coordinatesystems.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "homogeneous_transforms_foundations",
+            "title": "Homogeneous Transformations - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "homo_001",
+              "homo_002",
+              "homo_007",
+              "homo_008"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "homogeneous_transforms_application",
+            "title": "Homogeneous Transformations - Application",
+            "order": 2,
+            "prerequisites": [
+              "homogeneous_transforms_foundations"
+            ],
+            "fragments": [
+              "homo_003",
+              "homo_004",
+              "homo_005",
+              "homo_006"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -868,6 +1289,28 @@
             "format": "text",
             "file": "kinematics-coordinatesystems.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "euler_angles_core",
+            "title": "Euler Angles",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "euler_001",
+              "euler_002",
+              "euler_003",
+              "euler_004",
+              "euler_005",
+              "euler_006",
+              "euler_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -876,6 +1319,27 @@
         "layer": 1,
         "chapter": "Chapter 3.1",
         "pool": [
+          {
+            "id": "quat_009",
+            "type": "intuition",
+            "content": "Quaternion intuition: The unit quaternions form a 3-sphere in 4D space. Each point on this sphere represents an orientation. q and -q represent the same rotation (double cover of SO(3)).",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "quat_008",
+            "type": "intuition",
+            "content": "Key advantage: Quaternions have no gimbal lock. They can smoothly interpolate between any two orientations (SLERP). This makes them preferred for animation and real-time control.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
+          {
+            "id": "quat_007",
+            "type": "intuition",
+            "content": "Quaternion multiplication: 16 multiplications + 12 additions. Rotation matrix multiplication: 27 multiplications + 18 additions. Quaternions are more efficient.",
+            "format": "text",
+            "file": "kinematics-coordinatesystems.tex"
+          },
           {
             "id": "quat_001",
             "type": "definition",
@@ -920,27 +1384,43 @@
             "format": "latex",
             "file": "kinematics-coordinatesystems.tex",
             "location": "eq:quat_rotation"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "quaternions_foundations",
+            "title": "Quaternions - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "quat_009",
+              "quat_008",
+              "quat_007",
+              "quat_001",
+              "quat_002",
+              "quat_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
           },
           {
-            "id": "quat_007",
-            "type": "intuition",
-            "content": "Quaternion multiplication: 16 multiplications + 12 additions. Rotation matrix multiplication: 27 multiplications + 18 additions. Quaternions are more efficient.",
-            "format": "text",
-            "file": "kinematics-coordinatesystems.tex"
-          },
-          {
-            "id": "quat_008",
-            "type": "intuition",
-            "content": "Key advantage: Quaternions have no gimbal lock. They can smoothly interpolate between any two orientations (SLERP). This makes them preferred for animation and real-time control.",
-            "format": "text",
-            "file": "kinematics-coordinatesystems.tex"
-          },
-          {
-            "id": "quat_009",
-            "type": "intuition",
-            "content": "Quaternion intuition: The unit quaternions form a 3-sphere in 4D space. Each point on this sphere represents an orientation. q and -q represent the same rotation (double cover of SO(3)).",
-            "format": "text",
-            "file": "kinematics-coordinatesystems.tex"
+            "id": "quaternions_application",
+            "title": "Quaternions - Application",
+            "order": 2,
+            "prerequisites": [
+              "quaternions_foundations"
+            ],
+            "fragments": [
+              "quat_003",
+              "quat_004",
+              "quat_006"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -998,6 +1478,28 @@
             "content": "A 2D floor robot has 3 DoF (x, y, θ) but only 2 controls (left wheel, right wheel). The mismatch means it can't move sideways directly—it's underactuated.",
             "format": "text",
             "file": "locomotion.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "degrees_of_freedom_core",
+            "title": "Degrees of Freedom",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "dof_001",
+              "dof_002",
+              "dof_003",
+              "dof_004",
+              "dof_005",
+              "dof_006",
+              "dof_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -1066,6 +1568,42 @@
             "format": "text",
             "file": "kinematics-forward.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "forward_kinematics_foundations",
+            "title": "Forward Kinematics - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "fk_001",
+              "fk_002",
+              "fk_008"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "forward_kinematics_application",
+            "title": "Forward Kinematics - Application",
+            "order": 2,
+            "prerequisites": [
+              "forward_kinematics_foundations"
+            ],
+            "fragments": [
+              "fk_003",
+              "fk_004",
+              "fk_005",
+              "fk_006",
+              "fk_007"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -1132,6 +1670,42 @@
             "format": "text",
             "file": "kinematics-forward.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "dh_parameters_foundations",
+            "title": "Denavit-Hartenberg Parameters - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "dh_001",
+              "dh_002",
+              "dh_003",
+              "dh_004",
+              "dh_008"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "dh_parameters_application",
+            "title": "Denavit-Hartenberg Parameters - Application",
+            "order": 2,
+            "prerequisites": [
+              "dh_parameters_foundations"
+            ],
+            "fragments": [
+              "dh_005",
+              "dh_006",
+              "dh_007"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -1197,6 +1771,42 @@
             "content": "Compute J by differentiating FK equations with respect to each joint variable: J = ∂f(q)/∂q. Can also be computed geometrically from joint axes and positions.",
             "format": "text",
             "file": "kinematics-differential.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "differential_kinematics_foundations",
+            "title": "Differential Kinematics - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "diff_001",
+              "diff_002",
+              "diff_003",
+              "diff_006",
+              "diff_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "differential_kinematics_application",
+            "title": "Differential Kinematics - Application",
+            "order": 2,
+            "prerequisites": [
+              "differential_kinematics_foundations"
+            ],
+            "fragments": [
+              "diff_004",
+              "diff_005",
+              "diff_008"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -1271,6 +1881,43 @@
             "file": "kinematics-differential.tex",
             "location": "eq:damped_ls"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "inverse_kinematics_foundations",
+            "title": "Inverse Kinematics - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "ik_001",
+              "ik_002",
+              "ik_003",
+              "ik_005",
+              "ik_008"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "inverse_kinematics_application",
+            "title": "Inverse Kinematics - Application",
+            "order": 2,
+            "prerequisites": [
+              "inverse_kinematics_foundations"
+            ],
+            "fragments": [
+              "ik_004",
+              "ik_006",
+              "ik_007",
+              "ik_009"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -1322,6 +1969,40 @@
             "file": "forces.tex",
             "location": "eq:manipulability"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "singularities_foundations",
+            "title": "Kinematic Singularities - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "sing_001",
+              "sing_002",
+              "sing_004",
+              "sing_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "singularities_application",
+            "title": "Kinematic Singularities - Application",
+            "order": 2,
+            "prerequisites": [
+              "singularities_foundations"
+            ],
+            "fragments": [
+              "sing_003",
+              "sing_006"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -1372,6 +2053,40 @@
             "format": "text",
             "file": "kinematics-differential.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "holonomy_foundations",
+            "title": "Holonomic and Non-Holonomic Systems - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "holo_001",
+              "holo_002",
+              "holo_005",
+              "holo_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "holonomy_application",
+            "title": "Holonomic and Non-Holonomic Systems - Application",
+            "order": 2,
+            "prerequisites": [
+              "holonomy_foundations"
+            ],
+            "fragments": [
+              "holo_003",
+              "holo_004"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -1414,6 +2129,26 @@
             "content": "Support polygon: The convex hull of all ground contact points. For a 4-wheeled robot, it's the quadrilateral connecting the wheels.",
             "format": "text",
             "file": "locomotion.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "locomotion_basics_core",
+            "title": "Locomotion Fundamentals",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "loco_001",
+              "loco_002",
+              "loco_003",
+              "loco_004",
+              "loco_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -1464,6 +2199,27 @@
             "content": "Track (continuous tread): Like infinite number of wheels. Distributes load over large area. Good for soft/uneven terrain. High friction for turning.",
             "format": "text",
             "file": "locomotion.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "wheel_types_core",
+            "title": "Wheel Types",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "wheel_001",
+              "wheel_002",
+              "wheel_003",
+              "wheel_004",
+              "wheel_005",
+              "wheel_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -1539,6 +2295,43 @@
             "format": "text",
             "file": "kinematics-differential.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "differential_drive_foundations",
+            "title": "Differential Wheel Drive - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "dd_001",
+              "dd_002",
+              "dd_003",
+              "dd_004",
+              "dd_007",
+              "dd_009"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "differential_drive_application",
+            "title": "Differential Wheel Drive - Application",
+            "order": 2,
+            "prerequisites": [
+              "differential_drive_foundations"
+            ],
+            "fragments": [
+              "dd_005",
+              "dd_006",
+              "dd_008"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -1589,6 +2382,40 @@
             "content": "Wheel encoder: Sensor measuring wheel rotation. Incremental encoders count pulses (need to track direction). Absolute encoders give position directly.",
             "format": "text",
             "file": "sensors.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "odometry_foundations",
+            "title": "Odometry - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "odo_001",
+              "odo_004",
+              "odo_005",
+              "odo_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "odometry_application",
+            "title": "Odometry - Application",
+            "order": 2,
+            "prerequisites": [
+              "odometry_foundations"
+            ],
+            "fragments": [
+              "odo_002",
+              "odo_003"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -1649,6 +2476,41 @@
             "format": "text",
             "file": "kinematics-differential.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "ackermann_steering_foundations",
+            "title": "Ackermann Steering - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "ack_001",
+              "ack_002",
+              "ack_004",
+              "ack_006",
+              "ack_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "ackermann_steering_application",
+            "title": "Ackermann Steering - Application",
+            "order": 2,
+            "prerequisites": [
+              "ackermann_steering_foundations"
+            ],
+            "fragments": [
+              "ack_003",
+              "ack_005"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -1693,6 +2555,26 @@
             "format": "text",
             "file": "kinematics-differential.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "omnidirectional_drive_core",
+            "title": "Omnidirectional Drive",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "omni_001",
+              "omni_002",
+              "omni_003",
+              "omni_004",
+              "omni_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -1721,6 +2603,23 @@
             "content": "Actuator selection trade-offs: High torque usually means low speed (and vice versa). Gearing can trade speed for torque. Size/weight constrains what's practical for a given robot.",
             "format": "text",
             "file": "actuators.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "actuators_overview_core",
+            "title": "Actuators Overview",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "act_001",
+              "act_002",
+              "act_003"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
           }
         ]
       },
@@ -1773,6 +2672,27 @@
             "format": "text",
             "file": "actuators.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "dc_motors_core",
+            "title": "DC Motors",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "dc_001",
+              "dc_002",
+              "dc_003",
+              "dc_004",
+              "dc_005",
+              "dc_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -1809,6 +2729,24 @@
             "format": "text",
             "file": "actuators.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "stepper_motors_core",
+            "title": "Stepper Motors",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "step_001",
+              "step_002",
+              "step_003",
+              "step_004"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          }
         ]
       },
       {
@@ -1844,6 +2782,24 @@
             "content": "Servo = closed-loop control. The controller continuously adjusts motor power to minimize error between commanded and actual position. Key for precision robotics.",
             "format": "text",
             "file": "actuators.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "servo_motors_core",
+            "title": "Servo Motors",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "servo_001",
+              "servo_002",
+              "servo_003",
+              "servo_004"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
           }
         ]
       },
@@ -1896,6 +2852,27 @@
             "format": "text",
             "file": "actuators.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "gearing_core",
+            "title": "Gears and Transmissions",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "gear_001",
+              "gear_002",
+              "gear_003",
+              "gear_004",
+              "gear_005",
+              "gear_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -1931,6 +2908,24 @@
             "content": "Key sensor properties: Range, resolution, accuracy, precision, noise, bandwidth, cost, size, power consumption.",
             "format": "text",
             "file": "sensors.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "sensors_overview_core",
+            "title": "Sensors Overview",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "sens_001",
+              "sens_002",
+              "sens_003",
+              "sens_004"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
           }
         ]
       },
@@ -1974,6 +2969,26 @@
             "content": "Encoder resolution: Counts per revolution (CPR) or pulses per revolution (PPR). Higher resolution = more precise position measurement. 1000-10000 CPR common.",
             "format": "text",
             "file": "sensors.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "encoders_core",
+            "title": "Encoders",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "enc_001",
+              "enc_002",
+              "enc_003",
+              "enc_004",
+              "enc_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -2031,6 +3046,28 @@
             "content": "Sensor fusion: Combine accelerometer (long-term stable but noisy) with gyroscope (short-term accurate but drifts) using complementary or Kalman filter. Best of both worlds.",
             "format": "text",
             "file": "sensors.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "imu_core",
+            "title": "Inertial Measurement Unit",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "imu_001",
+              "imu_002",
+              "imu_003",
+              "imu_004",
+              "imu_005",
+              "imu_006",
+              "imu_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -2090,6 +3127,28 @@
             "format": "text",
             "file": "sensors.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "distance_sensors_core",
+            "title": "Distance Sensors",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "dist_001",
+              "dist_002",
+              "dist_003",
+              "dist_004",
+              "dist_005",
+              "dist_006",
+              "dist_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -2125,6 +3184,24 @@
             "content": "Force control: Use F/T sensor feedback to regulate contact force. Example: maintain 10N while polishing regardless of surface irregularities.",
             "format": "text",
             "file": "sensors.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "force_torque_sensors_core",
+            "title": "Force/Torque Sensors",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "ft_001",
+              "ft_002",
+              "ft_003",
+              "ft_004"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
           }
         ]
       },
@@ -2192,6 +3269,42 @@
             "format": "text",
             "file": "forces.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "statics_foundations",
+            "title": "Statics and Force Analysis - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "stat_001",
+              "stat_002",
+              "stat_004",
+              "stat_006",
+              "stat_007",
+              "stat_008"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "statics_application",
+            "title": "Statics and Force Analysis - Application",
+            "order": 2,
+            "prerequisites": [
+              "statics_foundations"
+            ],
+            "fragments": [
+              "stat_003",
+              "stat_005"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -2235,6 +3348,26 @@
             "content": "Higher friction = wider cone = more stable grasp. Rubber (high μ) grips better than steel (low μ). Why gripper fingers often have rubber pads.",
             "format": "text",
             "file": "grasping.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "friction_core",
+            "title": "Friction",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "fric_001",
+              "fric_002",
+              "fric_003",
+              "fric_004",
+              "fric_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -2286,6 +3419,27 @@
             "format": "text",
             "file": "grasping.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "grasping_core",
+            "title": "Grasping",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "grasp_001",
+              "grasp_002",
+              "grasp_003",
+              "grasp_004",
+              "grasp_005",
+              "grasp_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -2335,6 +3489,27 @@
             "content": "Gripper selection: Match to task. Parallel jaw for prismatic objects. Vacuum for flat sheets. Soft for fragile items. Dexterous hand for complex manipulation.",
             "format": "text",
             "file": "grasping.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "gripper_types_core",
+            "title": "Gripper Mechanisms",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "grip_001",
+              "grip_002",
+              "grip_003",
+              "grip_004",
+              "grip_005",
+              "grip_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -2386,6 +3561,27 @@
             "content": "Perspective projection loses depth: A 3D point projects to 2D pixel. Cannot recover Z from single image. Need stereo, structure from motion, or depth sensor.",
             "format": "text",
             "file": "vision.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "image_formation_core",
+            "title": "Image Formation",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "img_001",
+              "img_002",
+              "img_003",
+              "img_004",
+              "img_005",
+              "img_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -2439,6 +3635,40 @@
             "file": "vision.tex",
             "location": "eq:gaussian_kernel"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "convolution_images_foundations",
+            "title": "Image Convolution - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "conv_img_001",
+              "conv_img_003",
+              "conv_img_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "convolution_images_application",
+            "title": "Image Convolution - Application",
+            "order": 2,
+            "prerequisites": [
+              "convolution_images_foundations"
+            ],
+            "fragments": [
+              "conv_img_002",
+              "conv_img_004",
+              "conv_img_006"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -2491,6 +3721,40 @@
             "format": "text",
             "file": "vision.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "edge_detection_foundations",
+            "title": "Edge Detection - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "edge_001",
+              "edge_002",
+              "edge_003",
+              "edge_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "edge_detection_application",
+            "title": "Edge Detection - Application",
+            "order": 2,
+            "prerequisites": [
+              "edge_detection_foundations"
+            ],
+            "fragments": [
+              "edge_004",
+              "edge_005"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -2542,6 +3806,27 @@
             "format": "text",
             "file": "vision.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "stereo_vision_core",
+            "title": "Stereo Vision",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "stereo_001",
+              "stereo_002",
+              "stereo_003",
+              "stereo_004",
+              "stereo_005",
+              "stereo_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -2592,6 +3877,27 @@
             "format": "text",
             "file": "features.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "feature_detection_core",
+            "title": "Feature Detection",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "feat_001",
+              "feat_002",
+              "feat_003",
+              "feat_004",
+              "feat_005",
+              "feat_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -2628,6 +3934,24 @@
             "content": "Least squares problem: Sensitive to outliers. A single bad point can dramatically skew the fit. Need robust methods for real sensor data.",
             "format": "text",
             "file": "features.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "line_fitting_core",
+            "title": "Line Fitting",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "line_001",
+              "line_002",
+              "line_003",
+              "line_004"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
           }
         ]
       },
@@ -2680,6 +4004,40 @@
             "format": "text",
             "file": "features.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "ransac_foundations",
+            "title": "RANSAC - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "ransac_001",
+              "ransac_003",
+              "ransac_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "ransac_application",
+            "title": "RANSAC - Application",
+            "order": 2,
+            "prerequisites": [
+              "ransac_foundations"
+            ],
+            "fragments": [
+              "ransac_002",
+              "ransac_004",
+              "ransac_006"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -2730,6 +4088,40 @@
             "content": "Generalized Hough transform: Can detect arbitrary shapes by using a lookup table of edge points relative to center. Flexible but expensive.",
             "format": "text",
             "file": "features.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "hough_transform_foundations",
+            "title": "Hough Transform - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "hough_001",
+              "hough_002",
+              "hough_005",
+              "hough_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "hough_transform_application",
+            "title": "Hough Transform - Application",
+            "order": 2,
+            "prerequisites": [
+              "hough_transform_foundations"
+            ],
+            "fragments": [
+              "hough_003",
+              "hough_004"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -2782,6 +4174,27 @@
             "format": "text",
             "file": "deeplearning.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "neural_network_basics_core",
+            "title": "Neural Networks Fundamentals",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "nn_001",
+              "nn_002",
+              "nn_003",
+              "nn_004",
+              "nn_005",
+              "nn_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -2833,6 +4246,40 @@
             "format": "text",
             "file": "backpropagation.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "backpropagation_foundations",
+            "title": "Backpropagation - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "bp_001",
+              "bp_002",
+              "bp_003",
+              "bp_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "backpropagation_application",
+            "title": "Backpropagation - Application",
+            "order": 2,
+            "prerequisites": [
+              "backpropagation_foundations"
+            ],
+            "fragments": [
+              "bp_004",
+              "bp_005"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -2883,6 +4330,27 @@
             "format": "text",
             "file": "deeplearning.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "cnn_core",
+            "title": "Convolutional Neural Networks",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "cnn_001",
+              "cnn_002",
+              "cnn_003",
+              "cnn_004",
+              "cnn_005",
+              "cnn_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -2926,6 +4394,26 @@
             "format": "text",
             "file": "taskexecution.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "task_architectures_core",
+            "title": "Task Execution Architectures",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "task_001",
+              "task_002",
+              "task_003",
+              "task_004",
+              "task_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -2968,6 +4456,26 @@
             "content": "Hierarchical FSM (HFSM): States can contain sub-FSMs. Reduces complexity by grouping related states. But still fundamentally limited.",
             "format": "text",
             "file": "taskexecution.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "fsm_core",
+            "title": "Finite State Machines",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "fsm_001",
+              "fsm_002",
+              "fsm_003",
+              "fsm_004",
+              "fsm_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -3019,6 +4527,27 @@
             "format": "text",
             "file": "taskexecution.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "behavior_trees_core",
+            "title": "Behavior Trees",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "bt_001",
+              "bt_002",
+              "bt_003",
+              "bt_004",
+              "bt_005",
+              "bt_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -3061,6 +4590,26 @@
             "content": "STRIPS limitations: Closed-world assumption (unknown = false). Deterministic actions. No uncertainty. No continuous values. Real robotics needs extensions.",
             "format": "text",
             "file": "taskexecution.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "strips_planning_core",
+            "title": "STRIPS Planning",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "strips_001",
+              "strips_002",
+              "strips_003",
+              "strips_004",
+              "strips_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -3114,6 +4663,40 @@
             "format": "text",
             "file": "mapping.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "mapping_basics_foundations",
+            "title": "Mapping Fundamentals - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "map_001",
+              "map_002",
+              "map_004",
+              "map_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "mapping_basics_application",
+            "title": "Mapping Fundamentals - Application",
+            "order": 2,
+            "prerequisites": [
+              "mapping_basics_foundations"
+            ],
+            "fragments": [
+              "map_003",
+              "map_005"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -3156,6 +4739,39 @@
             "content": "Point-to-plane ICP: Instead of minimizing point-to-point distance, minimize distance to tangent plane at closest point. Converges faster, more accurate on smooth surfaces.",
             "format": "text",
             "file": "mapping.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "icp_foundations",
+            "title": "Iterative Closest Point - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "icp_001",
+              "icp_003",
+              "icp_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "icp_application",
+            "title": "Iterative Closest Point - Application",
+            "order": 2,
+            "prerequisites": [
+              "icp_foundations"
+            ],
+            "fragments": [
+              "icp_002",
+              "icp_004"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
           }
         ]
       },
@@ -3200,6 +4816,26 @@
             "format": "text",
             "file": "mapping.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "octomap_core",
+            "title": "Octomap and 3D Mapping",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "octo_001",
+              "octo_002",
+              "octo_003",
+              "octo_004",
+              "octo_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -3242,6 +4878,26 @@
             "content": "Optimality: An optimal planner finds the shortest/cheapest path. Asymptotically optimal: approaches optimal as planning time increases.",
             "format": "text",
             "file": "pathplanning.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "path_planning_basics_core",
+            "title": "Path Planning Fundamentals",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "path_001",
+              "path_002",
+              "path_003",
+              "path_004",
+              "path_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -3301,6 +4957,41 @@
             "format": "text",
             "file": "pathplanning.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "graph_search_foundations",
+            "title": "Graph Search Algorithms - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "graph_001",
+              "graph_003",
+              "graph_005",
+              "graph_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "graph_search_application",
+            "title": "Graph Search Algorithms - Application",
+            "order": 2,
+            "prerequisites": [
+              "graph_search_foundations"
+            ],
+            "fragments": [
+              "graph_002",
+              "graph_004",
+              "graph_006"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -3358,6 +5049,28 @@
             "format": "text",
             "file": "pathplanning.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "sampling_planners_core",
+            "title": "Sampling-Based Planners",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "samp_001",
+              "samp_002",
+              "samp_003",
+              "samp_004",
+              "samp_005",
+              "samp_006",
+              "samp_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -3409,6 +5122,40 @@
             "format": "text",
             "file": "errorpropagation.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "error_propagation_foundations",
+            "title": "Error Propagation - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "err_001",
+              "err_002",
+              "err_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "error_propagation_application",
+            "title": "Error Propagation - Application",
+            "order": 2,
+            "prerequisites": [
+              "error_propagation_foundations"
+            ],
+            "fragments": [
+              "err_003",
+              "err_004",
+              "err_005"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -3454,6 +5201,39 @@
             "format": "text",
             "file": "errorpropagation.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "sensor_fusion_foundations",
+            "title": "Sensor Fusion - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "fuse_001",
+              "fuse_004",
+              "fuse_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "sensor_fusion_application",
+            "title": "Sensor Fusion - Application",
+            "order": 2,
+            "prerequisites": [
+              "sensor_fusion_foundations"
+            ],
+            "fragments": [
+              "fuse_002",
+              "fuse_003"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -3496,6 +5276,26 @@
             "content": "Why is localization hard? Sensor noise. Ambiguous environments (symmetry). Odometry drift. Dynamic environments (things move). Partial observability.",
             "format": "text",
             "file": "localization.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "localization_basics_core",
+            "title": "Localization Fundamentals",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "loc_001",
+              "loc_002",
+              "loc_003",
+              "loc_004",
+              "loc_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -3547,6 +5347,27 @@
             "content": "Bayes filter is abstract. Concrete implementations differ in how they represent belief: Kalman filter (Gaussian), particle filter (samples), histogram filter (grid).",
             "format": "text",
             "file": "localization.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "bayes_filter_core",
+            "title": "Bayes Filter",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "bf_001",
+              "bf_002",
+              "bf_003",
+              "bf_004",
+              "bf_005",
+              "bf_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -3608,6 +5429,41 @@
             "format": "text",
             "file": "localization.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "kalman_filter_foundations",
+            "title": "Kalman Filter - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "kf_001",
+              "kf_005",
+              "kf_006",
+              "kf_007"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "kalman_filter_application",
+            "title": "Kalman Filter - Application",
+            "order": 2,
+            "prerequisites": [
+              "kalman_filter_foundations"
+            ],
+            "fragments": [
+              "kf_002",
+              "kf_003",
+              "kf_004"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -3658,6 +5514,27 @@
             "format": "text",
             "file": "localization.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "particle_filter_core",
+            "title": "Particle Filter",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "pf_001",
+              "pf_002",
+              "pf_003",
+              "pf_004",
+              "pf_005",
+              "pf_006"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -3700,6 +5577,26 @@
             "content": "SLAM approaches: Filter-based (EKF-SLAM, particle filter), graph-based (pose graph optimization), hybrid. Different trade-offs in accuracy, efficiency, scalability.",
             "format": "text",
             "file": "SLAM.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "slam_basics_core",
+            "title": "SLAM Fundamentals",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "slam_001",
+              "slam_002",
+              "slam_003",
+              "slam_004",
+              "slam_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -3744,6 +5641,26 @@
             "content": "EKF SLAM is conceptually important but rarely used for large-scale mapping. Graph-based SLAM now standard for practical applications.",
             "format": "text",
             "file": "SLAM.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "ekf_slam_core",
+            "title": "EKF SLAM",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "ekf_slam_001",
+              "ekf_slam_002",
+              "ekf_slam_003",
+              "ekf_slam_004",
+              "ekf_slam_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -3796,6 +5713,40 @@
             "format": "text",
             "file": "SLAM.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "graph_slam_foundations",
+            "title": "Graph-Based SLAM - Foundations",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "graph_slam_001",
+              "graph_slam_002",
+              "graph_slam_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
+          },
+          {
+            "id": "graph_slam_application",
+            "title": "Graph-Based SLAM - Application",
+            "order": 2,
+            "prerequisites": [
+              "graph_slam_foundations"
+            ],
+            "fragments": [
+              "graph_slam_003",
+              "graph_slam_004",
+              "graph_slam_006"
+            ],
+            "dimensions_targeted": [
+              "transfer",
+              "solve"
+            ]
+          }
         ]
       },
       {
@@ -3838,6 +5789,26 @@
             "content": "When loop closes, entire trajectory adjusts. Error distributed across all poses in loop. This is why graph optimization is powerful—global consistency from local measurements.",
             "format": "text",
             "file": "SLAM.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "loop_closure_core",
+            "title": "Loop Closure",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "loop_001",
+              "loop_002",
+              "loop_003",
+              "loop_004",
+              "loop_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
           }
         ]
       },
@@ -3882,6 +5853,26 @@
             "format": "text",
             "file": "manipulation.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "manipulation_basics_core",
+            "title": "Manipulation Fundamentals",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "manip_001",
+              "manip_002",
+              "manip_003",
+              "manip_004",
+              "manip_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -3925,6 +5916,26 @@
             "format": "text",
             "file": "manipulation.tex"
           }
+        ],
+        "sub_topics": [
+          {
+            "id": "peg_in_hole_core",
+            "title": "Contact-Rich Manipulation",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "peg_001",
+              "peg_002",
+              "peg_003",
+              "peg_004",
+              "peg_005"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role",
+              "transfer"
+            ]
+          }
         ]
       },
       {
@@ -3960,6 +5971,24 @@
             "content": "Non-prehensile challenges: Requires accurate models of friction and contact dynamics. Harder to predict and control than grasping. Less precise.",
             "format": "text",
             "file": "manipulation.tex"
+          }
+        ],
+        "sub_topics": [
+          {
+            "id": "non_prehensile_core",
+            "title": "Non-Prehensile Manipulation",
+            "order": 1,
+            "prerequisites": [],
+            "fragments": [
+              "nonp_001",
+              "nonp_002",
+              "nonp_003",
+              "nonp_004"
+            ],
+            "dimensions_targeted": [
+              "mechanism_trace",
+              "component_role"
+            ]
           }
         ]
       }
@@ -4292,6 +6321,42 @@
       {
         "from": "slam_basics",
         "to": "loop_closure"
+      },
+      {
+        "from": "linear_algebra",
+        "to": "pca"
+      },
+      {
+        "from": "trigonometry",
+        "to": "euler_angles"
+      },
+      {
+        "from": "euler_angles",
+        "to": "rotation_matrices"
+      },
+      {
+        "from": "trigonometry",
+        "to": "degrees_of_freedom"
+      },
+      {
+        "from": "linear_algebra",
+        "to": "statics"
+      },
+      {
+        "from": "linear_algebra",
+        "to": "neural_network_basics"
+      },
+      {
+        "from": "bayes_rule",
+        "to": "bayes_filter"
+      },
+      {
+        "from": "gaussian_distribution",
+        "to": "kalman_filter"
+      },
+      {
+        "from": "gaussian_distribution",
+        "to": "error_propagation"
       }
     ]
   }

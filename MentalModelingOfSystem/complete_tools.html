@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Tools Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0d1117;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 3px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #2ecc71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #888;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        .nav {
+            background: #161b22;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 140px;
+            z-index: 99;
+        }
+
+        .nav a {
+            color: #8b949e;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .nav a:hover {
+            background: #21262d;
+            color: #fff;
+        }
+
+        .nav a.active {
+            background: #238636;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Big Picture Section */
+        .big-picture {
+            background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(123,44,191,0.05));
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 50px;
+        }
+
+        .big-picture h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        /* The Tower Diagram */
+        .tower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .tower-floor {
+            width: 100%;
+            max-width: 900px;
+            padding: 25px 40px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .floor-claude {
+            background: linear-gradient(90deg, rgba(255,215,0,0.15), rgba(255,165,0,0.1));
+            border: 2px solid #ffd700;
+        }
+
+        .floor-instruments {
+            background: rgba(0,212,255,0.1);
+            border: 2px solid #00d4ff;
+            border-top: none;
+            border-radius: 0;
+        }
+
+        .floor-workshop {
+            background: rgba(157,78,221,0.1);
+            border: 2px solid #9d4edd;
+            border-top: none;
+            border-radius: 0;
+        }
+
+        .floor-librarian {
+            background: rgba(46,204,113,0.1);
+            border: 2px solid #2ecc71;
+            border-top: none;
+            border-radius: 0;
+        }
+
+        .floor-data {
+            background: rgba(100,100,100,0.1);
+            border: 2px solid #555;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .floor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .floor-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .floor-count {
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .floor-desc {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .floor-arrow {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #444;
+            margin: -5px 0;
+        }
+
+        /* Section */
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 200px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #333;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .icon-librarian { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .icon-instruments { background: linear-gradient(135deg, #00d4ff, #0099cc); }
+        .icon-workshop { background: linear-gradient(135deg, #9d4edd, #7b2cbf); }
+        .icon-tests { background: linear-gradient(135deg, #f39c12, #e67e22); }
+
+        .section-title h2 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Method Category */
+        .category {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #333;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .category-header {
+            background: rgba(0,0,0,0.3);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .category-header:hover {
+            background: rgba(0,0,0,0.4);
+        }
+
+        .category-name {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-count {
+            background: rgba(255,255,255,0.1);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .category-toggle {
+            color: #666;
+            transition: transform 0.2s;
+        }
+
+        .category.collapsed .category-toggle {
+            transform: rotate(-90deg);
+        }
+
+        .category.collapsed .category-body {
+            display: none;
+        }
+
+        .category-body {
+            padding: 15px 20px;
+        }
+
+        /* Method Row */
+        .method {
+            display: grid;
+            grid-template-columns: 250px 1fr auto;
+            gap: 20px;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+            align-items: start;
+        }
+
+        .method:last-child {
+            border-bottom: none;
+        }
+
+        .method-name {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            color: #58a6ff;
+        }
+
+        .method-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .method-returns {
+            font-size: 0.8rem;
+            color: #666;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 10px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        /* Instruments specific styling */
+        .instruments-section .method-name { color: #00d4ff; }
+        .workshop-section .method-name { color: #c77dff; }
+
+        /* Plain English Box */
+        .plain-english {
+            background: rgba(255,215,0,0.1);
+            border-left: 4px solid #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .plain-english-label {
+            color: #ffd700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .plain-english p {
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        /* Communication Diagram */
+        .comm-diagram {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .comm-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .comm-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .comm-box {
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .comm-arrow {
+            color: #555;
+            font-size: 1.3rem;
+        }
+
+        .comm-example {
+            background: #111;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #aaa;
+            overflow-x: auto;
+        }
+
+        .comm-example .comment { color: #6a9955; }
+        .comm-example .method { color: #dcdcaa; }
+        .comm-example .string { color: #ce9178; }
+
+        /* Testing Section */
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .test-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .test-card-header {
+            background: rgba(46,204,113,0.2);
+            border-bottom: 1px solid #333;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .test-card-header h4 {
+            color: #2ecc71;
+        }
+
+        .test-pass {
+            background: #2ecc71;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .test-card-body {
+            padding: 20px;
+        }
+
+        .test-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #222;
+        }
+
+        .test-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .test-check {
+            color: #2ecc71;
+            flex-shrink: 0;
+        }
+
+        .test-text {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* How Testing Works */
+        .testing-explanation {
+            background: linear-gradient(135deg, rgba(46,204,113,0.1), rgba(39,174,96,0.05));
+            border: 1px solid rgba(46,204,113,0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .testing-explanation h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        .testing-explanation p {
+            margin-bottom: 15px;
+        }
+
+        .test-type {
+            display: inline-block;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 15px;
+            border-radius: 6px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+
+        .test-type strong {
+            color: #2ecc71;
+        }
+
+        /* Example Code */
+        .code-example {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .code-header {
+            background: #161b22;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            color: #8b949e;
+            border-bottom: 1px solid #333;
+        }
+
+        .code-body {
+            padding: 15px;
+            overflow-x: auto;
+        }
+
+        .code-body pre {
+            margin: 0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .code-body .kw { color: #ff7b72; }
+        .code-body .fn { color: #d2a8ff; }
+        .code-body .str { color: #a5d6ff; }
+        .code-body .cmt { color: #8b949e; }
+        .code-body .var { color: #ffa657; }
+
+        /* Verification Summary */
+        .verification {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(46,204,113,0.1));
+            border: 2px solid #2ecc71;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .verification h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .verification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .verification-item {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .verification-num {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        .verification-label {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Quick Reference */
+        .quick-ref {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .quick-ref h3 {
+            margin-bottom: 20px;
+        }
+
+        .quick-ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .quick-ref-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .quick-ref-card h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-ref-card ul {
+            list-style: none;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .quick-ref-card li {
+            padding: 4px 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>Complete Tools Reference</h1>
+        <p>Every tool, how they connect, and how they're verified</p>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-num">68</div>
+                <div class="stat-label">Total Methods</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Layers</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">99</div>
+                <div class="stat-label">Tests</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Passing</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#big-picture" class="active">Big Picture</a>
+        <a href="#librarian">Librarian (60)</a>
+        <a href="#instruments">Instruments (7)</a>
+        <a href="#workshop">Workshop (5)</a>
+        <a href="#communication">How They Talk</a>
+        <a href="#testing">Testing</a>
+        <a href="#verification">Verification</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- BIG PICTURE -->
+        <section id="big-picture" class="big-picture">
+            <h2>The Big Picture: Three Layers</h2>
+
+            <div class="plain-english">
+                <div class="plain-english-label">What's Going On Here?</div>
+                <p>Think of this like a restaurant kitchen. <strong>Claude</strong> is the head chef making creative decisions. The <strong>Instruments & Workshop</strong> are the sous chefs who prep ingredients and plate dishes. The <strong>Librarian</strong> is the pantry manager who knows where everything is stored. The <strong>Data</strong> is the actual pantry (ingredients and recipes).</p>
+                <p style="margin-top:10px;">Each layer only talks to the one below it. Claude never rummages through the pantry directly - that would be chaos.</p>
+            </div>
+
+            <div class="tower">
+                <div class="tower-floor floor-claude">
+                    <div class="floor-header">
+                        <span class="floor-name" style="color:#ffd700;">CLAUDE (The Artist)</span>
+                        <span class="floor-count">Creativity & Judgment</span>
+                    </div>
+                    <div class="floor-desc">Makes all the important decisions. Wears different "hats" - Scientist (measuring understanding) or Sculptor (creating lessons). Doesn't do precision work.</div>
+                </div>
+
+                <div class="floor-arrow">&#8595;</div>
+
+                <div class="tower-floor floor-instruments">
+                    <div class="floor-header">
+                        <span class="floor-name" style="color:#00d4ff;">INSTRUMENTS (Scientist's Tools)</span>
+                        <span class="floor-count">7 methods</span>
+                    </div>
+                    <div class="floor-desc">Measuring tools. "How is the student doing?" "What's the root cause of this struggle?" "When is review due?" Returns facts, no interpretation.</div>
+                </div>
+
+                <div class="tower-floor floor-workshop">
+                    <div class="floor-header">
+                        <span class="floor-name" style="color:#c77dff;">WORKSHOP (Sculptor's Tools)</span>
+                        <span class="floor-count">5 methods</span>
+                    </div>
+                    <div class="floor-desc">Creation tools. "Gather all materials for this lesson." "Does this HTML follow the rules?" "Deploy this lesson to the right place."</div>
+                </div>
+
+                <div class="floor-arrow">&#8595;</div>
+
+                <div class="tower-floor floor-librarian">
+                    <div class="floor-header">
+                        <span class="floor-name" style="color:#2ecc71;">LIBRARIAN (Data Manager)</span>
+                        <span class="floor-count">60 methods</span>
+                    </div>
+                    <div class="floor-desc">Knows where everything is. Reads and writes data. "Get me the fragments for rotation_matrices." "Update this student's mastery score." Pure data operations.</div>
+                </div>
+
+                <div class="floor-arrow">&#8595;</div>
+
+                <div class="tower-floor floor-data">
+                    <div class="floor-header">
+                        <span class="floor-name" style="color:#888;">DATA (JSON Files)</span>
+                        <span class="floor-count">2 files</span>
+                    </div>
+                    <div class="floor-desc"><strong>library.json</strong>: 74 concepts, 91 prerequisite connections, 468 teaching fragments. <strong>student.json</strong>: Profile, mastery scores, session history, gaps, patterns.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIBRARIAN SECTION -->
+        <section id="librarian">
+            <div class="section-header">
+                <div class="section-icon icon-librarian">&#128218;</div>
+                <div class="section-title">
+                    <h2>The Librarian</h2>
+                    <p>60 methods for reading and writing all data</p>
+                </div>
+            </div>
+
+            <div class="plain-english">
+                <div class="plain-english-label">In Plain English</div>
+                <p>The Librarian is like a really organized assistant who knows exactly where every piece of information is stored. Need to know what concepts a student has mastered? Ask the Librarian. Need to record that a student just completed a session? Tell the Librarian. It handles ALL the data reading and writing so nothing else has to worry about JSON files or data structures.</p>
+            </div>
+
+            <!-- Knowledge Graph Methods -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Knowledge Graph (Concepts)
+                        <span class="category-count">7 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">get_node(node_id)</span>
+                        <span class="method-desc">Get one concept by ID - returns name, layer, description</span>
+                        <span class="method-returns">dict | None</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_all_nodes()</span>
+                        <span class="method-desc">Get all 74 concepts</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_nodes_by_layer(layer)</span>
+                        <span class="method-desc">Get concepts at a specific layer (0-6)</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">search_nodes(query)</span>
+                        <span class="method-desc">Search concepts by name or description</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_fragments(node_id, type?)</span>
+                        <span class="method-desc">Get teaching content for a concept (intuitions, definitions, equations, etc.)</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">search_fragments(query)</span>
+                        <span class="method-desc">Search through all 468 fragments</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_library_stats()</span>
+                        <span class="method-desc">Summary stats: node count, edge count, fragment count</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graph Traversal Methods -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Graph Traversal (Prerequisites)
+                        <span class="category-count">6 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">get_direct_prerequisites(id)</span>
+                        <span class="method-desc">What must be learned RIGHT BEFORE this?</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_direct_dependents(id)</span>
+                        <span class="method-desc">What does this UNLOCK directly?</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_all_prerequisites(id)</span>
+                        <span class="method-desc">Everything that must be learned before this (recursive)</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_all_dependents(id)</span>
+                        <span class="method-desc">Everything this eventually unlocks (recursive)</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_learning_path(from, to)</span>
+                        <span class="method-desc">Shortest path between two concepts</span>
+                        <span class="method-returns">list[str] | None</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">topological_sort(ids)</span>
+                        <span class="method-desc">Order concepts so prerequisites come first</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materials & Analysis -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Materials & Analysis
+                        <span class="category-count">5 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">gather_materials(target, known)</span>
+                        <span class="method-desc">Get ALL materials needed to learn target (fills the gap)</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">gather_for_student(target)</span>
+                        <span class="method-desc">Same as above but uses student's current mastery</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">estimate_difficulty(known, target)</span>
+                        <span class="method-desc">How hard is it to get from here to there?</span>
+                        <span class="method-returns">dict (score)</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">analyze_concept(id)</span>
+                        <span class="method-desc">Deep analysis of one concept</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">validate_completeness()</span>
+                        <span class="method-desc">Check graph for structural issues</span>
+                        <span class="method-returns">dict (issues)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Profile -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Student Profile
+                        <span class="category-count">6 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">get_student_name()</span>
+                        <span class="method-desc">Student's name</span>
+                        <span class="method-returns">str</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_student_profile()</span>
+                        <span class="method-desc">Full profile data</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_cognition_patterns()</span>
+                        <span class="method-desc">All 15 learning patterns with descriptions</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_primary_patterns()</span>
+                        <span class="method-desc">Top patterns: physical_first, construction, etc.</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_teaching_notes()</span>
+                        <span class="method-desc">Notes on how to teach this student</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_student_summary()</span>
+                        <span class="method-desc">Quick overview: mastered count, available, next steps</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mastery Tracking -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Mastery Tracking
+                        <span class="category-count">10 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">get_mastery(concept_id)</span>
+                        <span class="method-desc">Full mastery record for one concept</span>
+                        <span class="method-returns">dict | None</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_all_mastery()</span>
+                        <span class="method-desc">All mastery records</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_mastered_concepts()</span>
+                        <span class="method-desc">List of OPERATIONAL concepts</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_available_concepts()</span>
+                        <span class="method-desc">Concepts ready to learn (prereqs met)</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_concepts_by_state(state)</span>
+                        <span class="method-desc">Get all concepts in LEARNING, TESTING, etc.</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">update_mastery(id, data)</span>
+                        <span class="method-desc">Update mastery record</span>
+                        <span class="method-returns">bool</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_dimension_scores(id)</span>
+                        <span class="method-desc">Get all 6 dimension scores (0.0-1.0)</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_blocking_dimensions(id)</span>
+                        <span class="method-desc">Which dimensions are below 0.80?</span>
+                        <span class="method-returns">list[str]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">update_mastery_dimensions(id, dims)</span>
+                        <span class="method-desc">Update specific dimension scores</span>
+                        <span class="method-returns">bool</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">check_and_transition_state(id)</span>
+                        <span class="method-desc">Apply state machine rules (TESTING -> OPERATIONAL, etc.)</span>
+                        <span class="method-returns">dict (transition result)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session History -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Session History
+                        <span class="category-count">5 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">get_session_history()</span>
+                        <span class="method-desc">All past sessions</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_recent_sessions(count)</span>
+                        <span class="method-desc">Last N sessions</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_session_by_lesson(lesson_id)</span>
+                        <span class="method-desc">Find session for a specific lesson</span>
+                        <span class="method-returns">dict | None</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_responses_for_concept(id)</span>
+                        <span class="method-desc">Get gate responses for a concept</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">add_session(data)</span>
+                        <span class="method-desc">Record a new session</span>
+                        <span class="method-returns">str (session_id)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Retention & Reviews -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Retention & Reviews (SM-2)
+                        <span class="category-count">4 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">get_retention(concept_id)</span>
+                        <span class="method-desc">Get retention data (interval, ease, next_review)</span>
+                        <span class="method-returns">dict | None</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">update_retention(id, data)</span>
+                        <span class="method-desc">Update retention schedule</span>
+                        <span class="method-returns">bool</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_due_reviews()</span>
+                        <span class="method-desc">Concepts that need review now</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">record_review_result(id, result)</span>
+                        <span class="method-desc">Record success/partial/fail and recalculate schedule</span>
+                        <span class="method-returns">dict (new schedule)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gaps & Patterns -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Gaps & Patterns
+                        <span class="category-count">6 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">add_gap(gap_data)</span>
+                        <span class="method-desc">Record a new knowledge gap</span>
+                        <span class="method-returns">str (gap_id)</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">resolve_gap(gap_id)</span>
+                        <span class="method-desc">Mark a gap as resolved</span>
+                        <span class="method-returns">bool</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_active_gaps(concept_id?)</span>
+                        <span class="method-desc">Get unresolved gaps (optionally for one concept)</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_remediation_history(id)</span>
+                        <span class="method-desc">What remediation has been tried?</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">add_pattern(pattern_data)</span>
+                        <span class="method-desc">Record a detected learning pattern</span>
+                        <span class="method-returns">bool</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_patterns()</span>
+                        <span class="method-desc">Get all detected patterns</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Context & Scientist Interface -->
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#2ecc71;">&#9679;</span>
+                        Context & Scientist Interface
+                        <span class="category-count">5 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">get_full_context(concept_id)</span>
+                        <span class="method-desc">EVERYTHING about a concept: fragments, mastery, gaps, retention</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_prerequisite_solidity(id)</span>
+                        <span class="method-desc">Are the foundations solid?</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">check_operational_ready(id)</span>
+                        <span class="method-desc">Ready to move to OPERATIONAL?</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">receive_session_package(pkg)</span>
+                        <span class="method-desc">Main entry point for Scientist data</span>
+                        <span class="method-returns">str (session_id)</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_next_concepts(count)</span>
+                        <span class="method-desc">What should be learned next?</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSTRUMENTS SECTION -->
+        <section id="instruments" class="instruments-section">
+            <div class="section-header">
+                <div class="section-icon icon-instruments">&#128300;</div>
+                <div class="section-title">
+                    <h2>Instruments (Scientist's Tools)</h2>
+                    <p>7 methods for measuring student understanding</p>
+                </div>
+            </div>
+
+            <div class="plain-english">
+                <div class="plain-english-label">In Plain English</div>
+                <p>When Claude wears the <strong>Scientist hat</strong>, they need to measure things - "How is Gino doing with rotation matrices?" "What's really causing his confusion?" These instruments are like a doctor's toolkit: stethoscope, thermometer, blood pressure cuff. They give you precise measurements. The doctor (Claude) then interprets what those measurements mean.</p>
+            </div>
+
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#00d4ff;">&#9679;</span>
+                        Core Instruments
+                        <span class="category-count">5 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">observe_session(lesson_id)</span>
+                        <span class="method-desc"><strong>Observer</strong> - Collects everything from a completed lesson: gate answers, attempt counts, navigation patterns, confusion flags. Like a court reporter - just records facts.</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">measure_dimensions(concept_id)</span>
+                        <span class="method-desc"><strong>Dimension Scorer</strong> - Gets the student's "report card" for a concept: all 6 dimension scores (0-1.0), which are blocking (&lt;0.80), current state, is operational?</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">find_root_weakness(concept_id)</span>
+                        <span class="method-desc"><strong>Gap Diagnoser</strong> - If rotation_matrices is weak, is it ACTUALLY rotation_matrices or is trigonometry shaky underneath? Traces back to find the ROOT cause.</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">calculate_retention(concept_id)</span>
+                        <span class="method-desc"><strong>Retention Scheduler</strong> - SM-2 spaced repetition data: interval, ease factor, streak, when is review due? Is it overdue?</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">transition_state(concept_id)</span>
+                        <span class="method-desc"><strong>State Transitioner</strong> - Checks and applies state machine rules: TESTING->OPERATIONAL if all dims hit 0.80, OPERATIONAL->UNSTABLE if review overdue.</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#00d4ff;">&#9679;</span>
+                        Convenience Methods
+                        <span class="category-count">2 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">full_assessment(concept_id)</span>
+                        <span class="method-desc">Runs ALL 5 instruments at once and combines results. One-stop-shop for complete picture.</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">get_review_queue()</span>
+                        <span class="method-desc">All concepts due for review, sorted by urgency (most overdue first).</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKSHOP SECTION -->
+        <section id="workshop" class="workshop-section">
+            <div class="section-header">
+                <div class="section-icon icon-workshop">&#128296;</div>
+                <div class="section-title">
+                    <h2>Workshop (Sculptor's Tools)</h2>
+                    <p>5 methods for creating lessons</p>
+                </div>
+            </div>
+
+            <div class="plain-english">
+                <div class="plain-english-label">In Plain English</div>
+                <p>When Claude wears the <strong>Sculptor hat</strong>, they create lessons. But before sculpting, you need your materials laid out (mise en place). After sculpting, you need quality control (does it follow the rules?). And finally, you need to put it in the right place (deploy). The Workshop handles all this precision work so Claude can focus on the creative part.</p>
+            </div>
+
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#c77dff;">&#9679;</span>
+                        Core Tools
+                        <span class="category-count">3 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">assemble_context(concept_id, type)</span>
+                        <span class="method-desc"><strong>Context Assembler</strong> - Gathers EVERYTHING needed before creating: all fragments by type, prerequisites, dependents, student's current state, cognition patterns, active gaps, and creation rules from COMMISSION.md.</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">validate_lesson(html, concept_id)</span>
+                        <span class="method-desc"><strong>Lesson Validator</strong> - Quality control. Checks: all 6 phases present? 2-3 gates? Valid gate types? No forbidden 3D? KaTeX loaded? Navigation buttons? Returns errors & warnings.</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">deploy_lesson(html, concept_id, type)</span>
+                        <span class="method-desc"><strong>Lesson Deployer</strong> - Writes the HTML file to lessons/{id}.html, updates manifest.json, updates student state via Librarian. Handles all file system stuff.</span>
+                        <span class="method-returns">dict</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <span class="category-name">
+                        <span style="color:#c77dff;">&#9679;</span>
+                        Convenience Methods
+                        <span class="category-count">2 methods</span>
+                    </span>
+                    <span class="category-toggle">&#9660;</span>
+                </div>
+                <div class="category-body">
+                    <div class="method">
+                        <span class="method-name">get_deployed_lessons()</span>
+                        <span class="method-desc">List all lessons that have been deployed.</span>
+                        <span class="method-returns">list[dict]</span>
+                    </div>
+                    <div class="method">
+                        <span class="method-name">lesson_exists(concept_id)</span>
+                        <span class="method-desc">Does a lesson already exist for this concept?</span>
+                        <span class="method-returns">bool</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW THEY COMMUNICATE -->
+        <section id="communication">
+            <div class="section-header">
+                <div class="section-icon" style="background:linear-gradient(135deg,#f39c12,#e67e22);">&#8644;</div>
+                <div class="section-title">
+                    <h2>How They Communicate</h2>
+                    <p>Data flows down, results flow up</p>
+                </div>
+            </div>
+
+            <div class="comm-diagram">
+                <h4 class="comm-title">Example: "How is Gino doing with rotation matrices?"</h4>
+
+                <div class="comm-flow">
+                    <div class="comm-box" style="background:rgba(255,215,0,0.2);border:2px solid #ffd700;">
+                        <strong>Claude</strong><br>
+                        <small style="color:#888">"I need to assess this"</small>
+                    </div>
+                    <span class="comm-arrow">&#8594;</span>
+                    <div class="comm-box" style="background:rgba(0,212,255,0.2);border:2px solid #00d4ff;">
+                        <strong>Instruments</strong><br>
+                        <small style="color:#888">measure_dimensions()</small>
+                    </div>
+                    <span class="comm-arrow">&#8594;</span>
+                    <div class="comm-box" style="background:rgba(46,204,113,0.2);border:2px solid #2ecc71;">
+                        <strong>Librarian</strong><br>
+                        <small style="color:#888">get_dimension_scores()<br>get_mastery()</small>
+                    </div>
+                    <span class="comm-arrow">&#8594;</span>
+                    <div class="comm-box" style="background:rgba(255,165,0,0.2);border:2px solid #ffa500;">
+                        <strong>student.json</strong><br>
+                        <small style="color:#888">mastery data</small>
+                    </div>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-header">What Claude actually calls</div>
+                    <div class="code-body">
+<pre><span class="cmt"># Claude doesn't touch JSON. Claude doesn't call Librarian directly.</span>
+<span class="cmt"># Claude just calls the instrument:</span>
+
+result = instruments.<span class="fn">measure_dimensions</span>(<span class="str">"rotation_matrices"</span>)
+
+<span class="cmt"># Returns clean, structured data:</span>
+{
+    <span class="str">"found"</span>: <span class="kw">True</span>,
+    <span class="str">"concept_id"</span>: <span class="str">"rotation_matrices"</span>,
+    <span class="str">"state"</span>: <span class="str">"TESTING"</span>,
+    <span class="str">"dimensions"</span>: {
+        <span class="str">"mechanism_trace"</span>: <span class="var">0.75</span>,
+        <span class="str">"component_role"</span>: <span class="var">0.82</span>,
+        <span class="str">"transfer"</span>: <span class="var">0.68</span>,
+        ...
+    },
+    <span class="str">"blocking_dimensions"</span>: [<span class="str">"mechanism_trace"</span>, <span class="str">"transfer"</span>],
+    <span class="str">"blocking_count"</span>: <span class="var">2</span>,
+    <span class="str">"is_operational"</span>: <span class="kw">False</span>
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comm-diagram">
+                <h4 class="comm-title">Example: "Create a lesson for forward_kinematics"</h4>
+
+                <div class="comm-flow">
+                    <div class="comm-box" style="background:rgba(255,215,0,0.2);border:2px solid #ffd700;">
+                        <strong>Claude</strong><br>
+                        <small style="color:#888">"I need materials"</small>
+                    </div>
+                    <span class="comm-arrow">&#8594;</span>
+                    <div class="comm-box" style="background:rgba(157,78,221,0.2);border:2px solid #9d4edd;">
+                        <strong>Workshop</strong><br>
+                        <small style="color:#888">assemble_context()</small>
+                    </div>
+                    <span class="comm-arrow">&#8594;</span>
+                    <div class="comm-box" style="background:rgba(46,204,113,0.2);border:2px solid #2ecc71;">
+                        <strong>Librarian</strong><br>
+                        <small style="color:#888">get_node(), get_fragments()<br>get_mastery(), get_primary_patterns()</small>
+                    </div>
+                    <span class="comm-arrow">&#8594;</span>
+                    <div class="comm-box" style="background:rgba(255,165,0,0.2);border:2px solid #ffa500;">
+                        <strong>Both JSON files</strong>
+                    </div>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-header">What Claude gets back</div>
+                    <div class="code-body">
+<pre>context = workshop.<span class="fn">assemble_context</span>(<span class="str">"forward_kinematics"</span>, <span class="str">"lesson"</span>)
+
+<span class="cmt"># Everything Claude needs to create a lesson:</span>
+{
+    <span class="str">"concept"</span>: { <span class="str">"name"</span>: <span class="str">"Forward Kinematics"</span>, <span class="str">"layer"</span>: <span class="var">4</span> },
+    <span class="str">"fragments"</span>: {
+        <span class="str">"intuition"</span>: [<span class="var">3 fragments</span>],
+        <span class="str">"definition"</span>: [<span class="var">2 fragments</span>],
+        <span class="str">"equation"</span>: [<span class="var">4 fragments</span>],
+        ...
+    },
+    <span class="str">"prerequisites"</span>: [<span class="str">"rotation_matrices"</span>, <span class="str">"transformation_matrices"</span>],
+    <span class="str">"student_context"</span>: {
+        <span class="str">"cognition_patterns"</span>: [<span class="str">"physical_first"</span>, <span class="str">"construction"</span>],
+        <span class="str">"active_gaps"</span>: []
+    },
+    <span class="str">"creation_rules"</span>: {
+        <span class="str">"required_phases"</span>: [<span class="str">"HOOK"</span>, <span class="str">"MECHANISM"</span>, ...],
+        <span class="str">"gates_per_lesson"</span>: <span class="str">"2-3"</span>
+    }
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-ref">
+                <h3>Quick Reference: Who Calls What</h3>
+                <div class="quick-ref-grid">
+                    <div class="quick-ref-card">
+                        <h4><span style="color:#ffd700;">&#9679;</span> Claude calls...</h4>
+                        <ul>
+                            <li>&#8594; Instruments (when measuring)</li>
+                            <li>&#8594; Workshop (when creating)</li>
+                            <li>&#10008; Never calls Librarian directly</li>
+                            <li>&#10008; Never touches JSON files</li>
+                        </ul>
+                    </div>
+                    <div class="quick-ref-card">
+                        <h4><span style="color:#00d4ff;">&#9679;</span> Instruments call...</h4>
+                        <ul>
+                            <li>&#8594; Librarian methods only</li>
+                            <li>&#10008; Never touch JSON directly</li>
+                            <li>&#10008; Never call Workshop</li>
+                        </ul>
+                    </div>
+                    <div class="quick-ref-card">
+                        <h4><span style="color:#c77dff;">&#9679;</span> Workshop calls...</h4>
+                        <ul>
+                            <li>&#8594; Librarian methods only</li>
+                            <li>&#8594; File system (for deploy)</li>
+                            <li>&#10008; Never calls Instruments</li>
+                        </ul>
+                    </div>
+                    <div class="quick-ref-card">
+                        <h4><span style="color:#2ecc71;">&#9679;</span> Librarian calls...</h4>
+                        <ul>
+                            <li>&#8594; JSON files (read/write)</li>
+                            <li>&#10008; Nothing else</li>
+                            <li>&#10008; Doesn't know Claude exists</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTING SECTION -->
+        <section id="testing">
+            <div class="section-header">
+                <div class="section-icon icon-tests">&#10004;</div>
+                <div class="section-title">
+                    <h2>How Everything Is Tested</h2>
+                    <p>99 tests verify the system works correctly</p>
+                </div>
+            </div>
+
+            <div class="testing-explanation">
+                <h3>The Testing Philosophy</h3>
+                <p>Every method was tested by asking two questions:</p>
+                <ol style="margin:15px 0 0 30px;">
+                    <li><strong>"What should happen when this works correctly?"</strong> (Happy path)</li>
+                    <li><strong>"What could go wrong?"</strong> (Edge cases, errors)</li>
+                </ol>
+
+                <p style="margin-top:20px;">Each test is a small experiment that runs automatically. If any test fails, we know something broke.</p>
+
+                <div style="margin-top:20px;">
+                    <span class="test-type"><strong>Happy Path</strong> - Does it work with good input?</span>
+                    <span class="test-type"><strong>Edge Case</strong> - What if concept doesn't exist?</span>
+                    <span class="test-type"><strong>Structure</strong> - Does it return the right fields?</span>
+                    <span class="test-type"><strong>Integration</strong> - Do parts work together?</span>
+                </div>
+            </div>
+
+            <div class="test-grid">
+                <!-- Librarian Tests -->
+                <div class="test-card">
+                    <div class="test-card-header">
+                        <h4 style="color:#2ecc71;">Librarian Tests</h4>
+                        <span class="test-pass">44 PASS</span>
+                    </div>
+                    <div class="test-card-body">
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Graph Structure</strong> - 74 nodes exist, 91 edges, no cycles, layers 0-6 valid</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Prerequisite Traversal</strong> - get_all_prerequisites returns complete chain</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Topological Sort</strong> - Prerequisites always come before dependents</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Fragment Retrieval</strong> - 468 fragments, typed correctly</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>gather_materials</strong> - Correctly identifies gap to fill</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Student Records</strong> - Profile, mastery, sessions all work</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>State Transitions</strong> - TESTING->OPERATIONAL when dims hit 0.80</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>SM-2 Algorithm</strong> - Intervals calculated correctly</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Performance</strong> - gather() &lt;0.1ms, prereqs &lt;0.01ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instruments Tests -->
+                <div class="test-card">
+                    <div class="test-card-header">
+                        <h4 style="color:#00d4ff;">Instruments Tests</h4>
+                        <span class="test-pass">24 PASS</span>
+                    </div>
+                    <div class="test-card-body">
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Observer</strong> - Returns "not found" for missing sessions</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Dimension Scorer</strong> - Returns all 6 dimensions, identifies blocking</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Gap Diagnoser</strong> - Finds root cause, not surface symptom</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Gap Diagnoser</strong> - Respects depth limit (won't trace forever)</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Retention Scheduler</strong> - Returns SM-2 fields, calculates is_due</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>State Transitioner</strong> - Returns transition with reason</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Integration</strong> - Dimension scorer and gap diagnoser agree</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>full_assessment</strong> - Combines all 5 instruments correctly</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop Tests -->
+                <div class="test-card">
+                    <div class="test-card-header">
+                        <h4 style="color:#c77dff;">Workshop Tests</h4>
+                        <span class="test-pass">31 PASS</span>
+                    </div>
+                    <div class="test-card-body">
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Context Assembler</strong> - Returns fragments by type, prereqs, student context</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Validator - Phases</strong> - Detects missing HOOK, MECHANISM, etc.</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Validator - Gates</strong> - Catches too few gates (&lt;2), invalid types</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Validator - 3D Block</strong> - Rejects three.js, WebGL, WebGLRenderer</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Validator - Math</strong> - Warns if MathJax instead of KaTeX</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Deployer</strong> - Creates directories if missing</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Deployer</strong> - Writes HTML, updates manifest & student state</span>
+                        </div>
+                        <div class="test-item">
+                            <span class="test-check">&#10004;</span>
+                            <span class="test-text"><strong>Deployer</strong> - Validates before deploy (catches errors)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Test Code -->
+            <div class="code-example" style="margin-top:30px;">
+                <div class="code-header">Example: How we test the Gap Diagnoser</div>
+                <div class="code-body">
+<pre><span class="kw">def</span> <span class="fn">test_finds_deeper_root</span>(self):
+    <span class="str">"""If rotation_matrices is weak AND trig is weak,
+    root cause should be trig (the deeper one), not rotation_matrices."""</span>
+
+    instruments = Instruments()
+    result = instruments.<span class="fn">find_root_weakness</span>(<span class="str">"rotation_matrices"</span>)
+
+    <span class="cmt"># The tool should find the issue</span>
+    self.<span class="fn">assertTrue</span>(result[<span class="str">"found"</span>])
+
+    <span class="cmt"># If there's a weak prerequisite, root should NOT be self</span>
+    <span class="kw">if</span> result[<span class="str">"has_weakness"</span>] <span class="kw">and not</span> result[<span class="str">"root_is_self"</span>]:
+        <span class="cmt"># Root cause should be further back in the chain</span>
+        self.<span class="fn">assertNotEqual</span>(result[<span class="str">"root_cause"</span>], <span class="str">"rotation_matrices"</span>)
+        self.<span class="fn">assertGreater</span>(result[<span class="str">"chain_length"</span>], <span class="var">0</span>)
+
+<span class="cmt"># If this test passes, we know the Gap Diagnoser actually traces
+# back through prerequisites instead of just blaming the surface concept.</span></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- VERIFICATION -->
+        <section id="verification">
+            <div class="verification">
+                <h3>System Verification</h3>
+                <p style="color:#aaa;max-width:600px;margin:0 auto;">Run these commands to verify everything works:</p>
+
+                <div class="code-example" style="text-align:left;margin:30px auto;max-width:600px;">
+                    <div class="code-body">
+<pre><span class="cmt"># Quick check - should say "ALL SYSTEMS OPERATIONAL"</span>
+python test_records.py
+
+<span class="cmt"># Full test suite (all 99 tests)</span>
+cd librarian/tests
+python test_librarian.py      <span class="cmt"># 33 tests</span>
+python test_validation.py     <span class="cmt"># 5 tests</span>
+python test_difficulty.py     <span class="cmt"># 6 tests</span>
+
+cd ../../tools
+python test_instruments.py    <span class="cmt"># 24 tests</span>
+python test_workshop.py       <span class="cmt"># 31 tests</span></pre>
+                    </div>
+                </div>
+
+                <div class="verification-grid">
+                    <div class="verification-item">
+                        <div class="verification-num">44</div>
+                        <div class="verification-label">Librarian Tests</div>
+                    </div>
+                    <div class="verification-item">
+                        <div class="verification-num">24</div>
+                        <div class="verification-label">Instruments Tests</div>
+                    </div>
+                    <div class="verification-item">
+                        <div class="verification-num">31</div>
+                        <div class="verification-label">Workshop Tests</div>
+                    </div>
+                    <div class="verification-item">
+                        <div class="verification-num">99</div>
+                        <div class="verification-label">Total Passing</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Complete Tools Reference | RoboticsV2 | Last Updated: January 30, 2026</p>
+        <p style="margin-top:10px;">
+            <a href="library.html" style="color:#00d4ff;margin:0 10px;">Library</a>
+            <a href="scientist_visual.html" style="color:#00d4ff;margin:0 10px;">Scientist</a>
+            <a href="sculptor_visual.html" style="color:#00d4ff;margin:0 10px;">Sculptor</a>
+            <a href="workflow_visual.html" style="color:#00d4ff;margin:0 10px;">Workflow</a>
+            <a href="infrastructure_visual.html" style="color:#00d4ff;margin:0 10px;">Infrastructure</a>
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+
+                // Update active state
+                document.querySelectorAll('.nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 250) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

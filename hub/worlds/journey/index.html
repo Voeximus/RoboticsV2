@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSEI - Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #08090c;
+            --bg-secondary: #0e1014;
+            --bg-tertiary: #14171c;
+            --accent-red: #c41e3a;
+            --accent-red-glow: rgba(196, 30, 58, 0.3);
+            --accent-gold: #c4a35a;
+            --accent-gold-glow: rgba(196, 163, 90, 0.3);
+            --text-primary: #e2e0dc;
+            --text-muted: #4a4844;
+            --text-dim: #2a2824;
+            --success: #4a8c5a;
+            --success-glow: rgba(74, 140, 90, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Grid background */
+        .grid-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(196, 30, 58, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(196, 30, 58, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient corner glow */
+        .corner-glow {
+            position: fixed;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            filter: blur(150px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            top: -200px; left: -200px;
+            background: var(--accent-red);
+            animation: glow-pulse 8s ease-in-out infinite;
+        }
+
+        .corner-glow-2 {
+            position: fixed;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+            bottom: -150px; right: -150px;
+            background: var(--accent-gold);
+            animation: glow-pulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(1.15); }
+        }
+
+        /* Compass rose - navigation theme */
+        .compass-rose {
+            position: fixed;
+            top: 15%;
+            right: 8%;
+            width: 120px;
+            height: 120px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+            animation: compass-rotate 120s linear infinite;
+        }
+
+        .compass-rose::before {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            color: var(--accent-red);
+        }
+
+        .compass-rose::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border: 1px solid var(--accent-red);
+            border-radius: 50%;
+        }
+
+        @keyframes compass-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Path trail lines */
+        .path-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.08;
+        }
+
+        .path-trail-1 {
+            top: 20%;
+            left: 5%;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+            transform: rotate(25deg);
+            animation: trail-pulse 4s ease-in-out infinite;
+        }
+
+        .path-trail-2 {
+            top: 45%;
+            left: 3%;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+            transform: rotate(-15deg);
+            animation: trail-pulse 4s ease-in-out infinite 1s;
+        }
+
+        .path-trail-3 {
+            bottom: 30%;
+            right: 5%;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            transform: rotate(35deg);
+            animation: trail-pulse 4s ease-in-out infinite 2s;
+        }
+
+        @keyframes trail-pulse {
+            0%, 100% { opacity: 0.06; }
+            50% { opacity: 0.15; }
+        }
+
+        /* Milestone markers */
+        .milestone-marker {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 24px;
+            color: var(--accent-red);
+            opacity: 0.1;
+            animation: marker-glow 6s ease-in-out infinite;
+        }
+
+        .milestone-1 { top: 25%; left: 8%; animation-delay: 0s; }
+        .milestone-2 { top: 55%; right: 6%; animation-delay: 2s; }
+        .milestone-3 { bottom: 20%; left: 12%; animation-delay: 4s; }
+
+        @keyframes marker-glow {
+            0%, 100% { opacity: 0.08; transform: scale(1); }
+            50% { opacity: 0.18; transform: scale(1.1); }
+        }
+
+        /* Ascending chevrons */
+        .chevron-pattern {
+            position: fixed;
+            bottom: 25%;
+            left: 4%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        .chevron {
+            width: 30px;
+            height: 15px;
+            border-left: 2px solid var(--accent-red);
+            border-top: 2px solid var(--accent-red);
+            transform: rotate(45deg);
+            margin-bottom: 8px;
+            animation: chevron-rise 3s ease-in-out infinite;
+        }
+
+        .chevron:nth-child(1) { animation-delay: 0s; opacity: 0.3; }
+        .chevron:nth-child(2) { animation-delay: 0.2s; opacity: 0.5; }
+        .chevron:nth-child(3) { animation-delay: 0.4s; opacity: 0.7; }
+        .chevron:nth-child(4) { animation-delay: 0.6s; opacity: 1; }
+
+        @keyframes chevron-rise {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(-5px); }
+        }
+
+        /* Floating journey particles */
+        .journey-particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: 0 0 8px var(--accent-red);
+            animation: particle-journey 25s linear infinite;
+        }
+
+        @keyframes particle-journey {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) translateX(30px); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: linear-gradient(180deg, var(--bg-void) 60%, transparent);
+            z-index: 100;
+            opacity: 0;
+            animation: header-fade 0.6s ease 0.2s forwards;
+        }
+
+        @keyframes header-fade {
+            to { opacity: 1; }
+        }
+
+        .back-btn {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        .back-btn:hover { color: var(--accent-red); }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--accent-red);
+        }
+
+        .header-progress {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .header-progress span {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Tower - with shift animation */
+        .tower-container {
+            position: relative;
+            z-index: 1;
+            padding: 100px 0 150px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .tower-container.shifted {
+            transform: translateX(-250px);
+        }
+
+        /* Central spine - absolute so it moves with tower */
+        .spine {
+            position: absolute;
+            left: 50%;
+            top: 80px;
+            bottom: 80px;
+            width: 2px;
+            background: linear-gradient(180deg,
+                var(--accent-red) 0%,
+                var(--accent-red) 20%,
+                var(--text-muted) 50%,
+                var(--text-dim) 80%,
+                transparent 100%);
+            transform: translateX(-50%) scaleY(0);
+            transform-origin: top center;
+            z-index: 0;
+            opacity: 0;
+        }
+
+        .spine.animate-in {
+            animation: spine-draw 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes spine-draw {
+            0% { transform: translateX(-50%) scaleY(0); opacity: 0; }
+            100% { transform: translateX(-50%) scaleY(1); opacity: 1; }
+        }
+
+        /* Floor/Level */
+        .floor {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            padding: 35px 40px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 0;
+        }
+
+        .floor.animate-in {
+            animation: floor-appear 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes floor-appear {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Central node */
+        .floor::before {
+            content: '';
+            position: absolute;
+            left: 50%; top: 50%;
+            width: 18px; height: 18px;
+            background: var(--bg-void);
+            border: 3px solid var(--text-muted);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background 0.3s ease;
+            z-index: 2;
+        }
+
+        .floor.animate-in::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .floor.animate-in:hover::before {
+            transform: translate(-50%, -50%) scale(1.2);
+            border-color: var(--accent-red);
+            box-shadow: 0 0 25px var(--accent-red-glow);
+        }
+
+        /* Floor states */
+        .floor.locked { pointer-events: none; }
+        .floor.locked::before { border-color: var(--text-dim); opacity: 0.5; }
+        .floor.available::before { border-color: var(--accent-red); }
+        .floor.learning::before { border-color: var(--accent-red); background: var(--accent-red); animation: pulse 2s ease-in-out infinite; }
+        .floor.testing::before { border-color: var(--accent-red); background: var(--accent-red); }
+        .floor.operational::before { border-color: var(--success); background: var(--success); }
+        .floor.frontier::before { border-color: var(--accent-gold); background: var(--accent-gold); animation: frontier-pulse 1.5s ease-in-out infinite; }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 10px var(--accent-red-glow); }
+            50% { box-shadow: 0 0 30px var(--accent-red-glow); }
+        }
+
+        @keyframes frontier-pulse {
+            0%, 100% { box-shadow: 0 0 15px var(--accent-gold-glow); }
+            50% { box-shadow: 0 0 40px var(--accent-gold-glow); }
+        }
+
+        /* Floor content - alternates left/right */
+        .floor-content {
+            position: absolute;
+            top: 50%;
+            width: 250px;
+            opacity: 0;
+            transition: opacity 0.4s ease 0.15s, transform 0.4s ease 0.15s;
+        }
+
+        .floor:nth-child(odd) .floor-content {
+            right: calc(50% + 35px);
+            text-align: right;
+            transform: translateY(-50%) translateX(-20px);
+        }
+        .floor:nth-child(even) .floor-content {
+            left: calc(50% + 35px);
+            text-align: left;
+            transform: translateY(-50%) translateX(20px);
+        }
+
+        .floor.animate-in .floor-content {
+            opacity: 0.6;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        .floor.animate-in:hover .floor-content { opacity: 1; }
+        .floor.animate-in.locked .floor-content { opacity: 0.3; }
+
+        .floor-level { font-size: 11px; letter-spacing: 3px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+        .floor-title { font-size: 20px; font-weight: 600; margin-bottom: 6px; transition: color 0.3s; }
+        .floor:hover .floor-title { color: var(--accent-red); }
+        .floor.frontier .floor-title, .floor.frontier:hover .floor-title { color: var(--accent-gold); }
+        .floor.operational .floor-title { color: var(--text-primary); }
+
+        .floor-status { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+        .floor.learning .floor-status { color: var(--accent-red); }
+        .floor.operational .floor-status { color: var(--success); }
+        .floor.frontier .floor-status { color: var(--accent-gold); }
+
+        /* Sub-topic progress dots */
+        .floor-subtopics { display: flex; gap: 6px; margin-top: 8px; }
+        .floor:nth-child(odd) .floor-subtopics { justify-content: flex-end; }
+        .subtopic-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); transition: all 0.3s; }
+        .subtopic-dot.complete { background: var(--accent-red); }
+        .subtopic-dot.current { background: var(--bg-void); border: 2px solid var(--accent-red); box-shadow: 0 0 8px var(--accent-red-glow); }
+
+        /* "You are here" indicator */
+        .floor.learning .floor-content::after {
+            content: '◄';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: var(--accent-red);
+            animation: here-pulse 1.5s ease-in-out infinite;
+        }
+        .floor.learning:nth-child(odd) .floor-content::after { left: -25px; content: '►'; }
+        .floor.learning:nth-child(even) .floor-content::after { right: -25px; }
+
+        @keyframes here-pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* ============================================
+           DETAIL PANEL - SLIDE FROM RIGHT
+           ============================================ */
+        .detail-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 1px solid rgba(196, 30, 58, 0.2);
+            z-index: 150;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .detail-panel.active {
+            transform: translateX(0);
+        }
+
+        .detail-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(196, 30, 58, 0.15);
+        }
+
+        .detail-back {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        .detail-back:hover { color: var(--accent-red); }
+
+        .detail-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-red);
+            margin-bottom: 8px;
+        }
+
+        .detail-status {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .detail-body {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .detail-section { margin-bottom: 35px; }
+        .detail-section-title {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .detail-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-primary);
+            opacity: 0.8;
+        }
+
+        .subtopic-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .subtopic-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-tertiary);
+            border-left: 3px solid var(--text-dim);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .subtopic-item:hover { background: rgba(196, 30, 58, 0.1); border-left-color: var(--accent-red); }
+        .subtopic-item.complete { border-left-color: var(--success); }
+        .subtopic-item.current { border-left-color: var(--accent-red); background: rgba(196, 30, 58, 0.1); }
+
+        .subtopic-icon {
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        .subtopic-item.complete .subtopic-icon { background: var(--success); border-color: var(--success); color: var(--bg-void); }
+        .subtopic-item.current .subtopic-icon { border-color: var(--accent-red); }
+
+        .subtopic-name { font-size: 14px; font-weight: 500; }
+        .subtopic-dims { font-size: 11px; color: var(--text-muted); }
+
+        .detail-footer {
+            padding: 25px 30px;
+            border-top: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .lesson-btn {
+            width: 100%;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: var(--accent-red);
+            color: var(--text-primary);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .lesson-btn:hover { box-shadow: 0 0 30px var(--accent-red-glow); }
+
+        /* ============================================
+           FRONTIER/SCULPTOR PANEL
+           ============================================ */
+        .frontier-panel {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg-void);
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .frontier-panel.active { opacity: 1; pointer-events: all; }
+
+        .frontier-back {
+            position: absolute;
+            top: 20px; left: 40px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .frontier-back:hover { color: var(--accent-gold); }
+
+        .frontier-content { text-align: center; max-width: 600px; padding: 40px; }
+
+        .frontier-icon {
+            font-size: 60px;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+            animation: frontier-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes frontier-glow {
+            0%, 100% { text-shadow: 0 0 20px var(--accent-gold-glow); }
+            50% { text-shadow: 0 0 40px var(--accent-gold-glow), 0 0 60px var(--accent-gold-glow); }
+        }
+
+        .frontier-title { font-size: 36px; font-weight: 700; color: var(--accent-gold); margin-bottom: 15px; }
+        .frontier-subtitle { font-size: 16px; color: var(--text-muted); margin-bottom: 40px; line-height: 1.7; }
+
+        .frontier-protocol {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(196, 163, 90, 0.2);
+            padding: 25px;
+            text-align: left;
+            margin-bottom: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-primary);
+            line-height: 1.6;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .frontier-protocol .label { color: var(--accent-gold); }
+
+        .frontier-btn {
+            padding: 18px 50px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: var(--accent-gold);
+            color: var(--bg-void);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .frontier-btn:hover { box-shadow: 0 0 40px var(--accent-gold-glow); }
+
+        /* Transition overlay */
+        .transition-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-void);
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .transition-overlay.active { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="grid-layer"></div>
+    <div class="corner-glow"></div>
+    <div class="corner-glow-2"></div>
+
+    <!-- Journey themed background -->
+    <div class="compass-rose"></div>
+    <div class="path-trail path-trail-1"></div>
+    <div class="path-trail path-trail-2"></div>
+    <div class="path-trail path-trail-3"></div>
+    <div class="milestone-marker milestone-1">◆</div>
+    <div class="milestone-marker milestone-2">◆</div>
+    <div class="milestone-marker milestone-3">◆</div>
+    <div class="chevron-pattern">
+        <div class="chevron"></div>
+        <div class="chevron"></div>
+        <div class="chevron"></div>
+        <div class="chevron"></div>
+    </div>
+    <div class="journey-particle" style="left: 15%; animation-delay: 0s;"></div>
+    <div class="journey-particle" style="left: 30%; animation-delay: 5s;"></div>
+    <div class="journey-particle" style="left: 70%; animation-delay: 10s;"></div>
+    <div class="journey-particle" style="left: 85%; animation-delay: 15s;"></div>
+
+    <div class="transition-overlay" id="transitionOverlay"></div>
+
+    <!-- Main Header -->
+    <header class="header">
+        <a href="../../courtyard.html" class="back-btn" id="backBtn">← COURTYARD</a>
+        <div class="header-title">Journey</div>
+        <div class="header-progress"><span id="progressCount">2</span> / 74 Mastered</div>
+    </header>
+
+    <!-- Tower View (Main) -->
+    <div class="tower-container" id="towerView">
+        <div class="spine"></div>
+
+        <!-- Floors dynamically generated, showing sample structure -->
+        <div class="floor operational" data-concept="trigonometry" data-state="operational">
+            <div class="floor-content">
+                <div class="floor-level">Level 01</div>
+                <div class="floor-title">Trigonometry</div>
+                <div class="floor-status">Mastered</div>
+                <div class="floor-subtopics">
+                    <div class="subtopic-dot complete"></div>
+                    <div class="subtopic-dot complete"></div>
+                    <div class="subtopic-dot complete"></div>
+                    <div class="subtopic-dot complete"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="floor learning" data-concept="coordinate_systems" data-state="learning">
+            <div class="floor-content">
+                <div class="floor-level">Level 02</div>
+                <div class="floor-title">Coordinate Systems</div>
+                <div class="floor-status">In Progress</div>
+                <div class="floor-subtopics">
+                    <div class="subtopic-dot complete"></div>
+                    <div class="subtopic-dot current"></div>
+                    <div class="subtopic-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="floor available" data-concept="rotation_matrices" data-state="available">
+            <div class="floor-content">
+                <div class="floor-level">Level 03</div>
+                <div class="floor-title">Rotation Matrices</div>
+                <div class="floor-status">Available</div>
+                <div class="floor-subtopics">
+                    <div class="subtopic-dot"></div>
+                    <div class="subtopic-dot"></div>
+                    <div class="subtopic-dot"></div>
+                    <div class="subtopic-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="floor frontier" data-concept="euler_angles" data-state="frontier">
+            <div class="floor-content">
+                <div class="floor-level">Frontier</div>
+                <div class="floor-title">Euler Angles</div>
+                <div class="floor-status">Create Lesson</div>
+            </div>
+        </div>
+
+        <div class="floor locked" data-concept="quaternions" data-state="locked">
+            <div class="floor-content">
+                <div class="floor-level">Level 05</div>
+                <div class="floor-title">Quaternions</div>
+                <div class="floor-status">Locked</div>
+            </div>
+        </div>
+
+        <div class="floor locked" data-concept="homogeneous_transforms" data-state="locked">
+            <div class="floor-content">
+                <div class="floor-level">Level 06</div>
+                <div class="floor-title">Homogeneous Transforms</div>
+                <div class="floor-status">Locked</div>
+            </div>
+        </div>
+
+        <div class="floor locked" data-concept="dh_parameters" data-state="locked">
+            <div class="floor-content">
+                <div class="floor-level">Level 07</div>
+                <div class="floor-title">DH Parameters</div>
+                <div class="floor-status">Locked</div>
+            </div>
+        </div>
+
+        <div class="floor locked" data-concept="forward_kinematics" data-state="locked">
+            <div class="floor-content">
+                <div class="floor-level">Level 08</div>
+                <div class="floor-title">Forward Kinematics</div>
+                <div class="floor-status">Locked</div>
+            </div>
+        </div>
+
+        <div class="floor locked" data-concept="inverse_kinematics" data-state="locked">
+            <div class="floor-content">
+                <div class="floor-level">Level 09</div>
+                <div class="floor-title">Inverse Kinematics</div>
+                <div class="floor-status">Locked</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Concept Detail Panel - Slides from right -->
+    <div class="detail-panel" id="detailPanel">
+        <div class="detail-header">
+            <div class="detail-back" id="detailBack">← BACK</div>
+            <div class="detail-title" id="detailTitle">Coordinate Systems</div>
+            <div class="detail-status" id="detailStatus">In Progress — 1/3 Complete</div>
+        </div>
+        <div class="detail-body">
+            <div class="detail-section">
+                <div class="detail-section-title">About</div>
+                <div class="detail-description" id="detailDesc">
+                    Understanding reference frames. How robots interpret position and orientation relative to different coordinate systems.
+                </div>
+            </div>
+            <div class="detail-section">
+                <div class="detail-section-title">Sub-topics</div>
+                <div class="subtopic-list" id="subtopicList">
+                    <div class="subtopic-item complete">
+                        <div class="subtopic-icon">✓</div>
+                        <div>
+                            <div class="subtopic-name">Cartesian Coordinates</div>
+                            <div class="subtopic-dims">mechanism_trace, component_role</div>
+                        </div>
+                    </div>
+                    <div class="subtopic-item current">
+                        <div class="subtopic-icon">2</div>
+                        <div>
+                            <div class="subtopic-name">Polar & Cylindrical</div>
+                            <div class="subtopic-dims">transfer, mechanism_trace</div>
+                        </div>
+                    </div>
+                    <div class="subtopic-item">
+                        <div class="subtopic-icon">3</div>
+                        <div>
+                            <div class="subtopic-name">Spherical Coordinates</div>
+                            <div class="subtopic-dims">solve, transfer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="detail-footer">
+            <button class="lesson-btn" id="startLessonBtn">Continue Learning</button>
+        </div>
+    </div>
+
+    <!-- Frontier/Sculptor Panel -->
+    <div class="frontier-panel" id="frontierPanel">
+        <div class="frontier-back" id="frontierBack">← BACK TO PATH</div>
+        <div class="frontier-content">
+            <div class="frontier-icon">✦</div>
+            <div class="frontier-title">You've Reached the Frontier</div>
+            <div class="frontier-subtitle">
+                This lesson doesn't exist yet. The path forward requires creation.<br>
+                Copy the protocol below and give it to Claude to create your next lesson.
+            </div>
+
+            <div class="frontier-protocol" id="frontierProtocol">
+<span class="label">[SCULPTOR]</span> PROTOCOL — CREATE LESSON
+
+<span class="label">CONCEPT:</span> euler_angles
+<span class="label">PREREQUISITES:</span> rotation_matrices (OPERATIONAL required)
+
+<span class="label">EXECUTE:</span>
+1. Read SCULPTOR.md for creation rules
+2. Run Workshop.assemble_context('euler_angles')
+3. Create lesson following COMMISSION.md structure
+4. Run Workshop.validate_lesson()
+5. Run Workshop.deploy_lesson()
+
+<span class="label">CONFIRM:</span>
+□ Lesson file created at lessons/euler_angles/
+□ Manifest updated
+□ State set to AVAILABLE
+            </div>
+
+            <button class="frontier-btn" id="copyProtocolBtn">Copy Protocol</button>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentView = 'tower'; // 'tower', 'detail', 'frontier'
+        let currentConcept = null;
+
+        // Elements
+        const towerView = document.getElementById('towerView');
+        const detailPanel = document.getElementById('detailPanel');
+        const frontierPanel = document.getElementById('frontierPanel');
+        const transitionOverlay = document.getElementById('transitionOverlay');
+        const floors = document.querySelectorAll('.floor');
+
+        const detailBack = document.getElementById('detailBack');
+        const frontierBack = document.getElementById('frontierBack');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailStatus = document.getElementById('detailStatus');
+        const detailDesc = document.getElementById('detailDesc');
+        const subtopicList = document.getElementById('subtopicList');
+
+        // Concept data (would come from Librarian in production)
+        const conceptData = {
+            trigonometry: {
+                title: 'Trigonometry',
+                description: 'Foundation of spatial reasoning. Sine, cosine, tangent and their role in describing rotations, angles, and positions in 2D and 3D space.',
+                status: 'Mastered',
+                subtopics: [
+                    { name: 'Trig Ratios', dims: 'mechanism_trace, component_role', complete: true },
+                    { name: 'Unit Circle', dims: 'mechanism_trace, transfer', complete: true },
+                    { name: 'Inverse Functions', dims: 'transfer, misconception_resistance', complete: true },
+                    { name: 'Applications', dims: 'solve, build', complete: true }
+                ]
+            },
+            coordinate_systems: {
+                title: 'Coordinate Systems',
+                description: 'Understanding reference frames. How robots interpret position and orientation relative to different coordinate systems.',
+                status: 'In Progress',
+                subtopics: [
+                    { name: 'Cartesian Coordinates', dims: 'mechanism_trace, component_role', complete: true },
+                    { name: 'Polar & Cylindrical', dims: 'transfer, mechanism_trace', complete: false, current: true },
+                    { name: 'Spherical Coordinates', dims: 'solve, transfer', complete: false }
+                ]
+            },
+            rotation_matrices: {
+                title: 'Rotation Matrices',
+                description: 'Mathematical representation of orientation. How to encode and combine rotations in 3D space using matrix operations.',
+                status: 'Available',
+                subtopics: [
+                    { name: '2D Rotation', dims: 'mechanism_trace, component_role', complete: false },
+                    { name: '3D Rotation Basics', dims: 'mechanism_trace, transfer', complete: false },
+                    { name: 'Composition', dims: 'solve, transfer', complete: false },
+                    { name: 'Properties', dims: 'misconception_resistance, build', complete: false }
+                ]
+            }
+        };
+
+        // Entrance animation - staggered reveal
+        function animateEntrance() {
+            const spine = document.querySelector('.spine');
+
+            // Start spine drawing
+            setTimeout(() => {
+                spine.classList.add('animate-in');
+            }, 100);
+
+            // Stagger floor animations
+            floors.forEach((floor, index) => {
+                setTimeout(() => {
+                    floor.classList.add('animate-in');
+                }, 300 + (index * 100)); // 100ms stagger between each floor
+            });
+        }
+
+        // Run entrance animation on page load
+        document.addEventListener('DOMContentLoaded', animateEntrance);
+
+        // Tower shift function
+        function shiftTower(shift) {
+            if (shift) {
+                towerView.classList.add('shifted');
+            } else {
+                towerView.classList.remove('shifted');
+            }
+        }
+
+        // Floor click handler
+        floors.forEach(floor => {
+            floor.addEventListener('click', () => {
+                const state = floor.dataset.state;
+                const concept = floor.dataset.concept;
+
+                if (state === 'locked') return;
+
+                currentConcept = concept;
+
+                if (state === 'frontier') {
+                    showFrontierPanel(concept);
+                } else {
+                    showDetailPanel(concept, state);
+                }
+            });
+        });
+
+        // Show detail panel with tower shift
+        function showDetailPanel(concept, state) {
+            const data = conceptData[concept];
+            if (!data) {
+                // Fallback for concepts without mock data
+                detailTitle.textContent = concept.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                detailStatus.textContent = state;
+                detailDesc.textContent = 'Concept details loading...';
+                subtopicList.innerHTML = '<div class="subtopic-item"><div class="subtopic-icon">1</div><div><div class="subtopic-name">Loading...</div></div></div>';
+            } else {
+                detailTitle.textContent = data.title;
+                detailStatus.textContent = data.status;
+                detailDesc.textContent = data.description;
+
+                // Build subtopic list
+                const completedCount = data.subtopics.filter(st => st.complete).length;
+                detailStatus.textContent = `${data.status} — ${completedCount}/${data.subtopics.length} Complete`;
+
+                subtopicList.innerHTML = data.subtopics.map((st, i) => `
+                    <div class="subtopic-item ${st.complete ? 'complete' : ''} ${st.current ? 'current' : ''}">
+                        <div class="subtopic-icon">${st.complete ? '✓' : i + 1}</div>
+                        <div>
+                            <div class="subtopic-name">${st.name}</div>
+                            <div class="subtopic-dims">${st.dims}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            currentView = 'detail';
+            detailPanel.classList.add('active');
+            shiftTower(true);
+        }
+
+        // Show frontier panel (no tower shift - full screen takeover)
+        function showFrontierPanel(concept) {
+            // Update protocol with concept name
+            const protocol = document.getElementById('frontierProtocol');
+            protocol.innerHTML = `<span class="label">[SCULPTOR]</span> PROTOCOL — CREATE LESSON
+
+<span class="label">CONCEPT:</span> ${concept}
+<span class="label">PREREQUISITES:</span> Check library.json for required concepts
+
+<span class="label">EXECUTE:</span>
+1. Read SCULPTOR.md for creation rules
+2. Run Workshop.assemble_context('${concept}')
+3. Create lesson following COMMISSION.md structure
+4. Run Workshop.validate_lesson()
+5. Run Workshop.deploy_lesson()
+
+<span class="label">CONFIRM:</span>
+□ Lesson file created at lessons/${concept}/
+□ Manifest updated
+□ State set to AVAILABLE`;
+
+            currentView = 'frontier';
+            frontierPanel.classList.add('active');
+        }
+
+        // Back handlers
+        detailBack.addEventListener('click', () => {
+            detailPanel.classList.remove('active');
+            shiftTower(false);
+            currentView = 'tower';
+        });
+
+        frontierBack.addEventListener('click', () => {
+            frontierPanel.classList.remove('active');
+            currentView = 'tower';
+        });
+
+        // Copy protocol button
+        document.getElementById('copyProtocolBtn').addEventListener('click', () => {
+            const protocol = document.getElementById('frontierProtocol').textContent;
+            navigator.clipboard.writeText(protocol).then(() => {
+                const btn = document.getElementById('copyProtocolBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => {
+                    btn.textContent = 'Copy Protocol';
+                }, 2000);
+            });
+        });
+
+        // Start lesson button
+        document.getElementById('startLessonBtn').addEventListener('click', () => {
+            // In production, this would load the actual lesson
+            alert('Lesson would load here. In production, this navigates to the lesson page.');
+        });
+
+        // Back to courtyard with transition
+        document.getElementById('backBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            transitionOverlay.classList.add('active');
+            setTimeout(() => {
+                window.location.href = '../../courtyard.html';
+            }, 400);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (currentView === 'detail') {
+                    detailPanel.classList.remove('active');
+                    shiftTower(false);
+                    currentView = 'tower';
+                } else if (currentView === 'frontier') {
+                    frontierPanel.classList.remove('active');
+                    currentView = 'tower';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

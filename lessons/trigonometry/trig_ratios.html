@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometric Ratios | Sensei</title>
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+</head>
+<body data-lesson-id="trigonometry" data-sub-topic-id="trig_ratios">
+
+    <header class="phase-indicator">
+        <span class="phase-name">HOOK</span>
+    </header>
+
+    <main class="phase-container">
+
+        <!-- HOOK Phase -->
+        <section class="phase active" data-phase="HOOK">
+            <div class="phase-content">
+                <h1>Trigonometric Ratios</h1>
+                <p>You're building a robot arm. The motor rotates the arm by some angle, but you need to know where the tip ends up in <strong>x-y coordinates</strong>. The motor speaks in angles. The world speaks in positions.</p>
+                <p>How do you translate between them?</p>
+                <p>Here's the key insight: <strong>every position problem involving angles can be broken down into right triangles</strong>. And right triangles have a beautiful property - once you know one angle and one side, you know <em>everything</em>.</p>
+                <p>The ratios that make this translation possible are called <strong>sine</strong>, <strong>cosine</strong>, and <strong>tangent</strong>.</p>
+            </div>
+        </section>
+
+        <!-- MECHANISM Phase -->
+        <section class="phase" data-phase="MECHANISM">
+            <div class="phase-content">
+                <h2>How It Works</h2>
+                <p>Start with a right triangle. It has three sides:</p>
+                <ul>
+                    <li><strong>Hypotenuse</strong> - the longest side, opposite the 90° angle</li>
+                    <li><strong>Opposite</strong> - the side across from the angle you're measuring</li>
+                    <li><strong>Adjacent</strong> - the side next to the angle (that isn't the hypotenuse)</li>
+                </ul>
+                <p>Now here's what makes triangles magical: if you fix the angle, the <em>ratios</em> between these sides are always the same, no matter how big the triangle is.</p>
+                <p>A tiny triangle with a 30° angle has the <strong>same ratios</strong> as a massive triangle with a 30° angle. The triangles scale, but the ratios don't.</p>
+                <p>We give these ratios names:</p>
+                <ul>
+                    <li><strong>Sine</strong> = opposite ÷ hypotenuse <span class="muted">(how much "up" per unit of hypotenuse)</span></li>
+                    <li><strong>Cosine</strong> = adjacent ÷ hypotenuse <span class="muted">(how much "across" per unit of hypotenuse)</span></li>
+                    <li><strong>Tangent</strong> = opposite ÷ adjacent <span class="muted">(how much "up" per unit "across")</span></li>
+                </ul>
+                <p>Think of the hypotenuse as your robot arm. Sine tells you how much vertical reach you get. Cosine tells you how much horizontal reach.</p>
+            </div>
+        </section>
+
+        <!-- GATE 1: ARTICULATE (mechanism_trace) -->
+        <section class="phase gate" data-phase="GATE" data-gate-id="gate_trig_ratios_01" data-gate-type="ARTICULATE">
+            <div class="phase-content">
+                <h2>Check Your Understanding</h2>
+
+                <div class="gate-prompt">
+                    <p>In your own words: <strong>why do the trig ratios stay the same when you scale a triangle up or down?</strong></p>
+                </div>
+
+                <div class="gate-response" data-type="articulate">
+                    <label>Explain the mechanism:</label>
+                    <textarea id="response-gate_trig_ratios_01" rows="5" placeholder="The ratios stay constant because..."></textarea>
+                </div>
+
+                <button class="gate-submit" onclick="submitGate('gate_trig_ratios_01')">Submit</button>
+
+                <div class="gate-acknowledge" hidden>
+                    <p>Response recorded.</p>
+                </div>
+            </div>
+
+            <script type="application/json" class="gate-metadata">
+            {
+                "dimensions_tested": ["mechanism_trace"],
+                "rubric": {
+                    "1.0": "Explains that scaling preserves angles, and same angles mean same ratios of sides (similar triangles)",
+                    "0.7": "Mentions similar triangles or proportional sides but doesn't fully connect to angle preservation",
+                    "0.4": "Vague reference to 'proportions' without geometric reasoning",
+                    "0.0": "No understanding of why ratios are preserved"
+                }
+            }
+            </script>
+        </section>
+
+        <!-- FORMALIZE Phase -->
+        <section class="phase" data-phase="FORMALIZE">
+            <div class="phase-content">
+                <h2>The Mathematics</h2>
+
+                <p>For a right triangle with angle <span class="math">\alpha</span>:</p>
+
+                <div class="math-block">
+                    <span class="math-label">SINE</span>
+                    <span class="math">\sin\alpha = \frac{\text{opposite}}{\text{hypotenuse}}</span>
+                </div>
+
+                <div class="math-block">
+                    <span class="math-label">COSINE</span>
+                    <span class="math">\cos\alpha = \frac{\text{adjacent}}{\text{hypotenuse}}</span>
+                </div>
+
+                <div class="math-block">
+                    <span class="math-label">TANGENT</span>
+                    <span class="math">\tan\alpha = \frac{\text{opposite}}{\text{adjacent}} = \frac{\sin\alpha}{\cos\alpha}</span>
+                </div>
+
+                <p>Notice: tangent is just sine divided by cosine. Two ratios give you the third.</p>
+
+                <p>And from the Pythagorean theorem (<span class="math">a^2 + b^2 = c^2</span>), we get:</p>
+
+                <div class="math-block">
+                    <span class="math-label">PYTHAGOREAN IDENTITY</span>
+                    <span class="math">\sin^2\alpha + \cos^2\alpha = 1</span>
+                </div>
+
+                <p>This means sine and cosine are <strong>bound together</strong> - knowing one constrains the other.</p>
+            </div>
+        </section>
+
+        <!-- GATE 2: ARTICULATE (component_role) -->
+        <section class="phase gate" data-phase="GATE" data-gate-id="gate_trig_ratios_02" data-gate-type="ARTICULATE">
+            <div class="phase-content">
+                <h2>Check Your Understanding</h2>
+
+                <div class="gate-prompt">
+                    <p><strong>Why do we need both sine and cosine?</strong> Why not just one ratio?</p>
+                </div>
+
+                <div class="gate-response" data-type="articulate">
+                    <label>Explain why both are needed:</label>
+                    <textarea id="response-gate_trig_ratios_02" rows="5" placeholder="We need both because..."></textarea>
+                </div>
+
+                <button class="gate-submit" onclick="submitGate('gate_trig_ratios_02')">Submit</button>
+
+                <div class="gate-acknowledge" hidden>
+                    <p>Response recorded.</p>
+                </div>
+            </div>
+
+            <script type="application/json" class="gate-metadata">
+            {
+                "dimensions_tested": ["component_role"],
+                "rubric": {
+                    "1.0": "Explains that sine and cosine capture different components (vertical vs horizontal), and you need both to fully specify a position",
+                    "0.7": "Mentions they measure different things but doesn't clearly explain the x-y decomposition",
+                    "0.4": "Vague answer about 'different purposes'",
+                    "0.0": "No understanding of why both ratios are necessary"
+                }
+            }
+            </script>
+        </section>
+
+        <!-- VISUALIZE Phase -->
+        <section class="phase" data-phase="VISUALIZE">
+            <div class="phase-content">
+                <h2>See It</h2>
+
+                <div class="viz-container">
+                    <div class="viz-canvas">
+                        <canvas id="viz-trig-ratios" width="600" height="400"></canvas>
+                    </div>
+                    <div class="viz-controls">
+                        <span class="slider-label">Angle:</span>
+                        <input type="range" id="angle-slider" min="5" max="85" value="45">
+                        <span id="angle-value">45</span>°
+                        <button class="viz-reset secondary" onclick="resetVisualization()">Reset</button>
+                    </div>
+                </div>
+
+                <div class="viz-readout" style="display: flex; gap: 40px; margin-top: 20px; font-size: 14px;">
+                    <div><strong>sin(α)</strong> = <span id="sin-value">0.707</span></div>
+                    <div><strong>cos(α)</strong> = <span id="cos-value">0.707</span></div>
+                    <div><strong>tan(α)</strong> = <span id="tan-value">1.000</span></div>
+                </div>
+
+                <div class="guided-prompts" style="margin-top: 30px;">
+                    <p class="muted" style="margin-bottom: 15px;">Explore:</p>
+                    <div class="prompt" data-prompt="1" style="margin-bottom: 10px;">
+                        <p>→ Set angle to 30°. Notice how sine is about half - you get half the vertical reach.</p>
+                    </div>
+                    <div class="prompt" data-prompt="2" style="margin-bottom: 10px;">
+                        <p>→ Set angle to 60°. Compare to 30° - what swapped?</p>
+                    </div>
+                    <div class="prompt" data-prompt="3">
+                        <p>→ Watch the triangle as you drag. The hypotenuse stays fixed - only the projections change.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONNECT Phase -->
+        <section class="phase" data-phase="CONNECT">
+            <div class="phase-content">
+                <h2>The Bigger Picture</h2>
+
+                <div class="summary">
+                    <h3>What You Learned</h3>
+                    <ul>
+                        <li>Trig ratios convert between <strong>angles</strong> and <strong>side lengths</strong></li>
+                        <li>Ratios are constant for a given angle (similar triangles)</li>
+                        <li><strong>Sine</strong> = vertical component, <strong>Cosine</strong> = horizontal component</li>
+                        <li>Tangent = sine ÷ cosine (slope of the angle)</li>
+                    </ul>
+                </div>
+
+                <div class="connections" style="margin-top: 30px;">
+                    <div class="prereqs">
+                        <h3>This Built On</h3>
+                        <ul>
+                            <li>Right triangles and the Pythagorean theorem</li>
+                            <li>The concept of ratios and proportions</li>
+                        </ul>
+                    </div>
+                    <div class="unlocks" style="margin-top: 20px;">
+                        <h3>Next Up</h3>
+                        <ul>
+                            <li><strong>The Unit Circle</strong> - see these ratios as coordinates on a circle</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPLETE Phase -->
+        <section class="phase" data-phase="COMPLETE">
+            <div class="phase-content completion-screen">
+                <h1>Sub-Topic Complete</h1>
+
+                <div class="summary-card" style="background: var(--bg-tertiary); padding: 25px; margin: 30px 0;">
+                    <h3 style="color: var(--accent-gold);">Trigonometric Ratios</h3>
+                    <p>You now understand how sine, cosine, and tangent decompose angles into measurable lengths.</p>
+                </div>
+
+                <p id="complete-feedback" style="text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 14px;">
+                    Click <strong>Complete</strong> below to copy the protocol message.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="lesson-nav">
+        <button id="btn-back" disabled>Back</button>
+        <button id="btn-next">Next</button>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+    <script src="../scripts/lesson.js"></script>
+    <script src="../scripts/gates.js"></script>
+    <script src="../scripts/sync.js"></script>
+
+    <script>
+        // Visualization code
+        const canvas = document.getElementById('viz-trig-ratios');
+        const ctx = canvas.getContext('2d');
+        const slider = document.getElementById('angle-slider');
+        const angleValue = document.getElementById('angle-value');
+        const sinValue = document.getElementById('sin-value');
+        const cosValue = document.getElementById('cos-value');
+        const tanValue = document.getElementById('tan-value');
+
+        const centerX = 100;
+        const centerY = 300;
+        const hypLength = 250;
+
+        function drawVisualization(angleDeg) {
+            const angleRad = angleDeg * Math.PI / 180;
+            const sinA = Math.sin(angleRad);
+            const cosA = Math.cos(angleRad);
+            const tanA = Math.tan(angleRad);
+
+            // Calculate triangle points
+            const tipX = centerX + cosA * hypLength;
+            const tipY = centerY - sinA * hypLength;
+            const baseX = tipX;
+            const baseY = centerY;
+
+            // Clear
+            ctx.fillStyle = '#08090c';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Grid
+            ctx.strokeStyle = 'rgba(196, 30, 58, 0.08)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+
+            // Triangle fill
+            ctx.fillStyle = 'rgba(196, 30, 58, 0.1)';
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(tipX, tipY);
+            ctx.lineTo(baseX, baseY);
+            ctx.closePath();
+            ctx.fill();
+
+            // Adjacent (horizontal) - blue
+            ctx.strokeStyle = '#4a9cc5';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(baseX, baseY);
+            ctx.stroke();
+
+            // Opposite (vertical) - gold
+            ctx.strokeStyle = '#d4b36a';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(baseX, baseY);
+            ctx.lineTo(tipX, tipY);
+            ctx.stroke();
+
+            // Hypotenuse - white
+            ctx.strokeStyle = '#f0eeea';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(tipX, tipY);
+            ctx.stroke();
+
+            // Right angle marker
+            ctx.strokeStyle = '#5a5650';
+            ctx.lineWidth = 1;
+            const markerSize = 15;
+            ctx.beginPath();
+            ctx.moveTo(baseX - markerSize, baseY);
+            ctx.lineTo(baseX - markerSize, baseY - markerSize);
+            ctx.lineTo(baseX, baseY - markerSize);
+            ctx.stroke();
+
+            // Angle arc
+            ctx.strokeStyle = '#c41e3a';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 40, -angleRad, 0);
+            ctx.stroke();
+
+            // Labels
+            ctx.font = '600 14px Rajdhani';
+
+            // Hypotenuse label
+            ctx.fillStyle = '#f0eeea';
+            const hypMidX = (centerX + tipX) / 2 - 20;
+            const hypMidY = (centerY + tipY) / 2 - 10;
+            ctx.fillText('hyp', hypMidX, hypMidY);
+
+            // Adjacent label
+            ctx.fillStyle = '#4a9cc5';
+            ctx.fillText('adj (cos)', centerX + cosA * hypLength / 2 - 20, centerY + 25);
+
+            // Opposite label
+            ctx.fillStyle = '#d4b36a';
+            ctx.fillText('opp (sin)', baseX + 10, (centerY + tipY) / 2);
+
+            // Angle label
+            ctx.fillStyle = '#c41e3a';
+            ctx.fillText('α', centerX + 50, centerY - 10);
+
+            // Point
+            ctx.fillStyle = '#d4b36a';
+            ctx.beginPath();
+            ctx.arc(tipX, tipY, 6, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Update readout
+            angleValue.textContent = angleDeg;
+            sinValue.textContent = sinA.toFixed(3);
+            cosValue.textContent = cosA.toFixed(3);
+            tanValue.textContent = tanA.toFixed(3);
+        }
+
+        slider.addEventListener('input', (e) => {
+            drawVisualization(parseInt(e.target.value));
+        });
+
+        function resetVisualization() {
+            slider.value = 45;
+            drawVisualization(45);
+        }
+
+        // Initial draw
+        drawVisualization(45);
+    </script>
+
+</body>
+</html>

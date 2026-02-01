@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Library of Autonomous Robotics</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', Georgia, serif;
+            background: #0d0906;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #d4c4a8;
+        }
+
+        /* Library ambiance */
+        .ambiance {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(255, 180, 100, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 150, 80, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(30, 20, 10, 0.7) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        /* Dust particles */
+        .dust {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1px 1px at 100px 50px, rgba(255,220,180,0.3), transparent),
+                radial-gradient(1px 1px at 200px 150px, rgba(255,220,180,0.2), transparent),
+                radial-gradient(1px 1px at 300px 100px, rgba(255,220,180,0.15), transparent),
+                radial-gradient(1px 1px at 400px 200px, rgba(255,220,180,0.2), transparent);
+            background-size: 500px 300px;
+            animation: floatDust 20s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes floatDust {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-50px) translateX(30px); }
+        }
+
+        /* Header */
+        #header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 18px 50px;
+            background: linear-gradient(180deg, rgba(13,9,6,0.98) 0%, rgba(13,9,6,0.9) 60%, transparent 100%);
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #c9a868;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 15px rgba(200, 150, 50, 0.4);
+        }
+
+        #header .subtitle {
+            font-size: 11px;
+            color: #6a5a40;
+            font-style: italic;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .tab-btn {
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            padding: 14px 35px;
+            background: transparent;
+            border: 1px solid rgba(200, 150, 50, 0.15);
+            color: #6a5a40;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .tab-btn:first-child {
+            border-radius: 8px 0 0 8px;
+            border-right: none;
+        }
+
+        .tab-btn:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tab-btn:hover {
+            color: #c9a868;
+            background: rgba(200, 150, 50, 0.08);
+        }
+
+        .tab-btn.active {
+            color: #c9a868;
+            background: rgba(200, 150, 50, 0.15);
+            border-color: rgba(200, 150, 50, 0.3);
+            text-shadow: 0 0 20px rgba(200, 150, 50, 0.5);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a868, transparent);
+        }
+
+        /* Header navigation */
+        .header-nav {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: #5a4a35;
+            text-decoration: none;
+            font-size: 11px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        .header-nav a:hover {
+            color: #c9a868;
+            background: rgba(200, 150, 50, 0.12);
+        }
+
+        /* Main content */
+        #main {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        /* Tab panels */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== STACKS TAB ========== */
+        #stacks-panel {
+            padding: 30px 50px 50px;
+        }
+
+        .stacks-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stacks-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .stacks-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #c9a868;
+            letter-spacing: 6px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 20px rgba(200, 150, 50, 0.3);
+        }
+
+        .stacks-header .desc {
+            font-size: 16px;
+            color: #6a5a40;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .stacks-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #c9a868;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #5a4a35;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* Shelves container */
+        #shelves {
+            position: relative;
+        }
+
+        .shelf {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px 18px;
+            margin-bottom: 45px;
+            padding: 22px 15px;
+            position: relative;
+        }
+
+        .shelf::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            right: 5%;
+            height: 4px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(80,60,30,0.25) 50%,
+                transparent 100%);
+            border-radius: 2px;
+        }
+
+        .shelf-label {
+            position: absolute;
+            left: 18px;
+            top: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            font-weight: 600;
+            color: rgba(90, 74, 53, 0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Books */
+        .book {
+            position: relative;
+            width: 48px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .book:hover {
+            transform: translateY(-12px);
+            z-index: 10;
+        }
+
+        .book-spine {
+            width: 48px;
+            height: 68px;
+            border-radius: 2px 6px 6px 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow:
+                2px 2px 8px rgba(0,0,0,0.5),
+                inset -2px 0 5px rgba(0,0,0,0.3),
+                inset 2px 0 5px rgba(255,255,255,0.1);
+            border-left: 3px solid rgba(0,0,0,0.3);
+        }
+
+        .book:hover .book-spine {
+            box-shadow:
+                4px 4px 15px rgba(0,0,0,0.6),
+                inset -2px 0 5px rgba(0,0,0,0.3),
+                inset 2px 0 5px rgba(255,255,255,0.1),
+                0 0 25px rgba(255,200,100,0.2);
+        }
+
+        .layer-0 .book-spine { background: linear-gradient(180deg, #8b3a3a 0%, #6b2a2a 100%); }
+        .layer-1 .book-spine { background: linear-gradient(180deg, #8b6914 0%, #6b4914 100%); }
+        .layer-2 .book-spine { background: linear-gradient(180deg, #2d6b3a 0%, #1d4b2a 100%); }
+        .layer-3 .book-spine { background: linear-gradient(180deg, #2a4a8b 0%, #1a3a6b 100%); }
+        .layer-4 .book-spine { background: linear-gradient(180deg, #5a3a8b 0%, #3a2a6b 100%); }
+        .layer-5 .book-spine { background: linear-gradient(180deg, #8b3a6a 0%, #6b2a4a 100%); }
+        .layer-6 .book-spine { background: linear-gradient(180deg, #2a6b7b 0%, #1a4b5b 100%); }
+
+        .book-icon {
+            font-size: 16px;
+            color: rgba(255,255,255,0.7);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Book progress fill */
+        .book-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg,
+                rgba(201, 168, 104, 0.4) 0%,
+                rgba(201, 168, 104, 0.6) 100%);
+            border-radius: 0 0 6px 2px;
+            transition: height 0.5s ease;
+        }
+
+        .book-fill.complete {
+            background: linear-gradient(180deg,
+                rgba(100, 200, 100, 0.5) 0%,
+                rgba(80, 180, 80, 0.7) 100%);
+        }
+
+        .book-title {
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 600;
+            color: #5a4a35;
+            text-align: center;
+            width: 80px;
+            line-height: 1.3;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .book:hover .book-title {
+            opacity: 1;
+            color: #c9a868;
+        }
+
+        /* SVG connections */
+        #connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection {
+            stroke: rgba(200, 150, 50, 0.4);
+            stroke-width: 1.5;
+            fill: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .connection.visible {
+            opacity: 1;
+        }
+
+        /* ========== RECORDS TAB ========== */
+        #records-panel {
+            padding: 30px 50px 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .records-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .records-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #c9a868;
+            letter-spacing: 6px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 20px rgba(200, 150, 50, 0.3);
+        }
+
+        .records-header .desc {
+            font-size: 16px;
+            color: #6a5a40;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* Scholar Profile Card */
+        .scholar-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .scholar-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c9a868 0%, #8b6914 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+
+        .scholar-info {
+            flex: 1;
+        }
+
+        .scholar-name {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4c4a8;
+            letter-spacing: 2px;
+        }
+
+        .scholar-progress-text {
+            font-size: 14px;
+            color: #6a5a40;
+            margin-top: 4px;
+        }
+
+        .progress-bar-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            height: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6b4914, #c9a868);
+            border-radius: 12px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #1a1510;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .section-header:hover {
+            background: rgba(200, 150, 50, 0.03);
+        }
+
+        .section-header h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #c9a868;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .section-toggle {
+            font-size: 12px;
+            color: #5a4a35;
+            transition: transform 0.3s;
+        }
+
+        .section-card.open .section-toggle {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease, padding 0.3s ease;
+            padding: 0 24px;
+        }
+
+        .section-content-inner {
+            overflow: hidden;
+        }
+
+        .section-card.open .section-content {
+            grid-template-rows: 1fr;
+            padding: 0 24px 20px;
+        }
+
+        /* Pattern chips */
+        .patterns-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pattern-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(200, 150, 50, 0.08);
+            border: 1px solid rgba(200, 150, 50, 0.15);
+            border-radius: 25px;
+            font-size: 13px;
+            color: #a89878;
+            transition: all 0.3s;
+        }
+
+        .pattern-chip:hover {
+            background: rgba(200, 150, 50, 0.15);
+            border-color: rgba(200, 150, 50, 0.3);
+        }
+
+        .pattern-chip.primary {
+            background: rgba(200, 150, 50, 0.2);
+            border-color: rgba(200, 150, 50, 0.35);
+            color: #c9a868;
+        }
+
+        .pattern-chip .icon {
+            font-size: 16px;
+        }
+
+        /* Mastery dimensions */
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .dim-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .dim-box:hover {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .dim-box.knowledge { border-left: 3px solid #4a90c9; }
+        .dim-box.performance { border-left: 3px solid #9a68c9; }
+
+        .dim-box .label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #6a5a40;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dim-box .value {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: monospace;
+            margin-top: 6px;
+        }
+
+        .dim-box.knowledge .value { color: #6ab0e9; }
+        .dim-box.performance .value { color: #ba88e9; }
+
+        .mastery-state {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .state-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .state-badge.locked { background: rgba(100, 100, 100, 0.3); color: #888; }
+        .state-badge.available { background: rgba(74, 144, 201, 0.2); color: #6ab0e9; }
+        .state-badge.learning { background: rgba(201, 168, 104, 0.2); color: #c9a868; }
+        .state-badge.testing { background: rgba(154, 104, 201, 0.2); color: #ba88e9; }
+        .state-badge.operational { background: rgba(104, 201, 120, 0.2); color: #68c978; }
+        .state-badge.unstable { background: rgba(201, 104, 104, 0.2); color: #c96868; }
+
+        /* Available tomes list */
+        .tomes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tome-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tome-item:hover {
+            background: rgba(200, 150, 50, 0.12);
+            transform: translateX(8px);
+        }
+
+        .tome-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c9a868;
+        }
+
+        .tome-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #b8a888;
+            flex: 1;
+        }
+
+        .tome-frags {
+            font-size: 12px;
+            color: #5a4a35;
+        }
+
+        /* Compact list items */
+        .compact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .compact-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .compact-item .label {
+            font-size: 13px;
+            color: #8a7a58;
+        }
+
+        .compact-item .value {
+            font-size: 13px;
+            color: #a89878;
+        }
+
+        .compact-item .value.overdue {
+            color: #c96868;
+        }
+
+        .no-data {
+            font-size: 14px;
+            color: #5a4a35;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Info panel */
+        #info-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 520px;
+            max-height: 80vh;
+            background: rgba(13, 9, 6, 0.97);
+            border-radius: 16px;
+            padding: 30px;
+            z-index: 300;
+            overflow-y: auto;
+            display: none;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+        }
+
+        #info-panel.visible {
+            display: block;
+            animation: panelOpen 0.35s ease;
+        }
+
+        @keyframes panelOpen {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .panel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 299;
+            display: none;
+        }
+
+        .panel-overlay.visible {
+            display: block;
+        }
+
+        #info-panel h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #c9a868;
+            margin-bottom: 6px;
+        }
+
+        #info-panel .meta {
+            font-size: 14px;
+            color: #6a5a40;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(200, 150, 50, 0.15);
+            font-style: italic;
+        }
+
+        .fragment {
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid;
+        }
+
+        .fragment.intuition { border-color: #69db7c; }
+        .fragment.definition { border-color: #4dabf7; }
+        .fragment.equation { border-color: #ffd43b; }
+        .fragment.derivation { border-color: #9775fa; }
+        .fragment.example { border-color: #f783ac; }
+
+        .fragment-type {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            opacity: 0.7;
+        }
+
+        .fragment-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #b8a888;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(200, 150, 50, 0.15);
+            border: none;
+            color: #c9a868;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(200, 150, 50, 0.3);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.15); }
+        ::-webkit-scrollbar-thumb { background: rgba(200,150,50,0.25); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(200,150,50,0.4); }
+
+        /* ========================================
+           Recent Sessions & Changes (Records Tab)
+           ======================================== */
+        .sessions-list, .changes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .session-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 6px;
+            border-left: 3px solid #4a8;
+        }
+
+        .session-item.incomplete {
+            border-left-color: #c9a868;
+        }
+
+        .session-icon {
+            font-size: 16px;
+        }
+
+        .session-info {
+            flex: 1;
+        }
+
+        .session-name {
+            color: #d4c4a8;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .session-date {
+            color: #6a5a40;
+            font-size: 11px;
+        }
+
+        .session-scores {
+            color: #c9a868;
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        .change-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 6px;
+        }
+
+        .change-icon {
+            font-size: 14px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .change-icon.up { color: #4a8; }
+        .change-icon.state { color: #c9a868; }
+
+        .change-text {
+            flex: 1;
+            color: #b8a888;
+            font-size: 13px;
+        }
+
+        .change-value {
+            color: #c9a868;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        /* ========================================
+           Panel Tabs (Book Detail)
+           ======================================== */
+        .panel-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(200, 150, 50, 0.2);
+        }
+
+        .panel-tab {
+            flex: 1;
+            padding: 12px 16px;
+            background: transparent;
+            border: none;
+            color: #6a5a40;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .panel-tab:hover {
+            color: #c9a868;
+        }
+
+        .panel-tab.active {
+            color: #c9a868;
+            border-bottom-color: #c9a868;
+        }
+
+        .panel-tab-content {
+            display: none;
+        }
+
+        .panel-tab-content.active {
+            display: block;
+        }
+
+        /* ========================================
+           Progress Tab Content
+           ======================================== */
+        .progress-state {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-state .state-badge {
+            font-size: 14px;
+            padding: 8px 20px;
+        }
+
+        .progress-dimensions h4,
+        .progress-blocking h4,
+        .progress-history h4,
+        .progress-subtopics h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #6a5a40;
+            margin-bottom: 12px;
+            margin-top: 20px;
+        }
+
+        .progress-subtopics {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(201, 168, 104, 0.15);
+        }
+
+        .progress-subtopics h4 {
+            color: #c9a868;
+            margin-top: 0;
+        }
+
+        .subtopics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .subtopic-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            background: rgba(30, 25, 20, 0.5);
+            border-radius: 4px;
+            border-left: 3px solid #3a3025;
+            font-size: 13px;
+        }
+
+        .subtopic-item.completed {
+            border-left-color: #4a8c5a;
+        }
+
+        .subtopic-item.available {
+            border-left-color: #c9a868;
+        }
+
+        .subtopic-item.locked {
+            opacity: 0.5;
+        }
+
+        .subtopic-status {
+            font-size: 14px;
+            width: 18px;
+        }
+
+        .subtopic-title {
+            flex: 1;
+            color: #d4c4a8;
+        }
+
+        .subtopics-progress {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #8a7a5a;
+            text-align: center;
+        }
+
+        .dim-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .dim-label {
+            width: 140px;
+            font-size: 12px;
+            color: #8a7a60;
+        }
+
+        .dim-bar {
+            flex: 1;
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .dim-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .dim-fill.low { background: linear-gradient(90deg, #a54, #c66); }
+        .dim-fill.medium { background: linear-gradient(90deg, #c9a868, #dab878); }
+        .dim-fill.high { background: linear-gradient(90deg, #4a8, #5b9); }
+        .dim-fill.none { background: rgba(255,255,255,0.1); }
+
+        .dim-value {
+            width: 40px;
+            text-align: right;
+            font-family: monospace;
+            font-size: 12px;
+            color: #c9a868;
+        }
+
+        .blocking-list {
+            color: #a54;
+            font-size: 13px;
+            padding: 10px;
+            background: rgba(170, 85, 68, 0.1);
+            border-radius: 6px;
+            border-left: 3px solid #a54;
+        }
+
+        .blocking-list.none {
+            color: #4a8;
+            background: rgba(68, 170, 136, 0.1);
+            border-left-color: #4a8;
+        }
+
+        .blocking-list.untested {
+            color: #a86;
+            background: rgba(170, 136, 102, 0.1);
+            border-left-color: #a86;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .history-date {
+            color: #6a5a40;
+        }
+
+        .history-type {
+            color: #c9a868;
+            font-weight: 500;
+        }
+
+        .history-gates {
+            color: #8a7a60;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambiance"></div>
+    <div class="dust"></div>
+
+    <div id="header">
+        <div class="header-content">
+            <div>
+                <h1>THE LIBRARY OF AUTONOMOUS ROBOTICS</h1>
+                <div class="subtitle">Knowledge Repository for Building Intelligent Machines</div>
+            </div>
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchTab('stacks')">THE STACKS</button>
+                <button class="tab-btn" onclick="switchTab('records')">THE RECORDS</button>
+            </div>
+            <div class="header-nav">
+                <a href="librarian_visual.html">Librarian</a>
+                <a href="scientist_visual.html">Scientist</a>
+                <a href="sculptor_visual.html">Sculptor</a>
+                <a href="workflow_visual.html">Workflow</a>
+                <a href="infrastructure_visual.html">Infrastructure</a>
+                <a href="complete_tools.html">Tools</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="main">
+        <!-- STACKS TAB -->
+        <div id="stacks-panel" class="tab-panel active">
+            <div class="stacks-container">
+                <div class="stacks-header">
+                    <h2>THE STACKS</h2>
+                    <div class="desc">74 tomes of robotic knowledge, arranged by mastery tier</div>
+                    <div class="stacks-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="node-count">0</div>
+                            <div class="stat-label">Tomes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="edge-count">0</div>
+                            <div class="stat-label">Links</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="fragment-count">0</div>
+                            <div class="stat-label">Fragments</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="shelves">
+                    <svg id="connections"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECORDS TAB -->
+        <div id="records-panel" class="tab-panel">
+            <div class="records-header">
+                <h2>THE RECORDS</h2>
+                <div class="desc">The scholar's profile and learning journey</div>
+            </div>
+
+            <!-- Scholar Profile -->
+            <div class="scholar-card">
+                <div class="scholar-avatar">📜</div>
+                <div class="scholar-info">
+                    <div class="scholar-name" id="student-name">Loading...</div>
+                    <div class="scholar-progress-text" id="student-progress"></div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-fill" style="width: 0%">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Sessions (NEW) -->
+            <div class="section-card open">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3>RECENT SESSIONS</h3>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-content-inner">
+                        <div class="sessions-list" id="recent-sessions">
+                            <div class="no-data">No sessions yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Changes (NEW) -->
+            <div class="section-card open">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3>RECENT CHANGES</h3>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-content-inner">
+                        <div class="changes-list" id="recent-changes">
+                            <div class="no-data">No changes recorded</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cognitive Patterns -->
+            <div class="section-card">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3>COGNITIVE PATTERNS</h3>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-content-inner">
+                        <div class="patterns-grid" id="pattern-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Tomes -->
+            <div class="section-card open">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3>AVAILABLE TOMES</h3>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-content-inner">
+                        <div class="tomes-list" id="next-concepts"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Due -->
+            <div class="section-card">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3>REVIEWS DUE</h3>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-content-inner">
+                        <div class="compact-list" id="reviews-due">
+                            <div class="no-data">No reviews scheduled</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Gaps -->
+            <div class="section-card">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3>ACTIVE GAPS</h3>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-content-inner">
+                        <div class="compact-list" id="active-gaps">
+                            <div class="no-data">No gaps detected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Patterns -->
+            <div class="section-card">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3>LEARNING PATTERNS</h3>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-content-inner">
+                        <div class="compact-list" id="detected-patterns">
+                            <div class="no-data">No patterns detected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-overlay" onclick="closePanel()"></div>
+    <div id="info-panel">
+        <button class="close-btn" onclick="closePanel()">×</button>
+        <h2 id="panel-title"></h2>
+        <div class="meta" id="panel-meta"></div>
+
+        <!-- Panel Tabs -->
+        <div class="panel-tabs">
+            <button class="panel-tab active" onclick="switchPanelTab('content')" data-tab="content">CONTENT</button>
+            <button class="panel-tab" onclick="switchPanelTab('progress')" data-tab="progress">PROGRESS</button>
+        </div>
+
+        <!-- Content Tab -->
+        <div id="panel-content-tab" class="panel-tab-content active">
+            <div id="panel-fragments"></div>
+        </div>
+
+        <!-- Progress Tab -->
+        <div id="panel-progress-tab" class="panel-tab-content">
+            <div class="progress-state">
+                <span class="state-badge" id="panel-state">NOT STARTED</span>
+            </div>
+
+            <div class="progress-subtopics" id="panel-subtopics" style="display:none;">
+                <h4>LESSONS</h4>
+                <div class="subtopics-list" id="subtopics-list"></div>
+                <div class="subtopics-progress">
+                    <span id="subtopics-count">0/0 completed</span>
+                </div>
+            </div>
+
+            <div class="progress-dimensions">
+                <h4>DIMENSIONS</h4>
+                <div class="dim-row" data-dim="mechanism_trace">
+                    <span class="dim-label">Mechanism Trace</span>
+                    <div class="dim-bar"><div class="dim-fill" id="dim-mechanism_trace"></div></div>
+                    <span class="dim-value" id="val-mechanism_trace">--</span>
+                </div>
+                <div class="dim-row" data-dim="component_role">
+                    <span class="dim-label">Component Role</span>
+                    <div class="dim-bar"><div class="dim-fill" id="dim-component_role"></div></div>
+                    <span class="dim-value" id="val-component_role">--</span>
+                </div>
+                <div class="dim-row" data-dim="transfer">
+                    <span class="dim-label">Transfer</span>
+                    <div class="dim-bar"><div class="dim-fill" id="dim-transfer"></div></div>
+                    <span class="dim-value" id="val-transfer">--</span>
+                </div>
+                <div class="dim-row" data-dim="misconception_resistance">
+                    <span class="dim-label">Misconception Resistance</span>
+                    <div class="dim-bar"><div class="dim-fill" id="dim-misconception_resistance"></div></div>
+                    <span class="dim-value" id="val-misconception_resistance">--</span>
+                </div>
+                <div class="dim-row" data-dim="solve">
+                    <span class="dim-label">Solve</span>
+                    <div class="dim-bar"><div class="dim-fill" id="dim-solve"></div></div>
+                    <span class="dim-value" id="val-solve">--</span>
+                </div>
+                <div class="dim-row" data-dim="build">
+                    <span class="dim-label">Build</span>
+                    <div class="dim-bar"><div class="dim-fill" id="dim-build"></div></div>
+                    <span class="dim-value" id="val-build">--</span>
+                </div>
+            </div>
+
+            <div class="progress-blocking" id="panel-blocking">
+                <h4>BLOCKING</h4>
+                <div class="blocking-list" id="blocking-list">None</div>
+            </div>
+
+            <div class="progress-history">
+                <h4>SESSION HISTORY</h4>
+                <div class="history-list" id="panel-history">No sessions for this concept</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const shelfNames = ['Foundations', 'Representations', 'Kinematics', 'Hardware', 'Motion', 'Perception', 'Integration'];
+        const shelfIcons = ['Σ', '⟲', '⚙', '⚡', '→', '◎', '✧'];
+
+        let libraryData = null;
+        let studentData = null;
+        let nodeElements = {};
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+
+            document.querySelector(`.tab-btn:nth-child(${tab === 'stacks' ? 1 : 2})`).classList.add('active');
+            document.getElementById(`${tab}-panel`).classList.add('active');
+
+            if (tab === 'stacks') {
+                setTimeout(drawConnections, 100);
+            }
+        }
+
+        function toggleSection(header) {
+            header.parentElement.classList.toggle('open');
+        }
+
+        async function loadData() {
+            try {
+                // Cache-bust to ensure fresh data
+                const cacheBust = '?t=' + Date.now();
+                const libResponse = await fetch('../librarian/core/library.json' + cacheBust);
+                libraryData = await libResponse.json();
+                const studentResponse = await fetch('../librarian/records/student.json' + cacheBust);
+                studentData = await studentResponse.json();
+                return true;
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('main').innerHTML = `
+                    <div style="color:#c9a868;padding:100px;text-align:center;font-family:Cinzel,serif;">
+                        <h2 style="font-size:32px;margin-bottom:20px;">The Library is Closed</h2>
+                        <p style="color:#6a5a40;font-size:16px;">Run: python -m http.server 8080</p>
+                        <p style="color:#5a4a35;margin-top:10px;">Then visit: http://localhost:8080/MentalModelingOfSystem/library.html</p>
+                    </div>`;
+                return false;
+            }
+        }
+
+        async function init() {
+            if (!await loadData()) return;
+            renderStacks();
+            renderRecords();
+            renderRecentSessions();
+            renderRecentChanges();
+            renderGapsAndPatterns();
+            setTimeout(() => {
+                drawConnections();
+                setupBookHoverConnections();
+            }, 100);
+            window.addEventListener('resize', drawConnections);
+        }
+
+        // ========================================
+        // Recent Sessions (Global View)
+        // ========================================
+        function renderRecentSessions() {
+            const history = studentData.history || { sessions: [] };
+            const sessions = history.sessions || [];
+            const container = document.getElementById('recent-sessions');
+            if (!container) return;
+
+            if (sessions.length === 0) {
+                container.innerHTML = '<div class="no-data">No sessions yet</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            // Show most recent 5 sessions
+            const recent = [...sessions].reverse().slice(0, 5);
+            recent.forEach(session => {
+                const isComplete = !!session.completed_at;
+                // dimension_summary is nested by concept, flatten it
+                const dimSummary = session.dimension_summary || {};
+                const allScores = [];
+                Object.values(dimSummary).forEach(conceptDims => {
+                    if (typeof conceptDims === 'object') {
+                        Object.entries(conceptDims).forEach(([dim, score]) => {
+                            if (score !== null && score !== undefined) {
+                                allScores.push(score.toFixed(2));
+                            }
+                        });
+                    }
+                });
+                const scoreText = allScores.length > 0 ? allScores.join(' / ') : '--';
+
+                const date = session.date || (session.started_at ? session.started_at.slice(0, 10) : '');
+                const node = libraryData.graph.nodes.find(n => n.id === session.lesson_id);
+                const name = node ? node.title : session.lesson_id;
+
+                const el = document.createElement('div');
+                el.className = `session-item ${isComplete ? '' : 'incomplete'}`;
+                el.innerHTML = `
+                    <span class="session-icon">${isComplete ? '✓' : '○'}</span>
+                    <div class="session-info">
+                        <div class="session-name">${name}</div>
+                        <div class="session-date">${date}</div>
+                    </div>
+                    <div class="session-scores">${scoreText}</div>
+                `;
+                el.onclick = () => {
+                    if (node) {
+                        switchTab('stacks');
+                        setTimeout(() => showPanel(node), 300);
+                    }
+                };
+                container.appendChild(el);
+            });
+        }
+
+        // ========================================
+        // Recent Changes (Global View)
+        // ========================================
+        function renderRecentChanges() {
+            const mastery = studentData.mastery || {};
+            const container = document.getElementById('recent-changes');
+            if (!container) return;
+
+            const changes = [];
+
+            // Collect dimension changes from mastery data
+            Object.entries(mastery).forEach(([conceptId, data]) => {
+                if (conceptId.startsWith('_')) return;
+                if (!data || !data.dimensions) return;
+
+                const node = libraryData.graph.nodes.find(n => n.id === conceptId);
+                const name = node ? node.title : conceptId;
+
+                // Add state change
+                if (data.state && data.state !== 'available') {
+                    changes.push({
+                        type: 'state',
+                        concept: name,
+                        conceptId: conceptId,
+                        value: data.state.toUpperCase()
+                    });
+                }
+
+                // Add dimension scores
+                Object.entries(data.dimensions).forEach(([dim, score]) => {
+                    if (score !== null && score !== undefined) {
+                        changes.push({
+                            type: 'score',
+                            concept: name,
+                            conceptId: conceptId,
+                            dimension: dim.replace(/_/g, ' '),
+                            value: score.toFixed(2)
+                        });
+                    }
+                });
+            });
+
+            if (changes.length === 0) {
+                container.innerHTML = '<div class="no-data">No changes recorded</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            // Show up to 8 recent changes
+            changes.slice(0, 8).forEach(change => {
+                const el = document.createElement('div');
+                el.className = 'change-item';
+
+                if (change.type === 'state') {
+                    el.innerHTML = `
+                        <span class="change-icon state">★</span>
+                        <span class="change-text">${change.concept}</span>
+                        <span class="change-value">${change.value}</span>
+                    `;
+                } else {
+                    el.innerHTML = `
+                        <span class="change-icon up">↑</span>
+                        <span class="change-text">${change.concept}: ${change.dimension}</span>
+                        <span class="change-value">→ ${change.value}</span>
+                    `;
+                }
+                container.appendChild(el);
+            });
+        }
+
+        // ========================================
+        // Panel Tab Switching
+        // ========================================
+        let currentPanelConcept = null;
+
+        function switchPanelTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.panel-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tab);
+            });
+
+            // Update tab content
+            document.getElementById('panel-content-tab').classList.toggle('active', tab === 'content');
+            document.getElementById('panel-progress-tab').classList.toggle('active', tab === 'progress');
+        }
+
+        function updatePanelProgress(conceptId) {
+            currentPanelConcept = conceptId;
+            const mastery = studentData.mastery || {};
+            const conceptMastery = mastery[conceptId];
+            const history = studentData.history || { sessions: [] };
+
+            // Update state badge
+            const stateEl = document.getElementById('panel-state');
+            if (!conceptMastery || conceptMastery._schema) {
+                stateEl.textContent = 'NOT STARTED';
+                stateEl.className = 'state-badge locked';
+            } else {
+                const state = conceptMastery.state || 'available';
+                stateEl.textContent = state.toUpperCase();
+                stateEl.className = `state-badge ${state}`;
+            }
+
+            // Update sub-topics list
+            const node = libraryData.graph.nodes.find(n => n.id === conceptId);
+            const subTopics = node?.sub_topics || [];
+            const subTopicsDiv = document.getElementById('panel-subtopics');
+            const subTopicsList = document.getElementById('subtopics-list');
+            const subTopicsCount = document.getElementById('subtopics-count');
+
+            if (subTopics.length > 0) {
+                subTopicsDiv.style.display = 'block';
+                subTopicsList.innerHTML = '';
+
+                const completedSubs = conceptMastery?.sub_topics || {};
+                let completedCount = 0;
+
+                subTopics.forEach((st, idx) => {
+                    const isCompleted = completedSubs[st.id]?.completed;
+                    if (isCompleted) completedCount++;
+
+                    // Check if available (prerequisites met)
+                    const prereqsMet = (st.prerequisites || []).every(p => completedSubs[p]?.completed);
+                    const isAvailable = !isCompleted && prereqsMet;
+                    const isLocked = !isCompleted && !prereqsMet;
+
+                    const statusIcon = isCompleted ? '✓' : isAvailable ? '○' : '○';
+                    const statusClass = isCompleted ? 'completed' : isAvailable ? 'available' : 'locked';
+
+                    const el = document.createElement('div');
+                    el.className = `subtopic-item ${statusClass}`;
+                    el.innerHTML = `
+                        <span class="subtopic-status">${statusIcon}</span>
+                        <span class="subtopic-title">${st.title}</span>
+                    `;
+                    subTopicsList.appendChild(el);
+                });
+
+                subTopicsCount.textContent = `${completedCount}/${subTopics.length} completed`;
+            } else {
+                subTopicsDiv.style.display = 'none';
+            }
+
+            // Update dimension bars
+            const dimensions = ['mechanism_trace', 'component_role', 'transfer', 'misconception_resistance', 'solve', 'build'];
+            dimensions.forEach(dim => {
+                const fill = document.getElementById(`dim-${dim}`);
+                const val = document.getElementById(`val-${dim}`);
+                if (!fill || !val) return;
+
+                const score = conceptMastery?.dimensions?.[dim];
+                if (score !== null && score !== undefined) {
+                    const percent = Math.round(score * 100);
+                    fill.style.width = `${percent}%`;
+                    fill.className = `dim-fill ${score >= 0.8 ? 'high' : score >= 0.5 ? 'medium' : 'low'}`;
+                    val.textContent = score.toFixed(2);
+                } else {
+                    fill.style.width = '0%';
+                    fill.className = 'dim-fill none';
+                    val.textContent = '--';
+                }
+            });
+
+            // Update blocking list
+            const blockingEl = document.getElementById('blocking-list');
+            const blocking = conceptMastery?.blocking || [];
+            const dims = conceptMastery?.dimensions || {};
+
+            // Count untested dimensions (null values)
+            const untestedDims = ['mechanism_trace', 'component_role', 'transfer', 'misconception_resistance', 'solve', 'build']
+                .filter(d => dims[d] === null || dims[d] === undefined);
+
+            if (blocking.length === 0 && untestedDims.length === 0) {
+                blockingEl.textContent = 'None - all dimensions passing!';
+                blockingEl.className = 'blocking-list none';
+            } else if (blocking.length === 0 && untestedDims.length > 0) {
+                blockingEl.textContent = `${untestedDims.length} dimensions not yet tested`;
+                blockingEl.className = 'blocking-list untested';
+            } else {
+                const blockingText = blocking.map(b => b.replace(/_/g, ' ')).join(', ');
+                const untestedText = untestedDims.length > 0 ? ` (+${untestedDims.length} untested)` : '';
+                blockingEl.textContent = blockingText + untestedText;
+                blockingEl.className = 'blocking-list';
+            }
+
+            // Update session history for this concept
+            const historyEl = document.getElementById('panel-history');
+            const conceptSessions = history.sessions.filter(s => s.lesson_id === conceptId || (s.concepts && s.concepts.includes(conceptId)));
+
+            if (conceptSessions.length === 0) {
+                historyEl.innerHTML = '<div class="no-data">No sessions for this concept</div>';
+            } else {
+                historyEl.innerHTML = '';
+                conceptSessions.reverse().slice(0, 5).forEach(session => {
+                    const el = document.createElement('div');
+                    el.className = 'history-item';
+                    const gates = session.gate_responses?.length || 0;
+                    el.innerHTML = `
+                        <span class="history-date">${session.date || '--'}</span>
+                        <span class="history-type">${session.type || 'lesson'}</span>
+                        <span class="history-gates">${gates} gate${gates !== 1 ? 's' : ''}</span>
+                    `;
+                    historyEl.appendChild(el);
+                });
+            }
+        }
+
+        function renderStacks() {
+            const nodes = libraryData.graph.nodes;
+            const edges = libraryData.graph.edges;
+            const layers = {};
+            nodes.forEach(node => {
+                const l = node.layer;
+                if (!layers[l]) layers[l] = [];
+                layers[l].push(node);
+            });
+
+            const shelvesDiv = document.getElementById('shelves');
+            Object.keys(layers).sort((a, b) => a - b).forEach(layerNum => {
+                const layerNodes = layers[layerNum];
+                const shelf = document.createElement('div');
+                shelf.className = `shelf layer-${layerNum}`;
+                const label = document.createElement('div');
+                label.className = 'shelf-label';
+                label.textContent = shelfNames[layerNum] || `Tier ${layerNum}`;
+                shelf.appendChild(label);
+
+                layerNodes.forEach(node => {
+                    const book = document.createElement('div');
+                    book.className = 'book';
+                    book.dataset.id = node.id;
+
+                    // Calculate progress from sub-topics
+                    const progress = getConceptProgress(node.id);
+                    const fillHeight = Math.round(progress * 100);
+                    const isComplete = progress >= 1.0;
+
+                    book.innerHTML = `
+                        <div class="book-spine">
+                            <div class="book-fill${isComplete ? ' complete' : ''}" style="height: ${fillHeight}%"></div>
+                            <span class="book-icon">${shelfIcons[layerNum] || '◈'}</span>
+                        </div>
+                        <div class="book-title">${formatTitle(node.title)}</div>
+                    `;
+                    book.onclick = () => showPanel(node);
+                    shelf.appendChild(book);
+                    nodeElements[node.id] = book;
+                });
+                shelvesDiv.appendChild(shelf);
+            });
+
+            document.getElementById('node-count').textContent = nodes.length;
+            document.getElementById('edge-count').textContent = edges.length;
+            document.getElementById('fragment-count').textContent = nodes.reduce((sum, n) => sum + n.pool.length, 0);
+        }
+
+        function renderRecords() {
+            const profile = studentData.profile;
+            const mastery = studentData.mastery || {};
+            document.getElementById('student-name').textContent = profile.name;
+
+            const totalConcepts = libraryData.graph.nodes.length;
+            let masteredCount = 0;
+            Object.entries(mastery).forEach(([key, val]) => {
+                if (!key.startsWith('_') && val.state?.toUpperCase() === 'OPERATIONAL') masteredCount++;
+            });
+            const progressPercent = Math.round(100 * masteredCount / totalConcepts);
+
+            document.getElementById('student-progress').textContent = `${masteredCount} of ${totalConcepts} tomes mastered`;
+            document.getElementById('progress-fill').style.width = `${Math.max(progressPercent, 5)}%`;
+            document.getElementById('progress-fill').textContent = `${progressPercent}%`;
+
+            // Patterns
+            const patterns = profile.cognition?.patterns || [];
+            const primaryPatterns = profile.cognition?.primary_patterns || [];
+            const patternList = document.getElementById('pattern-list');
+            patterns.slice(0, 10).forEach(p => {
+                const isPrimary = primaryPatterns.includes(p.id);
+                const chip = document.createElement('div');
+                chip.className = `pattern-chip ${isPrimary ? 'primary' : ''}`;
+                chip.innerHTML = `<span class="icon">${getPatternIcon(p.id)}</span><span>${p.name}</span>`;
+                patternList.appendChild(chip);
+            });
+
+            // Available concepts
+            const available = getAvailableConcepts();
+            const nextDiv = document.getElementById('next-concepts');
+            available.slice(0, 6).forEach(concept => {
+                const node = libraryData.graph.nodes.find(n => n.id === concept);
+                if (!node) return;
+                const el = document.createElement('div');
+                el.className = 'tome-item';
+                el.innerHTML = `
+                    <div class="tome-dot"></div>
+                    <div class="tome-name">${node.title}</div>
+                    <div class="tome-frags">${node.pool.length} fragments</div>
+                `;
+                el.onclick = () => { switchTab('stacks'); setTimeout(() => showPanel(node), 300); };
+                nextDiv.appendChild(el);
+            });
+        }
+
+        function getConceptProgress(conceptId) {
+            // Get progress based on sub-topics completion
+            const node = libraryData.graph.nodes.find(n => n.id === conceptId);
+            if (!node) return 0;
+
+            const subTopics = node.sub_topics || [];
+            if (subTopics.length === 0) {
+                // No sub-topics: use mastery state
+                const mastery = studentData.mastery?.[conceptId];
+                if (!mastery) return 0;
+                if (mastery.state?.toUpperCase() === 'OPERATIONAL') return 1.0;
+                if (mastery.state?.toUpperCase() === 'TESTING') return 0.75;
+                if (mastery.state?.toUpperCase() === 'LEARNING') return 0.25;
+                return 0;
+            }
+
+            // Has sub-topics: calculate from completion
+            const mastery = studentData.mastery?.[conceptId];
+
+            // If no mastery data at all, return 0
+            if (!mastery) return 0;
+
+            // If sub_topics are tracked, use that
+            if (mastery.sub_topics) {
+                const completedCount = Object.values(mastery.sub_topics)
+                    .filter(st => st.completed).length;
+                return completedCount / subTopics.length;
+            }
+
+            // Fallback: use state-based progress for legacy data
+            // (lessons completed before sub-topics architecture)
+            if (mastery.state?.toUpperCase() === 'OPERATIONAL') return 1.0;
+            if (mastery.state?.toUpperCase() === 'TESTING') return 0.5;
+            if (mastery.state?.toUpperCase() === 'LEARNING') return 0.25;
+            return 0;
+        }
+
+        function getAvailableConcepts() {
+            const mastery = studentData.mastery || {};
+            const mastered = new Set();
+            Object.entries(mastery).forEach(([key, val]) => {
+                if (!key.startsWith('_') && val.state?.toUpperCase() === 'OPERATIONAL') mastered.add(key);
+            });
+            const prereqs = {};
+            libraryData.graph.nodes.forEach(n => { prereqs[n.id] = []; });
+            libraryData.graph.edges.forEach(e => { if (prereqs[e.to]) prereqs[e.to].push(e.from); });
+
+            const available = [];
+            libraryData.graph.nodes.forEach(node => {
+                if (mastered.has(node.id)) return;
+                const nodePrereqs = prereqs[node.id] || [];
+                if (nodePrereqs.every(p => mastered.has(p))) available.push(node.id);
+            });
+            available.sort((a, b) => {
+                const nodeA = libraryData.graph.nodes.find(n => n.id === a);
+                const nodeB = libraryData.graph.nodes.find(n => n.id === b);
+                return (nodeA?.layer || 0) - (nodeB?.layer || 0);
+            });
+            return available;
+        }
+
+        function getPatternIcon(id) {
+            const icons = {
+                'physical_first': '🔧', 'construction': '🏗', 'chaos_order': '⚖', 'music_symphony': '🎵',
+                'vector_space': '📐', 'expansion_reduction': '🔍', 'questions_navigation': '❓',
+                'math_universe': '∞', 'bottom_up': '⬆', 'games_reality': '🎮', 'flow_state': '🌊',
+                'transformation': '↔', 'micro_macro': '🔬', 'grounded': '⚓', 'illumination': '💡'
+            };
+            return icons[id] || '◆';
+        }
+
+        function formatTitle(title) {
+            return title.length > 18 ? title.split(' ').slice(0, 2).join(' ') : title;
+        }
+
+        function drawConnections() {
+            const svg = document.getElementById('connections');
+            const container = document.getElementById('shelves');
+            svg.innerHTML = '';
+            const svgNS = 'http://www.w3.org/2000/svg';
+            svg.setAttribute('width', container.scrollWidth);
+            svg.setAttribute('height', container.scrollHeight);
+
+            libraryData.graph.edges.forEach(edge => {
+                const fromEl = nodeElements[edge.from];
+                const toEl = nodeElements[edge.to];
+                if (!fromEl || !toEl) return;
+                const fromSpine = fromEl.querySelector('.book-spine');
+                const toSpine = toEl.querySelector('.book-spine');
+                const fromRect = fromSpine.getBoundingClientRect();
+                const toRect = toSpine.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+
+                const x1 = fromRect.left - containerRect.left + fromRect.width / 2;
+                const y1 = fromRect.bottom - containerRect.top;
+                const x2 = toRect.left - containerRect.left + toRect.width / 2;
+                const y2 = toRect.top - containerRect.top;
+                const midY = (y1 + y2) / 2;
+
+                const path = document.createElementNS(svgNS, 'path');
+                path.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
+                path.setAttribute('class', 'connection');
+                path.setAttribute('data-from', edge.from);
+                path.setAttribute('data-to', edge.to);
+                svg.appendChild(path);
+            });
+        }
+
+        function setupBookHoverConnections() {
+            Object.entries(nodeElements).forEach(([nodeId, bookEl]) => {
+                bookEl.addEventListener('mouseenter', () => {
+                    document.querySelectorAll('.connection').forEach(conn => {
+                        if (conn.getAttribute('data-from') === nodeId || conn.getAttribute('data-to') === nodeId) {
+                            conn.classList.add('visible');
+                        }
+                    });
+                });
+                bookEl.addEventListener('mouseleave', () => {
+                    document.querySelectorAll('.connection').forEach(conn => {
+                        conn.classList.remove('visible');
+                    });
+                });
+            });
+        }
+
+        function showPanel(node) {
+            const panel = document.getElementById('info-panel');
+            const overlay = document.querySelector('.panel-overlay');
+            document.getElementById('panel-title').textContent = node.title;
+            document.getElementById('panel-meta').textContent = `${shelfNames[node.layer] || 'Tier ' + node.layer} · ${node.pool.length} fragments`;
+
+            // Reset to Content tab when opening panel
+            switchPanelTab('content');
+
+            const fragmentsDiv = document.getElementById('panel-fragments');
+            fragmentsDiv.innerHTML = '';
+            node.pool.slice(0, 6).forEach(frag => {
+                const fragEl = document.createElement('div');
+                fragEl.className = `fragment ${frag.type}`;
+                fragEl.innerHTML = `
+                    <div class="fragment-type">${frag.type}</div>
+                    <div class="fragment-content">${escapeHtml(frag.content)}</div>
+                `;
+                fragmentsDiv.appendChild(fragEl);
+            });
+            if (node.pool.length > 6) {
+                const more = document.createElement('div');
+                more.style.cssText = 'text-align:center;color:#6a5a40;font-size:13px;padding:15px;font-style:italic;';
+                more.textContent = `+ ${node.pool.length - 6} more fragments...`;
+                fragmentsDiv.appendChild(more);
+            }
+
+            panel.classList.add('visible');
+            overlay.classList.add('visible');
+
+            // Update progress tab data (even if not visible yet)
+            updatePanelProgress(node.id);
+        }
+
+        function renderGapsAndPatterns() {
+            const gaps = studentData.gaps || { active: [] };
+            const patterns = studentData.patterns || { detected: [] };
+            const retention = studentData.retention || {};
+
+            // Gaps
+            const gapsDiv = document.getElementById('active-gaps');
+            if (gaps.active && gaps.active.length > 0) {
+                gapsDiv.innerHTML = '';
+                gaps.active.forEach(gap => {
+                    const el = document.createElement('div');
+                    el.className = 'compact-item';
+                    el.innerHTML = `<span class="label">${gap.gap_type || 'GAP'}</span><span class="value">${gap.concept || ''}</span>`;
+                    gapsDiv.appendChild(el);
+                });
+            }
+
+            // Patterns
+            const patternsDiv = document.getElementById('detected-patterns');
+            if (patterns.detected && patterns.detected.length > 0) {
+                patternsDiv.innerHTML = '';
+                patterns.detected.forEach(p => {
+                    const el = document.createElement('div');
+                    el.className = 'compact-item';
+                    el.innerHTML = `<span class="label">${p.pattern || ''}</span><span class="value">${p.implication || ''}</span>`;
+                    patternsDiv.appendChild(el);
+                });
+            }
+
+            // Reviews
+            const reviewsDiv = document.getElementById('reviews-due');
+            const today = new Date().toISOString().split('T')[0];
+            const dueReviews = [];
+            Object.entries(retention).forEach(([key, val]) => {
+                if (!key.startsWith('_') && val.next_review) {
+                    dueReviews.push({ concept: key, date: val.next_review, overdue: val.next_review <= today });
+                }
+            });
+            dueReviews.sort((a, b) => a.date.localeCompare(b.date));
+
+            if (dueReviews.length > 0) {
+                reviewsDiv.innerHTML = '';
+                dueReviews.slice(0, 5).forEach(r => {
+                    const node = libraryData.graph.nodes.find(n => n.id === r.concept);
+                    const el = document.createElement('div');
+                    el.className = 'compact-item';
+                    el.innerHTML = `<span class="label">${node ? node.title : r.concept}</span><span class="value ${r.overdue ? 'overdue' : ''}">${r.date}</span>`;
+                    reviewsDiv.appendChild(el);
+                });
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function closePanel() {
+            document.getElementById('info-panel').classList.remove('visible');
+            document.querySelector('.panel-overlay').classList.remove('visible');
+        }
+
+        init();
+    </script>
+</body>
+</html>
